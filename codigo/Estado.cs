@@ -1,0 +1,178 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace OverlayPoE2
+{
+    /// <summary>Une el motor, los datos guardados y las acciones de la app. La interfaz solo lo consulta.</summary>
+    public class Estado
+    {
+        public static readonly string Base = AppDomain.CurrentDomain.BaseDirectory;
+        public readonly Config Config = Config.Leer();
+        public readonly CuentaGGG Cuenta;
+        public readonly Actualizador Act = new Actualizador(Base);
+        public Motor Motor; public LogJuego Log;
+        public J Foto, Mejoras, Item; public string Aviso = "", ErrorItem = "";
+        public bool AvisoMalo, Ocupado, Listo, Ejemplo;
+        public int Version;
+        public event Action Cambio;
+        DateTime ultima = DateTime.MinValue;
+
+        public Estado(CuentaGGG cuenta = null) { Cuenta = cuenta ?? new CuentaGGG(); }
+        public void Avisar() { if (Cambio != null) Cambio(); }
+
+        // ---- versiones nuevas
+        public string AvisoVersion = "";
+        public async Task BuscarVersion(bool pedido)
+        {
+            if (Act.Bajando || !pedido && (!Act.Configurado || !Config.BuscarVersiones)) return;
+            if (pedido) { AvisoVersion = "Buscando…"; Avisar(); }
+            try { bool hay = await Act.Buscar(); if (hay && !pedido && Act.Nueva.version == Config.VersionSaltada) Act.Nueva = null; AvisoVersion = hay ? "" : "Tienes la última versión"; }
+            catch (Exception x) { AvisoVersion = pedido ? x is AvisoException ? x.Message : "No se pudo buscar versiones nuevas" : ""; if (!(x is AvisoException)) Registro.Error(x); }
+            Avisar();
+        }
+        /// <summary>Baja la versión nueva y deja al ayudante esperando. Devuelve true si la app se tiene que cerrar.</summary>
+        public async Task<bool> ActualizarApp()
+        {
+            if (Act.Nueva == null || Act.Bajando) return false; var sc = SynchronizationContext.Current;
+            try { var t = Act.Bajar(() => { if (sc != null) sc.Post(_ => Avisar(), null); }); Avisar(); await t; Act.Lanzar("--instalar"); return true; }
+            catch (Exception x) { Act.Problema = x is AvisoException ? x.Message : "No se pudo actualizar. La app sigue igual"; if (!(x is AvisoException)) Registro.Error(x); Avisar(); return false; }
+        }
+
+        /// <summary>Corre una acción a la vez y muestra el error en la app, nunca en silencio.</summary>
+        public async Task Hacer(string mientras, Func<Task<string>> accion)
+        {
+            if (Ocupado) return;
+            Ocupado = true; Aviso = mientras; AvisoMalo = false; Avisar();
+            try { Aviso = await accion() ?? ""; }
+            catch (Exception e) { AvisoMalo = true; Aviso = e is AvisoException || e is MotorError ? e.Message : "Algo falló: " + e.Message; if (!(e is AvisoException)) Registro.Error(e); }
+            Ocupado = false; Avisar();
+        }
+        void Nueva(J foto) { Foto = foto; Mejoras = null; Item = null; ErrorItem = ""; Version++; }
+
+        public Task Iniciar(bool ejemplo)
+        {
+            return Hacer("Iniciando el motor de Path of Building…", async () =>
+            {
+                Motor = new Motor(Path.Combine(Base, "motor"));
+                await Motor.Iniciar(Path.Combine(Base, "motor", "puente.lua"));
+                Listo = true;
+                if (ejemplo) return await CargarEjemplo();
+                AbrirLog();
+                string fallo = null;
+                if (Config.Penalizacion != "") await Motor.Pedir("penalty", Config.Penalizacion);
+                foreach (var p in new[] { new[] { "meta.xml", "goal" }, new[] { "actual.xml", "currentXml" }, new[] { "actual.json", "currentChar" } })
+                    if (File.Exists(Config.En(p[0]))) try { Nueva(await Motor.Pedir(p[1], File.ReadAllText(Config.En(p[0])))); } catch (MotorError e) { Registro.Error(e); fallo = p[0] == "meta.xml" ? "No se pudo abrir la meta guardada" : "No se pudo abrir el personaje guardado"; }
+                if (fallo != null) throw new AvisoException(fallo + ". Cárgala otra vez");
+                return Foto == null ? "Carga tu personaje y la build a seguir" : Config.UltimaActualizacion;
+            });
+        }
+        async Task<string> CargarEjemplo()
+        {
+            Nueva(await Motor.Pedir("goal", File.ReadAllText(Path.Combine(Base, "ejemplos", "meta.xml"))));
+            Nueva(await Motor.Pedir("currentXml", File.ReadAllText(Path.Combine(Base, "ejemplos", "actual.xml"))));
+            Ejemplo = true; return "Estás viendo un ejemplo";
+        }
+        public Task VerEjemplo() { return Hacer("Cargando el ejemplo…", CargarEjemplo); }
+
+        // Un ejemplo no se mezcla con los datos reales
+        async Task SalirDelEjemplo(string conservar)
+        {
+            if (!Ejemplo) return;
+            string otro = conservar == "goal" ? (File.Exists(Config.En("actual.json")) ? "actual.json" : "actual.xml") : "meta.xml";
+            if (File.Exists(Config.En(otro))) Nueva(await Motor.Pedir(otro == "meta.xml" ? "goal" : otro == "actual.json" ? "currentChar" : "currentXml", File.ReadAllText(Config.En(otro))));
+            else Nueva(await Motor.Pedir(conservar == "goal" ? "clearCurrent" : "clearGoal"));
+            Ejemplo = false;
+        }
+
+        public Task CargarMeta(string texto)
+        {
+            return Hacer("Leyendo la build…", async () =>
+            {
+                string xml = await Builds.Leer(texto);
+                await Motor.Pedir("goal", xml);
+                File.WriteAllText(Config.En("meta.xml"), xml);
+                await SalirDelEjemplo("goal"); Nueva(await Motor.Pedir("snapshot"));
+                return "Meta cargada";
+            });
+        }
+
+        public int Espera { get { return Config.Origen == "cuenta" ? Math.Max(0, (int)Math.Ceiling(CuentaGGG.EsperaMinima - (DateTime.UtcNow - ultima).TotalSeconds)) : 0; } }
+        public Task Actualizar()
+        {
+            return Hacer("Actualizando tu personaje…", async () =>
+            {
+                if (!Listo) throw new AvisoException("El motor todavía está iniciando");
+                string dato, accion, guardado, otro;
+                if (Config.Origen == "cuenta")
+                {
+                    if (!Cuenta.Conectada || Config.Personaje == "") throw new AvisoException("Conecta tu cuenta y elige un personaje en Cargar");
+                    if (Espera > 0) throw new AvisoException("Espera " + Espera + " s para volver a actualizar");
+                    ultima = DateTime.UtcNow;
+                    dato = await Cuenta.Personaje(Config.Personaje); accion = "currentChar"; guardado = "actual.json"; otro = "actual.xml";
+                }
+                else
+                {
+                    if (Config.ArchivoPob == "") throw new AvisoException("Elige en Cargar el archivo de tu personaje");
+                    if (!File.Exists(Config.ArchivoPob)) throw new AvisoException("Ya no existe el archivo " + Path.GetFileName(Config.ArchivoPob));
+                    dato = File.ReadAllText(Config.ArchivoPob); accion = "currentXml"; guardado = "actual.xml"; otro = "actual.json";
+                }
+                await Motor.Pedir(accion, dato);
+                File.WriteAllText(Config.En(guardado), dato); File.Delete(Config.En(otro));
+                await SalirDelEjemplo("cur"); Nueva(await Motor.Pedir("snapshot"));
+                if (Log != null) Log.Pasivas = 0;
+                Config.UltimaActualizacion = "Actualizado el " + DateTime.Now.ToString("d/M 'a las' HH:mm"); Config.Guardar();
+                return Config.UltimaActualizacion;
+            });
+        }
+
+        public Task Elegir(string accion, string valor) { return Hacer("Calculando…", async () => { Nueva(await Motor.Pedir(accion, valor)); return Ejemplo ? "Estás viendo un ejemplo" : Config.UltimaActualizacion; }); }
+        public Task Penalizar(string v) { Config.Penalizacion = v; Config.Guardar(); return Elegir("penalty", v); }
+        public Task CalcularMejoras() { return Hacer("Probando cada cambio en tu personaje…", async () => { Mejoras = await Motor.Pedir("upgrades"); return Ejemplo ? "Estás viendo un ejemplo" : Config.UltimaActualizacion; }); }
+        public Task Evaluar(string texto)
+        {
+            return Hacer("Probando el ítem…", async () =>
+            {
+                ErrorItem = ""; Item = null;
+                try { if (Motor == null || !Listo) throw new AvisoException("El motor todavía está iniciando"); Item = await Motor.Pedir("item", texto ?? ""); }
+                catch (MotorError e) { ErrorItem = e.Message; throw; }
+                return "Ítem probado en tu personaje";
+            });
+        }
+
+        public void AbrirLog()
+        {
+            if (Log != null) Log.Parar(); Log = null;
+            if (Config.Log == "" || !File.Exists(Config.Log)) { Config.Log = LogJuego.Buscar(); Config.Guardar(); }
+            if (Config.Log == "") return;
+            Log = new LogJuego(Config.Log) { Seguir = Config.Personaje }; var sc = SynchronizationContext.Current;
+            Log.Cambio += () => { if (sc != null) sc.Post(_ => Avisar(), null); };
+            Log.Iniciar();
+        }
+        /// <summary>Motivo para actualizar, según lo que pasó en el juego.</summary>
+        public string Conviene
+        {
+            get
+            {
+                if (Log == null || Foto == null || Ejemplo || !Foto["hasCur"].B) return "";
+                int n = Foto["cur"]["level"].I;
+                if (Log.Nivel > n && (Config.Personaje != "" || Log.Nivel <= n + 10)) return "Subiste a nivel " + Log.Nivel + ". Conviene actualizar";
+                if (Log.Pasivas > 0) return "Cambiaste " + Log.Pasivas + (Log.Pasivas == 1 ? " pasiva" : " pasivas") + ". Conviene actualizar";
+                return "";
+            }
+        }
+
+        public string Diagnostico()
+        {
+            var l = new List<string> { "Overlay PoE 2, versión " + Act.Actual, "Windows: " + Environment.OSVersion.Version + ", .NET " + Environment.Version, "Motor PoB 2: " + (Foto == null ? "sin datos" : Foto["engine"].S), "Origen: " + Config.Origen, "Cuenta conectada: " + (Cuenta.Conectada ? "sí" : "no"), "Client.txt encontrado: " + (Config.Log != "" ? "sí" : "no"), "", "Líneas del log que la app entiende (sin chat ni nombres):" };
+            if (Config.Log != "") l.AddRange(LogJuego.Utiles(Config.Log, 40));
+            l.Add(""); l.Add("Errores:");
+            try { var e = File.ReadAllLines(Config.En("errores.txt")); for (int i = Math.Max(0, e.Length - 120); i < e.Length; i++) l.Add(e[i]); } catch { l.Add("Ninguno"); }
+            string t = string.Join("\r\n", l.ToArray()).Replace(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "%USERPROFILE%");
+            if (Config.Personaje != "") t = t.Replace(Config.Personaje, "PERSONAJE");
+            return t;
+        }
+    }
+}

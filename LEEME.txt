@@ -1,0 +1,47 @@
+OVERLAY POE 2 (versión de prueba)
+
+ABRIR
+1. Descomprime la carpeta entera. No la abras desde el zip.
+2. Abre OverlayPoE2.exe. No hay que instalar nada: usa lo que ya trae Windows 10 y 11.
+   Windows puede avisar que no conoce la app, porque no está firmada.
+   En "Más información" aparece "Ejecutar de todas formas".
+3. La primera pantalla es Cargar. "Ver un ejemplo" sirve para probar sin datos tuyos.
+
+PREPARAR EL JUEGO
+- Pantalla: "Ventana" o "Ventana sin bordes". En pantalla completa exclusiva el overlay puede no verse.
+- Idioma: inglés, si quieres probar ítems. PoB no entiende ítems en español.
+
+TECLAS (se cambian en Ajustes)
+- Ctrl+F6  mostrar u ocultar la ventana
+- Ctrl+F7  actualizar el personaje
+- Ctrl+F8  probar el ítem copiado (antes, Ctrl+C sobre el ítem)
+- Ctrl+F9  mostrar u ocultar el mini overlay
+
+QUÉ PROBAR, EN ORDEN
+1. Ver un ejemplo.
+2. Cargar tu build a seguir con un código o un enlace.
+3. Cargar tu personaje desde un archivo guardado en Path of Building 2.
+4. Comparar vida, resistencias y DPS con lo que muestra PoB 2.
+   Para que coincidan: misma habilidad, y en Ajustes apaga "Usar en los dos la configuración de la meta".
+5. Con el juego abierto: Ctrl+F9, y mover el mini overlay arrastrándolo.
+6. Copiar un ítem con Ctrl+C y presionar Ctrl+F8.
+7. Subir de nivel o cambiar una pasiva y ver si aparece "Conviene actualizar".
+8. Opcional: conectar la cuenta. Usa el permiso de Path of Building, que GGG no aprobó
+   para esta app. Hay un riesgo pequeño para la cuenta y la decisión es tuya.
+
+VERSIONES NUEVAS
+Al abrirse, la app busca si hay una versión nueva y muestra el botón "Actualizar app".
+Baja solo lo que cambió y no toca tus datos ni tus imágenes. En Ajustes puedes buscarla a mano,
+volver a la versión anterior o apagar la búsqueda.
+
+SI ALGO FALLA
+Ajustes > Guardar diagnóstico. No incluye tu cuenta, el acceso ni el chat.
+
+IMÁGENES
+La carpeta "arte" acepta PNG con los nombres de la guía de imágenes. Si falta una, la app usa su dibujo simple.
+
+DÓNDE GUARDA TUS DATOS
+%APPDATA%\OverlayPoE2. Para borrar todo, elimina esa carpeta y la de la app.
+
+Hecho sin fines de lucro. No está afiliado a Grinding Gear Games ni avalado por esa empresa.
+Los cálculos son de Path of Building Community para PoE 2, versión 0.27.0 (licencia MIT, en motor\LICENSE.md).

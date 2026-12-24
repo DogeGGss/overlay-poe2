@@ -1,0 +1,11 @@
+Item Class: Rings
+Rarity: Rare
+Storm Knot
+Topaz Ring
+--------
+Item Level: 60
+--------
++25% to Lightning Resistance (implicit)
+--------
++14% to Fire Resistance
++48 to maximum Life
