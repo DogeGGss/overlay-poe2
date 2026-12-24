@@ -66,6 +66,15 @@ namespace OverlayPoE2
             string t; if (!trazos.TryGetValue(nombre, out t)) return null;
             return new Viewbox { Width = lado, Height = lado, Child = new System.Windows.Shapes.Path { Data = Geometry.Parse("F0 " + t), Fill = c, Width = 24, Height = 24 } };
         }
+        /// <summary>Pone una imagen de fondo sin deformar sus bordes: las esquinas conservan su tamaño.</summary>
+        public static UIElement Marco(Border b, string nombre, double corte, double lado)
+        {
+            var i = Arte(nombre) as BitmapSource; if (i == null) return b; b.Background = null; b.Padding = new Thickness(20, 18, 20, 18);
+            double x = corte / i.PixelWidth, y = corte / i.PixelHeight; double[] cx = { 0, x, 1 - x, 1 }, cy = { 0, y, 1 - y, 1 };
+            var g = Cols(lado, -1, lado); g.RowDefinitions.Add(new RowDefinition { Height = new GridLength(lado) }); g.RowDefinitions.Add(new RowDefinition()); g.RowDefinitions.Add(new RowDefinition { Height = new GridLength(lado) });
+            for (int f = 0; f < 3; f++) for (int c = 0; c < 3; c++) g.Children.Add(new Border { Background = new ImageBrush(i) { Stretch = Stretch.Fill, Viewbox = new Rect(cx[c], cy[f], cx[c + 1] - cx[c], cy[f + 1] - cy[f]) } }.En(c, f));
+            return new Grid { Background = Fondo, UseLayoutRounding = true }.Mas(g, b);
+        }
         public static void Fondear(Border b, string nombre, Stretch s = Stretch.UniformToFill) { var i = Arte(nombre); if (i != null) b.Background = new ImageBrush(i) { Stretch = s, AlignmentX = AlignmentX.Right }; }
 
         /// <summary>Barra de 0 al tope, con la marca de la meta.</summary>

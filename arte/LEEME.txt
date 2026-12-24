@@ -1,1 +1,2 @@
-Pon aquí los PNG de la guía de imágenes.
+Los PNG de esta carpeta son las imagenes de la app. Puedes reemplazarlos por otros con el mismo nombre:
+las actualizaciones no pisan los que ya estan.

@@ -24,7 +24,7 @@ namespace OverlayPoE2
             Left = e.Config.MiniX; Top = e.Config.MiniY;
             if (Left > SystemParameters.VirtualScreenLeft + SystemParameters.VirtualScreenWidth - 80 || Left < SystemParameters.VirtualScreenLeft - 200) Left = 24;
             if (Top > SystemParameters.VirtualScreenTop + SystemParameters.VirtualScreenHeight - 60 || Top < SystemParameters.VirtualScreenTop) Top = 80;
-            var caja = Ui.Caja(cuerpo, Ui.Fondo, 14); Ui.Fondear(caja, "mini_fondo"); Content = caja;
+            var caja = Ui.Caja(cuerpo, Ui.Fondo, 14); Content = Ui.Marco(caja, "mini_fondo", 44, 26);
             MouseLeftButtonDown += (s, a) => { if (a.ClickCount == 2) { abrir(); return; } DragMove(); e.Config.MiniX = Left; e.Config.MiniY = Top; e.Config.Guardar(); };
             SourceInitialized += (s, a) => { IntPtr h = new WindowInteropHelper(this).Handle; SetWindowLong(h, -20, GetWindowLong(h, -20) | 0x08000000 | 0x80); };
             e.Cambio += Pintar; Closed += (s, a) => e.Cambio -= Pintar; Pintar();
@@ -42,7 +42,7 @@ namespace OverlayPoE2
             {
                 var a = f["hasCur"].B ? r["cur"] : r["goal"]; var c = Ui.Elemento(r["id"].S);
                 bool falta = !a["immune"].B && a["val"].D < a["max"].D;
-                res.Children.Add(Ui.Pila(false, Ui.Pila(true, Ui.Icono("res_" + r["label"].S.ToLower(), 16, c), Ui.T(r["label"].S, 12, Ui.Suave).M(5)), Ui.T(Ui.TextoRes(a), 23, falta ? Ui.Malo : Ui.Texto, Ui.Num, true), Ui.T(a["immune"].B ? "" : falta ? "faltan " + Ui.F(a["max"].D - a["val"].D) : "al tope", 12, Ui.Suave)).En(i++));
+                res.Children.Add(Ui.Pila(false, Ui.Pila(true, Ui.Icono("res_" + r["label"].S.ToLower(), 20, c), Ui.T(r["label"].S, 12, Ui.Suave).M(5)), Ui.T(Ui.TextoRes(a), 23, falta ? Ui.Malo : Ui.Texto, Ui.Num, true), Ui.T(a["immune"].B ? "" : falta ? "faltan " + Ui.F(a["max"].D - a["val"].D) : "al tope", 12, Ui.Suave)).En(i++));
             }
             cuerpo.Children.Add(res.M(0, 10, 0, 8));
             var d = Ui.Dano(f); if (!d.Nulo) Fila(d["label"].S, d, f);

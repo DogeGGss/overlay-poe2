@@ -84,6 +84,7 @@ namespace OverlayPoE2
                     string stage = Path.Combine(dir, NUEVA);
                     try { Directory.CreateDirectory(stage); File.WriteAllText(Path.Combine(stage, "x"), ""); File.Delete(Path.Combine(stage, "x")); File.Delete(Path.Combine(stage, "plan.json")); }
                     catch (UnauthorizedAccessException) { throw new AvisoException("Windows no deja escribir en la carpeta de la app. Muévela a otro lugar, por ejemplo Documentos"); }
+                    if (v.archivos.Max(a => En(ANTERIOR + "\\viejo", a.r).Length) > 250) throw new AvisoException("La app está en una carpeta con una ruta muy larga. Muévela a otro lugar, por ejemplo Documentos");
                     var plan = new Plan { version = v.version }; var bajar = new List<Archivo>();
                     foreach (var a in v.archivos)
                     {

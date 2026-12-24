@@ -30,8 +30,8 @@ namespace OverlayPoE2
             e = estado; Title = "Overlay PoE 2"; Width = 1280; Height = 860; MinWidth = 1080; MinHeight = 680; Background = Ui.Fondo; FontFamily = Ui.Cuerpo; WindowStartupLocation = WindowStartupLocation.CenterScreen; UseLayoutRounding = true;
             Icon = Ui.Arte("logo"); TextOptions.SetTextFormattingMode(this, TextFormattingMode.Display);
             var g = new Grid(); foreach (var h in new[] { GridLength.Auto, GridLength.Auto, GridLength.Auto, GridLength.Auto, new GridLength(1, GridUnitType.Star) }) g.RowDefinitions.Add(new RowDefinition { Height = h });
-            cabecera.Background = Ui.Panel; Ui.Fondear(cabecera, "cabecera"); cabecera.Padding = new Thickness(22, 13, 22, 13); numeros.Padding = new Thickness(22, 14, 22, 6); pestanas.Padding = new Thickness(18, 0, 22, 0); contenido.Padding = new Thickness(22, 12, 22, 16);
-            novedad.Background = Ui.Sub; g.Mas(novedad, cabecera.En(0, 1), numeros.En(0, 2), pestanas.En(0, 3), contenido.En(0, 4)); var raiz = new Border { Child = g }; Ui.Fondear(raiz, "fondo"); Content = raiz;
+            cabecera.Background = Ui.Panel; cabecera.Padding = new Thickness(22, 13, 22, 13); numeros.Padding = new Thickness(22, 14, 22, 6); pestanas.Padding = new Thickness(18, 0, 22, 0); contenido.Padding = new Thickness(22, 12, 22, 16);
+            novedad.Background = Ui.Sub; g.Mas(novedad, cabecera.En(0, 1), numeros.En(0, 2), pestanas.En(0, 3), contenido.En(0, 4)); var dibujo = new Border { Opacity = 0.42 }; Ui.Fondear(dibujo, "fondo"); Content = new Grid().Mas(dibujo, g); // atenuado: los números mandan
             e.Cambio += Pintar;
             var reloj = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) }; reloj.Tick += (s, a) => Boton(); reloj.Start();
             SourceInitialized += (s, a) => { HwndSource.FromHwnd(new WindowInteropHelper(this).Handle).AddHook(Mensaje); Teclas(); };
@@ -96,7 +96,8 @@ namespace OverlayPoE2
             if (f["skills"].L.Count > 0) { var h = f["skills"].L.Select(x => x.S).ToList(); der.Children.Add(Lista("Habilidad", h, h.IndexOf(f["skill"].S), i => { var _ = e.Elegir("skill", h[i]); }, 190)); }
             var mini = Ui.B("Mini overlay", () => VerMini(Mini == null || !Mini.IsVisible)); mini.VerticalAlignment = VerticalAlignment.Bottom; der.Children.Add(mini.M(10));
             actualizar = Ui.B("Actualizar", () => { var _ = e.Actualizar(); }, true); actualizar.MinWidth = 124; actualizar.VerticalAlignment = VerticalAlignment.Bottom; der.Children.Add(actualizar.M(10)); Boton();
-            cabecera.Child = Ui.Cols(-1, 0).Mas(nombres, der.En(1));
+            var dib = Ui.Arte("cabecera"); var cen = dib == null ? null : new Border { Margin = new Thickness(20, -13, 16, -13), ClipToBounds = true, Child = new Image { Source = dib, Stretch = Stretch.UniformToFill, MaxWidth = 472, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center } };
+            cabecera.Child = Ui.Cols(0, -1, 0).Mas(nombres, cen == null ? null : cen.En(1), der.En(2));
         }
         void Boton() { if (actualizar == null) return; int s = e.Espera; string t = s > 0 ? "Espera " + s + " s" : "Actualizar"; if ((string)actualizar.Content != t) actualizar.Content = t; actualizar.IsEnabled = e.Listo && !e.Ocupado && s == 0; }
         UIElement Lista(string rotulo, List<string> l, int sel, Action<int> al, double ancho)
@@ -113,7 +114,7 @@ namespace OverlayPoE2
             foreach (var r in f["resist"].L)
             {
                 J a = r["cur"], m = r["goal"], v = a.Nulo ? m : a; var c = Ui.Elemento(r["id"].S); bool inm = v["immune"].B; double falta = v["max"].D - v["val"].D; string id = r["id"].S + "Resist";
-                var arriba = Ui.Cols(0, -1, 0).Mas(Ui.Icono("res_" + r["label"].S.ToLower(), 24, c), Ui.T(r["label"].S, 16, Ui.Texto, null, true).M(9).En(1), Ui.T(inm ? "" : falta > 0 ? "Faltan " + Ui.F(falta) : "Al tope", 15, falta > 0 ? Ui.Malo : Ui.Bien, Ui.Num, true).En(2));
+                var arriba = Ui.Cols(0, -1, 0).Mas(Ui.Icono("res_" + r["label"].S.ToLower(), 30, c), Ui.T(r["label"].S, 16, Ui.Texto, null, true).M(9).En(1), Ui.T(inm ? "" : falta > 0 ? "Faltan " + Ui.F(falta) : "Al tope", 15, falta > 0 ? Ui.Malo : Ui.Bien, Ui.Num, true).En(2));
                 var grande = Ui.Pila(true, Ui.T(Ui.TextoRes(v), 40, falta > 0 && !inm ? Ui.Malo : Ui.Texto, Ui.Num, true), Ui.T(inm ? "" : "/ " + Ui.F(v["max"].N, 0, "%"), 19, Ui.Suave, Ui.Num).M(8, 10));
                 double sobra = v["over"].D;
                 var abajo = Ui.Cols(-1, 0).Mas(Ui.T(m.Nulo || a.Nulo ? "" : "Meta " + Ui.TextoRes(m) + (m["over"].D > 0 ? " (+" + Ui.F(m["over"].D) + " de sobra)" : ""), 13, Ui.Meta), Ui.T(sobra > 0 ? "Sobran " + Ui.F(sobra) : "", 13, Ui.Suave).En(1));
@@ -126,7 +127,7 @@ namespace OverlayPoE2
             foreach (var x in lista)
             {
                 string i; if (!ico.TryGetValue(x["stat"].S, out i)) i = "stat_dano"; bool dos = !x["cur"].Nulo && !x["goal"].Nulo; double d = x["cur"].D - x["goal"].D; int dec = Math.Max(x["cur"].D, x["goal"].D) >= 100 ? 0 : x["dec"].I;
-                clave.Children.Add(Ui.Pila(true, Ui.Icono(i, 24, Ui.Suave), Ui.Pila(false, Ui.T(x["label"].S.Replace("Aguante efectivo (EHP)", "Aguante (EHP)"), 12.5, Ui.Suave), Ui.Pila(true, Ui.T(Ui.F(f["hasCur"].B ? x["cur"].N ?? 0 : x["goal"].N, dec, x["suffix"].S), 23, Ui.Texto, Ui.Num, true), Ui.T(f["hasCur"].B && f["hasGoal"].B ? "/ " + Ui.F(x["goal"].N, dec, x["suffix"].S) : "", 15, Ui.Meta, Ui.Num).M(6, 4))).M(10)).En(n++));
+                clave.Children.Add(Ui.Pila(true, Ui.Icono(i, 34, Ui.Suave), Ui.Pila(false, Ui.T(x["label"].S.Replace("Aguante efectivo (EHP)", "Aguante (EHP)"), 12.5, Ui.Suave), Ui.Pila(true, Ui.T(Ui.F(f["hasCur"].B ? x["cur"].N ?? 0 : x["goal"].N, dec, x["suffix"].S), 23, Ui.Texto, Ui.Num, true), Ui.T(f["hasCur"].B && f["hasGoal"].B ? "/ " + Ui.F(x["goal"].N, dec, x["suffix"].S) : "", 15, Ui.Meta, Ui.Num).M(6, 4))).M(10)).En(n++));
             }
             var pie = Ui.Pila(true).M(2, 9, 0, 0); if (f["hasCur"].B) { var pen = Ui.B("Penalización de campaña: " + Ui.F(f["penalty"].N, 0, "%") + (f["penaltyFixed"].B ? "" : e.Config.Origen == "cuenta" && !e.Ejemplo ? " (estimada, revísala)" : ""), () => Ir("Ajustes")); pen.Background = Brushes.Transparent; pen.Foreground = Ui.Suave; pen.FontSize = 13.5; pen.FontWeight = FontWeights.Normal; pen.Padding = new Thickness(0, 2, 0, 2); pen.ToolTip = "Cambiarla en Ajustes"; pie.Children.Add(pen.M(-2, 0, 22, 0)); }
             pie.Children.Add(Ui.T(string.Join(".  ", f["warnings"].L.Select(x => x.S).ToArray()), 14, Ui.Malo, null, true));
@@ -230,7 +231,7 @@ namespace OverlayPoE2
             var s = new StackPanel(); s.Children.Add(Ui.Cols(190, -1, 24, -1).Mas(Ui.T("Tu personaje", 14, Ui.Texto, null, true).En(1), Ui.T("Meta", 14, Ui.Meta, null, true).En(3)).M(14, 0, 14, 8));
             foreach (var g in e.Foto["gear"].L)
             {
-                string k = piezas.Where(x => g["slot"].S.StartsWith(x.Key)).Select(x => x.Value).FirstOrDefault(); var fila = Ui.Cols(190, -1, 24, -1).Mas(Ui.Pila(true, k == null ? null : Ui.Icono("pieza_" + k, 38, Ui.Suave), Ui.T(g["label"].S, 14.5, Ui.Suave).M(k != null && Ui.Arte("pieza_" + k) != null ? 10 : 0)), Pieza(g["cur"]).En(1), Pieza(g["goal"]).En(3));
+                string k = piezas.Where(x => g["slot"].S.StartsWith(x.Key)).Select(x => x.Value).FirstOrDefault(); var fila = Ui.Cols(190, -1, 24, -1).Mas(Ui.Pila(true, k == null ? null : Ui.Icono("pieza_" + k, 52, Ui.Suave), Ui.T(g["label"].S, 14.5, Ui.Suave).M(k != null && Ui.Arte("pieza_" + k) != null ? 10 : 0)), Pieza(g["cur"]).En(1), Pieza(g["goal"]).En(3));
                 foreach (FrameworkElement x in fila.Children) x.VerticalAlignment = VerticalAlignment.Top; s.Children.Add(Ui.Caja(fila).M(0, 0, 0, 7));
             }
             if (e.Foto["gear"].L.Count == 0) s.Children.Add(Ui.T("No hay equipo cargado", 16, Ui.Suave)); return Ui.Rodar(s.M(0, 0, 10));
