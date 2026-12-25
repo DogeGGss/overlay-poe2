@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -17,6 +18,7 @@ namespace OverlayPoE2
         public J Foto, Mejoras, Item; public string Aviso = "", ErrorItem = "";
         public bool AvisoMalo, Ocupado, Listo, Ejemplo;
         public int Version;
+        public readonly Dictionary<string, J> Extras = new Dictionary<string, J>();
         public event Action Cambio;
         DateTime ultima = DateTime.MinValue;
 
@@ -50,7 +52,7 @@ namespace OverlayPoE2
             catch (Exception e) { AvisoMalo = true; Aviso = e is AvisoException || e is MotorError ? e.Message : "Algo falló: " + e.Message; if (!(e is AvisoException)) Registro.Error(e); }
             Ocupado = false; Avisar();
         }
-        void Nueva(J foto) { Foto = foto; Mejoras = null; Item = null; ErrorItem = ""; Version++; }
+        void Nueva(J foto) { Foto = foto; Mejoras = null; Extras.Clear(); Item = null; ErrorItem = ""; Version++; }
 
         public Task Iniciar(bool ejemplo)
         {
@@ -131,6 +133,7 @@ namespace OverlayPoE2
         public Task Elegir(string accion, string valor) { return Hacer("Calculando…", async () => { Nueva(await Motor.Pedir(accion, valor)); return Ejemplo ? "Estás viendo un ejemplo" : Config.UltimaActualizacion; }); }
         public Task Penalizar(string v) { Config.Penalizacion = v; Config.Guardar(); return Elegir("penalty", v); }
         public Task CalcularMejoras() { return Hacer("Probando cada cambio en tu personaje…", async () => { Mejoras = await Motor.Pedir("upgrades"); return Ejemplo ? "Estás viendo un ejemplo" : Config.UltimaActualizacion; }); }
+        public Task CalcularExtra(string accion, string mientras) { return Hacer(mientras, async () => { Extras[accion] = await Motor.Pedir(accion); return Ejemplo ? "Estás viendo un ejemplo" : Config.UltimaActualizacion; }); }
         public Task Evaluar(string texto)
         {
             return Hacer("Probando el ítem…", async () =>
@@ -164,12 +167,23 @@ namespace OverlayPoE2
             }
         }
 
+        public static string Anonimo(string json, string personaje)
+        {
+            json = Regex.Replace(json, "\"(id|icon|socketedIcon|artFilename|account|league|note|forum_note)\"\\s*:\\s*\"(?:[^\"\\\\]|\\\\.)*\"", m => "\"" + m.Groups[1].Value + "\":\"\"");
+            // El nombre puede venir con acentos escapados (\u00f1)
+            return Regex.Replace(json, "\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"", m => { string n = m.Groups[1].Value; try { n = Regex.Unescape(n); } catch (ArgumentException) { } return personaje != "" && n == personaje ? "\"name\":\"PERSONAJE\"" : m.Value; });
+        }
         public string Diagnostico()
         {
             var l = new List<string> { "Overlay PoE 2, versión " + Act.Actual, "Windows: " + Environment.OSVersion.Version + ", .NET " + Environment.Version, "Motor PoB 2: " + (Foto == null ? "sin datos" : Foto["engine"].S), "Origen: " + Config.Origen, "Cuenta conectada: " + (Cuenta.Conectada ? "sí" : "no"), "Client.txt encontrado: " + (Config.Log != "" ? "sí" : "no"), "", "Líneas del log que la app entiende (sin chat ni nombres):" };
             if (Config.Log != "") l.AddRange(LogJuego.Utiles(Config.Log, 40));
             l.Add(""); l.Add("Errores:");
             try { var e = File.ReadAllLines(Config.En("errores.txt")); for (int i = Math.Max(0, e.Length - 120); i < e.Length; i++) l.Add(e[i]); } catch { l.Add("Ninguno"); }
+            if (File.Exists(Config.En("actual.json")))
+            {
+                // Sin nombre ni identificadores: alcanza para repetir la lectura del personaje
+                l.Add(""); l.Add("Lo que mandó GGG:"); l.Add(Anonimo(File.ReadAllText(Config.En("actual.json")), Config.Personaje));
+            }
             string t = string.Join("\r\n", l.ToArray()).Replace(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "%USERPROFILE%");
             if (Config.Personaje != "") t = t.Replace(Config.Personaje, "PERSONAJE");
             return t;

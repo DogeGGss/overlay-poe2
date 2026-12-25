@@ -44,4 +44,4 @@ DÓNDE GUARDA TUS DATOS
 %APPDATA%\OverlayPoE2. Para borrar todo, elimina esa carpeta y la de la app.
 
 Hecho sin fines de lucro. No está afiliado a Grinding Gear Games ni avalado por esa empresa.
-Los cálculos son de Path of Building Community para PoE 2, versión 0.27.0 (licencia MIT, en motor\LICENSE.md).
+Los cálculos son de Path of Building Community para PoE 2, versión 0.28 más el cálculo del Squire, que PoB todavía tiene en revisión (licencia MIT, en motor\LICENSE.md).

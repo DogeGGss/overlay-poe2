@@ -118,8 +118,18 @@ function calcLib.canGrantedEffectSupportActiveSkill(grantedEffect, activeSkill)
 		return false
 	end
 	
-	local effectiveSkillTypes = activeSkill.summonSkill and activeSkill.summonSkill.skillTypes or activeSkill.skillTypes
-	local effectiveMinionTypes = not grantedEffect.ignoreMinionTypes and (activeSkill.summonSkill and activeSkill.summonSkill.minionSkillTypes or activeSkill.minionSkillTypes)
+	local summon = activeSkill.summonSkill
+	if summon and activeSkill.socketGroup then
+		-- Meta minions are different from regular minions, and so "Cannot Support Skills used by
+		-- Minions" supports still work. Demon Magus is different and marks its skills as
+		-- UsedByProxy
+		if grantedEffect.ignoreMinionTypes and activeSkill.skillTypes[SkillType.UsedByProxy] and grantedEffect ~= summon.minionSkillGroup.support then
+			return false
+		end
+		summon = nil
+	end
+	local effectiveSkillTypes = summon and summon.skillTypes or activeSkill.skillTypes
+	local effectiveMinionTypes = not grantedEffect.ignoreMinionTypes and (summon and summon.minionSkillTypes or activeSkill.minionSkillTypes)
 	
 	-- if the activeSkill is a Minion's skill like "Default Attack", use minion's skillTypes instead for exclusions
 	-- otherwise compare support to activeSkill directly
@@ -156,6 +166,16 @@ function calcLib.getGemStatRequirement(level, multi, isSupport)
 	local req = round( ( 5 + ( level - 3 ) * 1.7 ) * ( multi / 100 ) ^ 0.9 ) + 4
 	return req < 8 and 0 or req
 end
+
+-- Unlevelled item curses use the defaults in KeywordPopups.Description (matched by CurseTypes.Id).
+-- Keep the gem's level 1 stats where the keyword does not specify a value.
+local defaultCurseStats = {
+	DespairPlayer = { ["base_skill_buff_chaos_damage_resistance_%_to_apply"] = -30 },
+	ElementalWeaknessPlayer = { ["base_skill_buff_all_elements_resistance_%_to_apply"] = -30, base_skill_effect_duration = 20000 },
+	EnfeeblePlayer = { ["base_skill_buff_damage_+%_final_to_apply"] = -20 },
+	TemporalChainsPlayer = { ["base_skill_debuff_action_speed_+%_final_to_inflict"] = -26 },
+	VulnerabilityPlayer = { ["base_skill_buff_total_armour_-_to_grant"] = 191 },
+}
 
 -- Build table of stats for the given skill instance statset
 function calcLib.buildSkillInstanceStats(skillInstance, grantedEffect, statSet, includeAltQualityStats)
@@ -225,6 +245,14 @@ function calcLib.buildSkillInstanceStats(skillInstance, grantedEffect, statSet, 
 	if statSet.constantStats then
 		for _, stat in ipairs(statSet.constantStats) do
 			stats[stat[1]] = (stats[stat[1]] or 0) + (stat[2] or 0)
+		end
+	end
+	local defaults = (skillInstance.srcInstance or skillInstance).useDefaultCurseStats and defaultCurseStats[grantedEffect.id]
+	if defaults then
+		for stat, value in pairs(defaults) do
+			if stats[stat] then
+				stats[stat] = value
+			end
 		end
 	end
 	return stats

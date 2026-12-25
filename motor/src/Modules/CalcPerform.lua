@@ -470,7 +470,7 @@ local function doActorAttribsConditions(env, actor)
 	local condList = modDB.conditions
 
 	-- Set conditions
-	if (actor.itemList["Weapon 2"] and actor.itemList["Weapon 2"].type == "Shield") then
+	if actor.itemList["Weapon 2"] and (actor.itemList["Weapon 2"].type == "Targe" or actor.itemList["Weapon 2"].type == "Buckler" or actor.itemList["Weapon 2"].type == "Crest Shield" or actor.itemList["Weapon 2"].type == "Tower Shield") then
 		condList["UsingShield"] = true
 	elseif (actor.itemList["Weapon 2"] and actor.itemList["Weapon 2"].type == "Focus") then
 		condList["UsingFocus"] = true
@@ -589,6 +589,9 @@ local function doActorAttribsConditions(env, actor)
 			end
 			if actor.mainSkill.skillTypes[SkillType.Vaal] then
 				condList["UsedVaalSkillRecently"] = true
+			end
+			if actor.mainSkill.skillTypes[SkillType.CanGainGlory] then
+				condList["UsedGlorySkillInPast20Sec"] = true
 			end
 			if actor.mainSkill.skillTypes[SkillType.Channel] then
 				condList["Channelling"] = true
@@ -926,10 +929,15 @@ local function doActorMisc(env, actor)
 			modDB:NewMod("Condition:CanWither", "FLAG", true, "Config")
 			local effect = modDB:Max(nil, "WitherEffectStack")
 			enemyDB:NewMod("DamageTakenOverTime", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
-			local chaosHitEffect = modDB:Max(nil, "WitherChaosHitEffectStack")
-			if chaosHitEffect then
+			local playerEffect = modDB:Max(nil, "WitherPlayerEffectStack")
+			if playerEffect then
 				local playerStackLimit = enemyDB:Override(nil, "WitheredStacksFromYou") or 10
-				enemyDB:NewMod("ChaosDamageTaken", "INC", chaosHitEffect, "Withered", ModFlag.Hit, { type = "Multiplier", var = "WitheredStack", limit = playerStackLimit })
+				if modDB:Flag(nil, "WitheredAddsChaosHitDamageTaken") then
+					enemyDB:NewMod("ChaosDamageTaken", "INC", playerEffect, "Withered", ModFlag.Hit, { type = "Multiplier", var = "WitheredStack", limit = playerStackLimit })
+				end
+				if modDB:Flag(nil, "WitheredAddsFireHitDamageTaken") then
+					enemyDB:NewMod("FireDamageTaken", "INC", playerEffect, "Withered", ModFlag.Hit, { type = "Multiplier", var = "WitheredStack", limit = playerStackLimit })
+				end
 			end
 		end
 		if modDB:Flag(nil, "Condition:CanInflictIncision") then
@@ -1340,23 +1348,24 @@ local function initMinionModDB(env, activeSkill)
 			end
 		end
 	end
-	if minion.itemSet or minion.uses then
-		for slotName, slot in pairs(env.build.itemsTab.slots) do
-			if minion.uses[slotName] then
-				local item
-				if minion.itemSet then
-					if slot.weaponSet then
-						slotName = weaponSetSlotName(slotName, minion.itemSet.weaponSet)
-					end
-					item = env.build.itemsTab.items[minion.itemSet[slotName].selItemId]
-				else
-					item = env.player.itemList[slotName]
-				end
-				if item then
-					minion.itemList[slotName] = item
-					minion.modDB:AddList(item.modList or item.slotModList[slot.slotNum])
-				end
-			end
+	for slotName, item in pairs(minion.itemList) do
+		local slot = env.build.itemsTab.slots[slotName]
+		if slot.parentSlot then
+			-- Jewels socketed in the minion's items
+			local socketedVar = item.baseName:gsub(" ", "") .. "SocketedIn" .. slot.parentSlot.slotName
+			minion.modDB.multipliers[socketedVar] = (minion.modDB.multipliers[socketedVar] or 0) + 1
+		end
+		calcs.addItemCounts(minion.modDB, item, slotName)
+	end
+	calcs.addMinionItemMods(env, minion.modDB, minion.itemList, minion.itemSet)
+	local group = activeSkill.minionSkillGroup
+	if group then
+		minion.modDB.multipliers.SocketedMinionSkills = group.distinctCount
+	end
+	if group and activeSkill.skillData.squireAttributesPerGem then
+		for attr, count in pairs(group.gemCounts) do
+			minion.modDB:NewMod(attr, "BASE", activeSkill.skillData.squireAttributes, "Summon Squire")
+			minion.modDB:NewMod(attr, "BASE", count * activeSkill.skillData.squireAttributesPerGem, "Summon Squire Gem Attributes")
 		end
 	end
 	if modDB:Flag(nil, "StrengthAddedToMinions") then
@@ -1387,8 +1396,58 @@ local function addMinionModifiers(modList, skillCfg, minion)
 	end
 end
 
-local function setSpectreSource(modList, sourceSkill, activeSkill, castingMinion)
-	if activeSkill.skillFlags.spectre then
+---@param actor Actor
+local function initWarcryPower(actor)
+	local modDB, output = actor.modDB, actor.output
+	if modDB:Flag(nil, "CryWolfMinimumPower") and modDB:Sum("BASE", nil, "WarcryPower") < 10 then
+		modDB:NewMod("WarcryPower", "OVERRIDE", 10, "Minimum Warcry Power from CryWolf")
+	end
+	if modDB:Flag(nil, "WarcryInfinitePower") then
+		modDB:NewMod("WarcryPower", "OVERRIDE", 999999, "Warcries have infinite power")
+	end
+	output.WarcryPower = modDB:Override(nil, "WarcryPower") or modDB:Sum("BASE", nil, "WarcryPower") or 0
+	modDB.multipliers["WarcryPower"] = output.WarcryPower
+end
+
+---@param modDB ModDB
+local function getWarcryPower(modDB)
+	return modDB:Override(nil, "WarcryPower") or m_max((modDB:Sum("BASE", nil, "WarcryPower") or 0) * (1 + (modDB:Sum("INC", nil, "WarcryPower") or 0)/100), (modDB:Sum("BASE", nil, "MinimumWarcryPower") or 0))
+end
+
+-- Warcries only Empower the attacks of the actor using them, so the results are stored on that actor
+---@param actor Actor
+---@param activeSkill ActiveSkill
+---@param warcryName string
+---@return boolean empowersAttacks
+local function applyWarcryEmpowers(actor, activeSkill, warcryName)
+	local modDB, skillModList, mainSkillCfg = actor.modDB, activeSkill.skillModList, actor.mainSkill.skillCfg
+	if activeSkill.activeEffect.grantedEffect.name == "Infernal Cry" and not modDB:Flag(nil, "InfernalActive") then
+		modDB:NewMod("InfernalExtraFireDamage", "BASE", skillModList:Sum("BASE", mainSkillCfg, "InfernalExtraFireDamageMultiplier"))
+		modDB:NewMod("InfernalActive", "FLAG", true) -- Prevents effect from applying multiple times
+	end
+	local power = m_min(getWarcryPower(modDB), skillModList:Sum("BASE", nil, "WarcryPowerCap"))
+	local powerPer = skillModList:Sum("BASE", nil, "WarcryPowerPer")
+	local baseEmpowers = skillModList:Sum("BASE", mainSkillCfg, warcryName.."EmpoweredAttacks") + m_floor(power / powerPer)
+	-- NaN for Warcries that don't Empower per Power, which also has to be rejected here
+	if not (baseEmpowers > 0) then
+		return false
+	end
+	local extraEmpowers = skillModList:Sum("BASE", nil, "ExtraEmpoweredAttacks") or 0
+	local empowerMultiplier = skillModList:More(nil, "ExtraEmpoweredAttacks")
+	local totalEmpowers = (baseEmpowers + extraEmpowers) * empowerMultiplier
+	modDB:NewMod("Num"..warcryName.."Empowers", "BASE", totalEmpowers)
+	if actor.breakdown then
+		actor.breakdown[warcryName.."EmpoweringWarcryCount"] = {
+			s_format("(%d / %d) ^8(Power / per = base)", power, powerPer),
+			s_format("= ((%.2f + %.2f) x %.2f) ^8((base + extra) x more)", baseEmpowers, extraEmpowers, empowerMultiplier),
+			s_format("= %.2f", totalEmpowers),
+		}
+	end
+	return true
+end
+
+local function setSpectreSource(modList, sourceSkill, skillFlags, castingMinion)
+	if skillFlags.spectre then
 		local source = "Spectre:"
 		if sourceSkill then
 			source = source .. sourceSkill .. " - " .. castingMinion.minionData.name
@@ -1467,14 +1526,7 @@ function calcs.perform(env, skipEHP)
 		modDB:NewMod("Multiplier:BannerValour", "BASE", m_min(stacks, max), "Base")
 	end
 
-	if modDB:Flag(nil, "CryWolfMinimumPower") and modDB:Sum("BASE", nil, "WarcryPower") < 10 then
-		modDB:NewMod("WarcryPower", "OVERRIDE", 10, "Minimum Warcry Power from CryWolf")
-	end
-	if modDB:Flag(nil, "WarcryInfinitePower") then
-		modDB:NewMod("WarcryPower", "OVERRIDE", 999999, "Warcries have infinite power")
-	end
-	output.WarcryPower = modDB:Override(nil, "WarcryPower") or modDB:Sum("BASE", nil, "WarcryPower") or 0
-	modDB.multipliers["WarcryPower"] = output.WarcryPower
+	initWarcryPower(env.player)
 
 	applyEnemyModifiers(env.player, true)
 	if env.minion then
@@ -1640,12 +1692,6 @@ function calcs.perform(env, skipEHP)
 		env.modDB.multipliers["GrenadeTypes"] = grenadeTypeCount
 		if activeSkill.activeEffect.grantedEffect and activeSkill.skillTypes[SkillType.CreatesCompanion] then
 			modDB:NewMod("Condition:HaveCompanion", "FLAG", true, activeSkill.activeEffect.grantedEffect.name)
-		end
-		if env.mode_buffs and skillFlags.warcry then
-			if activeSkill.activeEffect.grantedEffect.name == "Infernal Cry" and not modDB:Flag(nil, "InfernalActive") then
-				env.player.modDB:NewMod("InfernalExtraFireDamage", "BASE", activeSkill.skillModList:Sum("BASE", env.player.mainSkill.skillCfg, "InfernalExtraFireDamageMultiplier"))
-				modDB:NewMod("InfernalActive", "FLAG", true) -- Prevents effect from applying multiple times
-			end
 		end
 		if activeSkill.skillData.triggeredOnDeath and not skillFlags.minion then
 			activeSkill.skillData.triggered = true
@@ -1963,7 +2009,7 @@ function calcs.perform(env, skipEHP)
 					addFlaskGuard("Mana", item)
 				end
 			end
-			
+
 			if onlyRecovery then
 				if item.base.flask.life and not modDB:Flag(nil, "CannotRecoverLifeOutsideLeech") then
 					calcFlaskMods(item, "LifeFlask", calcFlaskRecovery("Life", item), {}, nil, flaskBuffs, flaskBuffsPerBase, onlyRecovery, checkNonRecoveryFlasksForMinions, flaskBuffsNonPlayer, flaskBuffsPerBaseNonPlayer)
@@ -2128,6 +2174,7 @@ function calcs.perform(env, skipEHP)
 				end
 			end
 		end
+		initWarcryPower(env.minion)
 		doActorAttribsConditions(env, env.minion)
 	end
 
@@ -2157,6 +2204,7 @@ function calcs.perform(env, skipEHP)
 			end
 		end
 		local ignoreAttrReq = modDB:Flag(nil, "IgnoreAttributeRequirements")
+		local ignoreMainHandStr = modDB:Flag(nil, "IgnoreMainHandStrRequirement")
 		local strengthSatisfiesMeleeFlag = modDB:Flag(nil, "StrengthSatisfiesMeleeWeaponsAndSkills")
 		for _, attr in ipairs(attrTable) do
 			local breakdownAttr = attr
@@ -2177,7 +2225,9 @@ function calcs.perform(env, skipEHP)
 					local req = 0
 					if reqSource.source == "Item" then
 						if reqSource.sourceItem.base.weapon then
-							req = m_floor(reqSource[attr] * reqMultWeapon)
+							if not (ignoreMainHandStr and attr == "Str" and reqSource.sourceSlot == "Weapon 1") then
+								req = m_floor(reqSource[attr] * reqMultWeapon)
+							end
 						else
 							req = m_floor(reqSource[attr] * reqMultItem)
 						end
@@ -2461,28 +2511,11 @@ function calcs.perform(env, skipEHP)
 				if env.mode_buffs then
 					local skillCfg = skillCfg
 					local modStore = skillModList or modDB
-					local warcryPower = modDB:Override(nil, "WarcryPower") or m_max((modDB:Sum("BASE", nil, "WarcryPower") or 0) * (1 + (modDB:Sum("INC", nil, "WarcryPower") or 0)/100), (modDB:Sum("BASE", nil, "MinimumWarcryPower") or 0))
-					local powerCap = skillModList:Sum("BASE", nil, "WarcryPowerCap")
-					local powerPer = skillModList:Sum("BASE", nil, "WarcryPowerPer")
-					local baseEmpowers = m_floor(m_min(warcryPower, powerCap) / powerPer)
+					local warcryPower = getWarcryPower(modDB)
 					local warcryName = buff.name:gsub(" Cry", ""):gsub("'s",""):gsub(" ","")
-					local baseEmpowers = modStore:Sum("BASE", env.player.mainSkill.skillCfg, warcryName.."EmpoweredAttacks") + baseEmpowers
-					if baseEmpowers > 0 then
-						local extraEmpowers = modStore:Sum("BASE", nil, "ExtraEmpoweredAttacks") or 0
-						local EmpowerMultiplier = modStore:More(nil, "ExtraEmpoweredAttacks")
-						local totalEmpowers = (baseEmpowers + extraEmpowers) * EmpowerMultiplier
-						env.player.modDB:NewMod("Num"..warcryName.."Empowers", "BASE", totalEmpowers)
-						if not warcryList[buff.name] then
-							env.player.modDB:NewMod("Multiplier:EmpoweringWarcryCount", "BASE", 1, buff.name)
-							warcryList[buff.name] = true
-						end
-						if breakdown then
-							breakdown[warcryName.."EmpoweringWarcryCount"] = {
-								s_format("(%d / %d) ^8(Power / per = base)", m_min(warcryPower, powerCap), powerPer),
-								s_format("= ((%.2f + %.2f) x %.2f) ^8((base + extra) x more)", baseEmpowers, extraEmpowers, EmpowerMultiplier),
-								s_format("= %.2f", totalEmpowers),
-							}
-						end
+					if applyWarcryEmpowers(env.player, activeSkill, warcryName) and not warcryList[buff.name] then
+						env.player.modDB:NewMod("Multiplier:EmpoweringWarcryCount", "BASE", 1, buff.name)
+						warcryList[buff.name] = true
 					end
 					if not activeSkill.skillModList:Flag(nil, "CannotShareWarcryBuffs") then
 						for _, warcryBuff in ipairs(buff.modList) do
@@ -2801,8 +2834,8 @@ function calcs.perform(env, skipEHP)
 					t_insert(curses, curse)
 				end
 			elseif buff.type == "Link" then
-				local linksApplyToMinions = env.minion and not env.minion.modDB:Flag(nil, "HiddenMonster") and modDB:Flag(nil, "Condition:CanLinkToMinions") and modDB:Flag(nil, "Condition:LinkedToMinion")
-						and not env.minion.modDB:Flag(nil, "Condition:CannotBeDamaged") and not env.minion.mainSkill.summonSkill.skillTypes[SkillType.MinionsAreUndamageable]
+				local linksApplyToMinions = env.minion and not env.minion.modDB:Flag(nil, "HiddenMonster") and skillModList:Flag(nil, "Condition:CanLinkToMinions") and modDB:Flag(nil, "Condition:LinkedToMinion")
+						and not env.minion.modDB:Flag(nil, "Condition:CannotBeDamaged") and not env.minion.mainSkill.summonSkill.skillTypes[SkillType.MinionsAreUndamagable]
 				if env.mode_buffs and (#linkSkills < 1) and (partyTabEnableExportBuffs or linksApplyToMinions) then
 					-- Check for extra modifiers to apply to link skills
 					local extraLinkModList = { }
@@ -2836,6 +2869,7 @@ function calcs.perform(env, skipEHP)
 						activeSkill.minionBuffSkill = true
 						env.minion.modDB.conditions["AffectedBy"..buff.name:gsub(" ","")] = true
 						env.minion.modDB.conditions["AffectedByLink"] = true
+						env.minion.modDB.conditions["LinkedMinion"] = true
 						local srcList = new("ModList"):ModList()
 						inc = inc + env.minion.modDB:Sum("INC", nil, "BuffEffectOnSelf", "LinkEffectOnSelf")
 						more = more * env.minion.modDB:More(nil, "BuffEffectOnSelf", "LinkEffectOnSelf")
@@ -2851,8 +2885,8 @@ function calcs.perform(env, skipEHP)
 		if activeSkill.skillModList:Flag(nil, "Condition:CanWither") or (activeSkill.minion and env.minion and env.minion.modDB:Flag(nil, "Condition:CanWither")) then
 			local effect = activeSkill.minion and 5 or m_floor(5 * (1 + modDB:Sum("INC", nil, "WitherEffect") / 100))
 			modDB:NewMod("WitherEffectStack", "MAX", effect)
-			if not activeSkill.minion and modDB:Flag(nil, "WitheredAddsChaosHitDamageTaken") then
-				modDB:NewMod("WitherChaosHitEffectStack", "MAX", effect)
+			if not activeSkill.minion then
+				modDB:NewMod("WitherPlayerEffectStack", "MAX", effect)
 			end
 		end
 		if activeSkill.skillModList:Flag(nil, "ApplyCriticalWeakness") then
@@ -2954,7 +2988,7 @@ function calcs.perform(env, skipEHP)
 										local srcList = new("ModList"):ModList()
 										srcList:ScaleAddList(buff.modList, mult)
 										srcList:ScaleAddList(extraAuraModList, mult)
-										setSpectreSource(srcList, buff.name, activeSkill, castingMinion)
+										setSpectreSource(srcList, buff.name, skillFlags, castingMinion)
 										mergeBuff(srcList, buffs, buff.name)
 									end
 								end
@@ -2969,7 +3003,7 @@ function calcs.perform(env, skipEHP)
 										local srcList = new("ModList"):ModList()
 										srcList:ScaleAddList(buff.modList, mult)
 										srcList:ScaleAddList(extraAuraModList, mult)
-										setSpectreSource(srcList, buff.name, activeSkill, castingMinion)
+										setSpectreSource(srcList, buff.name, skillFlags, castingMinion)
 										mergeBuff(srcList, minionBuffs, buff.name)
 									end
 								end
@@ -2979,7 +3013,7 @@ function calcs.perform(env, skipEHP)
 								local newModList = new("ModList"):ModList()
 								newModList:AddList(buff.modList)
 								newModList:AddList(extraAuraModList)
-								setSpectreSource(newModList, buff.name, activeSkill, castingMinion)
+								setSpectreSource(newModList, buff.name, skillFlags, castingMinion)
 								if buffExports["Aura"][buff.name] then
 									buffExports["Aura"][buff.name.."_Debuff"] = buffExports["Aura"][buff.name]
 								end
@@ -3018,19 +3052,32 @@ function calcs.perform(env, skipEHP)
 											end
 										end
 									end
-									setSpectreSource(srcList, nil, activeSkill, castingMinion)
+									setSpectreSource(srcList, nil, skillFlags, castingMinion)
 									mergeBuff(srcList, buffs, "Totem "..buff.name)
 								end
 							end
+						end
+					elseif buff.type == "Warcry" then
+						-- Warcries socketed into a meta minion like the Squire
+						if env.mode_buffs and activeMinionSkill.skillData.enable and castingMinion == env.minion then
+							local warcryName = buff.name:gsub(" Cry", ""):gsub("'s",""):gsub(" ","")
+							activeMinionSkill.minionBuffSkill = true
+							castingMinion.modDB.conditions["AffectedBy"..warcryName] = true
+							applyWarcryEmpowers(castingMinion, activeMinionSkill, warcryName)
+							mergeBuff(buff.modList, minionBuffs, buff.name)
 						end
 					elseif buff.type == "Curse" then
 						if env.mode_effective and activeMinionSkill.skillData.enable and (not enemyDB:Flag(nil, "Hexproof") or activeMinionSkill.skillTypes[SkillType.Mark]) then
 							local curse = {
 								name = buff.name,
 								priority = determineCursePriority(buff.name, activeMinionSkill),
+								isMark = activeMinionSkill.skillTypes[SkillType.Mark],
 							}
 							local inc = skillModList:Sum("INC", skillCfg, "CurseEffect") + enemyDB:Sum("INC", nil, "CurseEffectOnSelf")
-							local more = skillModList:More(skillCfg, "CurseEffect") * enemyDB:More(nil, "CurseEffectOnSelf") * calcLib.mod(skillModList, skillCfg, "Magnitude")
+							local more = skillModList:More(skillCfg, "CurseEffect") * calcLib.mod(skillModList, skillCfg, "Magnitude")
+							if not curse.isMark then
+								more = more * enemyDB:More(nil, "CurseEffectOnSelf")
+							end
 							curse.modList = new("ModList"):ModList()
 							curse.modList:ScaleAddList(buff.modList, (1 + inc / 100) * more)
 							t_insert(minionCurses, curse)
@@ -3230,7 +3277,8 @@ function calcs.perform(env, skipEHP)
 			if grantedEffect then
 				calcs.mergeSkillInstanceMods(env, gemModList, {
 					grantedEffect = grantedEffect,
-					level = value.level,
+					level = value.level or 1,
+					useDefaultCurseStats = not value.level,
 					quality = 0,
 				})
 				local curseModList = { }
@@ -3744,7 +3792,7 @@ function calcs.perform(env, skipEHP)
 		local effect = 0
 		for _, activeSkill in ipairs(env.player.activeSkillList) do
 			if source == "Config" then
-				-- Config exposure is a generic 20% exposure, so use any active skill that can apply this exposure as the source for skill-specific exposure effect.
+				-- Config exposure is a generic 30% exposure, so use any active skill that can apply this exposure as the source for skill-specific exposure effect.
 				if activeSkill.skillModList:HasMod("BASE", activeSkill.skillCfg, element.."ExposureChance") or activeSkill.skillModList:HasMod("FLAG", activeSkill.skillCfg, "InflictExposure") then
 					effect = m_max(effect, activeSkill.skillModList:Sum("INC", { source = "Skill" }, element.."ExposureEffect"))
 				end
@@ -3807,6 +3855,19 @@ function calcs.perform(env, skipEHP)
 		end
 		calcs.triggers(env, env.minion)
 		calcs.offence(env, env.minion, env.minion.mainSkill)
+		if env.player.mainSkill.skillData.playerPaysMinionCosts then
+			for _, cost in ipairs(env.data.costs) do
+				local resource = cost.Resource:gsub("Minute", "Second")
+				if env.minion.output[resource.."HasCost"] then
+					local key = resource.."Cost"
+					output[resource.."HasCost"] = true
+					output[key] = env.minion.output[key]
+					if env.player.breakdown and env.minion.breakdown then
+						env.player.breakdown[key] = env.minion.breakdown[key]
+					end
+				end
+			end
+		end
 	end
 
 	 -- Export modifiers to enemy conditions and stats for party tab
@@ -3906,7 +3967,7 @@ function calcs.perform(env, skipEHP)
 		end
 
 		for linkName, link in pairs(buffExports["Link"]) do
-			if linkName == "Flame Link" then
+			if linkName == "Flame Link" or linkName == "Holyflame Link" then
 				buffExports.PlayerMods["Life="..tostring(output["Life"])] = true
 			end
 			for _, mod in ipairs(link.modList) do

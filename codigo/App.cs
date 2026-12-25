@@ -10,7 +10,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
 [assembly: System.Reflection.AssemblyTitle("Overlay PoE 2")]
-[assembly: System.Reflection.AssemblyVersion("0.3.0.0")]
+[assembly: System.Reflection.AssemblyVersion("0.4.0.0")]
 
 namespace OverlayPoE2
 {
@@ -30,7 +30,7 @@ namespace OverlayPoE2
                 var corte = new Actualizador(Estado.Base); if (corte.Cortada && c < 0) { corte.Lanzar("--volver"); return; } // se apagó la PC a mitad de una actualización
                 var e = new Estado(); var v = new Ventana(e); app.MainWindow = v;
                 if (c >= 0) { v.ShowActivated = false; v.WindowStartupLocation = WindowStartupLocation.Manual; v.Left = -5000; v.Top = 0; }
-                v.Loaded += async (o, a) => { await e.Iniciar(c >= 0); if (c < 0) await Novedades(e, args); if (c >= 0) { try { await Capturar(e, v, args[c + 1]); } catch (Exception x) { File.WriteAllText(Path.Combine(args[c + 1], "error.txt"), x.ToString()); } app.Shutdown(); } };
+                v.Loaded += async (o, a) => { await e.Iniciar(c >= 0 && Array.IndexOf(args, "--datos") < 0); if (c < 0) await Novedades(e, args); if (c >= 0) { try { await Capturar(e, v, args[c + 1]); } catch (Exception x) { File.WriteAllText(Path.Combine(args[c + 1], "error.txt"), x.ToString()); } app.Shutdown(); } };
                 app.Run(v);
             }
             catch (Exception x) { Registro.Error(x); Environment.ExitCode = 1; if (Array.IndexOf(args, "--recien-actualizada") < 0) MessageBox.Show("No se pudo abrir la app: " + x.Message, "Overlay PoE 2"); }

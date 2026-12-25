@@ -1118,17 +1118,32 @@ local function applySocketGroupReimportState(socketGroup, state)
 	end
 end
 
+local function getSquireItemSet(itemsTab)
+	for _, id in ipairs(itemsTab.itemSetOrderList) do
+		local itemSet = itemsTab.itemSets[id]
+		if itemSet ~= itemsTab.activeItemSet and itemSet.title == "Squire" then
+			return itemSet
+		end
+	end
+	return itemsTab:NewItemSet(nil, "Squire")
+end
+
 function ImportTabClass:ImportItemsAndSkills(charData)
 	local charItemData = charData.equipment
+	local itemsTab = self.build.itemsTab
+	local squireSet = charData.squire and getSquireItemSet(itemsTab)
 	if self.controls.charImportItemsClearItems.state then
-		for _, slot in pairs(self.build.itemsTab.slots) do
+		for slotName, slot in pairs(itemsTab.slots) do
 			if slot.selItemId ~= 0 and not slot.nodeId then
-				self.build.itemsTab:DeleteItem(self.build.itemsTab.items[slot.selItemId])
+				itemsTab:DeleteItem(itemsTab.items[slot.selItemId])
+			end
+			if squireSet and not slot.nodeId and squireSet[slotName].selItemId ~= 0 then
+				itemsTab:DeleteItem(itemsTab.items[squireSet[slotName].selItemId], true)
 			end
 		end
-		for _, slotName in ipairs(self.build.itemsTab.runeSlotOrder) do
-			self.build.itemsTab.runeSlots[slotName]:SelByValue("None", "name")
-			self.build.itemsTab.activeItemSet[slotName].runeName = "None"
+		for _, slotName in ipairs(itemsTab.runeSlotOrder) do
+			itemsTab.runeSlots[slotName]:SelByValue("None", "name")
+			itemsTab.activeItemSet[slotName].runeName = "None"
 		end
 	end
 
@@ -1160,10 +1175,15 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 	for _, itemData in ipairs(charItemData) do
 		self:ImportItem(itemData)
 	end
+	if squireSet then
+		squireSet.weaponSet = 1
+		for _, itemData in ipairs(charData.squire) do
+			self:ImportItem(itemData, nil, squireSet)
+		end
+	end
 
 	-- Several default attacks share a name. Resolve variants from the same weapon pairs as CalcSetup.
 	local defaultSkills = { }
-	local itemsTab = self.build.itemsTab
 	for set = 1, itemsTab:GetWeaponSetCount() do
 		local mainItem = itemsTab.items[itemsTab.activeItemSet[weaponSetSlotName("Weapon 1", set)].selItemId]
 		local offItem = itemsTab.items[itemsTab.activeItemSet[weaponSetSlotName("Weapon 2", set)].selItemId]
@@ -1212,7 +1232,12 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 			local gem = gemId and self.build.data.gems[gemId]
 			if effect and effect.fromItem and (not gem or gem.uniqueTriggered) then
 				local name = (gem or effect).name:lower()
-				itemTriggeredSkills[name] = itemTriggeredSkills[name] == nil and grant or false
+				local existing = itemTriggeredSkills[name]
+				if existing == nil then
+					itemTriggeredSkills[name] = grant
+				elseif existing and existing.skillId ~= grant.skillId then
+					itemTriggeredSkills[name] = false
+				end
 			end
 		end
 	end
@@ -1417,6 +1442,15 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 			self.build.mainSocketGroup = restoredMainSocketGroup
 		end
 	end
+	if squireSet then
+		for _, group in ipairs(self.build.skillsTab.socketGroupList) do
+			local gem = group.gemList[1]
+			if gem and gem.skillId == "SquireCompanionPlayer" then
+				gem.skillMinionItemSet = squireSet.id
+				gem.skillMinionItemSetCalcs = squireSet.id
+			end
+		end
+	end
 	-- A default skill follows its current equipment, even if the saved group was disabled or moved.
 	for group, weaponSet in pairs(defaultWeaponSets) do
 		for set = 1, 3 do
@@ -1559,6 +1593,12 @@ function ImportTabClass:BuildModLinesFromIds(itemData, affixes)
 			local mod = findItemMod(itemMod.id)
 			-- Describe the stats as non-advanced lines
 			local lines = data.describeStats(itemMod.stats, "stat_descriptions")
+			local radiusPrefix = mod and data.jewelRadiusNodeTypePrefixes[mod.nodeType]
+			if radiusPrefix then
+				for i, line in ipairs(lines) do
+					lines[i] = radiusPrefix .. line
+				end
+			end
 			local advancedLines, ranges = getAdvancedModLines(mod, lines)
 			local affixList = ranges and affixes and affixes[itemMod.id] and affixLists[mod.type]
 			for i, line in ipairs(advancedLines) do
@@ -1589,9 +1629,11 @@ function ImportTabClass:BuildModLinesFromIds(itemData, affixes)
 	end
 	return out, prefixes, suffixes
 end
-function ImportTabClass:ImportItem(itemData, slotName)
+function ImportTabClass:ImportItem(itemData, slotName, itemSet)
 	if not slotName then
-		if itemData.inventoryId == "Chakra" then
+		if itemSet then
+			slotName = itemData.inventoryId and slotMap[itemData.inventoryId:match("^MercenaryCompanion(.+)")]
+		elseif itemData.inventoryId == "Chakra" then
 			slotName = self.build.itemsTab.runeSlotOrder[itemData.x + 1]
 			local slot = slotName and self.build.itemsTab.runeSlots[slotName]
 			if slot and itemData.baseType then
@@ -1639,17 +1681,16 @@ function ImportTabClass:ImportItem(itemData, slotName)
 		end
 	else
 		item.name = sanitiseText(itemData.typeLine)
-		for baseName, baseList in pairs(self.build.data.itemBasesByName) do
-			local s, e = item.name:find(baseName, 1, true)
-			if s and not self.build.data.renamedBases[baseName] then
-				item.baseName = baseName
-				item.namePrefix = item.name:sub(1, s - 1)
-				item.nameSuffix = item.name:sub(e + 1)
-				item.type = baseList[1].type
-				break
-			end
-		end
+		item.baseName = sanitiseText(itemData.baseType)
 		item.base = self.build.data.getItemBase(item.baseName)
+		if item.base then
+			local s, e = item.name:find(item.baseName, 1, true)
+			item.namePrefix = item.name:sub(1, s - 1)
+			item.nameSuffix = item.name:sub(e + 1)
+			item.type = item.base.type
+		else
+			ConPrintf("Unrecognised base in imported item: %s", item.name)
+		end
 	end
 	if not item.base or not item.rarity then
 		return
@@ -1707,7 +1748,7 @@ function ImportTabClass:ImportItem(itemData, slotName)
 
 	item.runes = { }
 	if itemData.socketedItems then
-		self:ImportSocketedItems(item, itemData.socketedItems, slotName, itemData.sockets)
+		self:ImportSocketedItems(item, itemData.socketedItems, slotName, itemData.sockets, itemSet)
 	end
 	if itemData.requirements and (not itemData.socketedItems or not itemData.socketedItems[1]) then
 		-- Requirements cannot be trusted if there are socketed gems, as they may override the item's natural requirements
@@ -1830,15 +1871,17 @@ function ImportTabClass:ImportItem(itemData, slotName)
 		else
 			self.build.itemsTab:AddItem(item, true)
 		end
-		if self.build.itemsTab.slots[slotName] then
-			self.build.itemsTab.slots[slotName]:SetSelItemId(item.id)
-		else
+		if not self.build.itemsTab.slots[slotName] then
 			ConPrintf("Unrecognised slot name in imported item: %s", slotName)
+		elseif itemSet then
+			itemSet[slotName].selItemId = item.id
+		else
+			self.build.itemsTab.slots[slotName]:SetSelItemId(item.id)
 		end
 	end
 end
 
-function ImportTabClass:ImportSocketedItems(item, socketedItems, slotName, sockets)
+function ImportTabClass:ImportSocketedItems(item, socketedItems, slotName, sockets, itemSet)
 	-- Build socket group list
 	for _, socketedItem in ipairs(socketedItems) do
 		if isValueInTable({ "Diamond", "Emerald", "Ruby", "Sapphire" }, socketedItem.baseType) then
@@ -1850,7 +1893,7 @@ function ImportTabClass:ImportSocketedItems(item, socketedItems, slotName, socke
 					end
 				end
 			end
-			self:ImportItem(socketedItem, slotName .. " Jewel Socket "..jewelSocketIndex)
+			self:ImportItem(socketedItem, slotName .. " Jewel Socket "..jewelSocketIndex, itemSet)
 		else
 			t_insert(item.runes, socketedItem.baseType)
 		end

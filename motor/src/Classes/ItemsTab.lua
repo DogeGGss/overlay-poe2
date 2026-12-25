@@ -23,6 +23,8 @@ for itemType, file in pairs({
 	["Weapon"] = "icon_weapon",
 	["Wand"] = "icon_weapon",
 	["Sceptre"] = "icon_weapon",
+	["Staff"] = "icon_weapon",
+	["Quarterstaff"] = "icon_weapon",
 	["Bow"] = "icon_bow",
 	["Quiver"] = "icon_quiver",
 	["Shield"] = "icon_shield",
@@ -2421,22 +2423,39 @@ function ItemsTabClass:GetValidRunesForItem(item)
 	local soulCoreTypes = item.socketedSoulCoreTypes
 	local uniqueItem = item.rarity == "UNIQUE" or item.rarity == "RELIC"
 	local jewellery = item.type == "Ring" or item.type == "Amulet" or item.type == "Belt"
+	local itemIsShield = item.base.tags and item.base.tags.shield
+	-- Rune names that already have a direct entry for this item's own type
+	local hasDirectEntry = { }
+	for _, rune in ipairs(runeModLines) do
+		if rune.slot == specificType then
+			hasDirectEntry[rune.name] = true
+		end
+	end
 	for _, rune in ipairs(runeModLines) do
 		if rune.slot == "None" then
 			t_insert(runes, rune)
-		elseif (rune.slot == baseType or rune.slot == specificType or (rune.type == "SoulCore" and soulCoreTypes[rune.slot])) and (not socketedItemType or rune.type == socketedItemType) and (not uniqueItem or rune.canSocketInUniqueItems) and (not jewellery or rune.canSocketInJewellery) then
-			local addedRune = addedRunes[rune.name]
-			if not addedRune then
-				addedRune = copyTable(rune, true)
-				addedRune.lines = { }
-				addedRune.modLines = { }
-				t_insert(runes, addedRune)
-				addedRunes[rune.name] = addedRune
+		else
+			local isDirectMatch = rune.slot == baseType or rune.slot == specificType
+			local isSoulCoreMatch = not isDirectMatch and rune.type == "SoulCore" and soulCoreTypes[rune.slot]
+			-- A shield base already gets its own shield-type entry (targe, buckler, etc.),
+			-- so the generic shield entry would be listed a second time
+			if isSoulCoreMatch and itemIsShield and rune.slot == "shield" and hasDirectEntry[rune.name] then
+				isSoulCoreMatch = false
 			end
-			addedRune.label = addedRune.label or rune.label
-			for index, line in ipairs(rune.lines) do
-				t_insert(addedRune.lines, line)
-				t_insert(addedRune.modLines, rune.modLines[index])
+			if (isDirectMatch or isSoulCoreMatch) and (not socketedItemType or rune.type == socketedItemType) and (not uniqueItem or rune.canSocketInUniqueItems) and (not jewellery or rune.canSocketInJewellery) then
+				local addedRune = addedRunes[rune.name]
+				if not addedRune then
+					addedRune = copyTable(rune, true)
+					addedRune.lines = { }
+					addedRune.modLines = { }
+					t_insert(runes, addedRune)
+					addedRunes[rune.name] = addedRune
+				end
+				addedRune.label = addedRune.label or rune.label
+				for index, line in ipairs(rune.lines) do
+					t_insert(addedRune.lines, line)
+					t_insert(addedRune.modLines, rune.modLines[index])
+				end
 			end
 		end
 	end
@@ -2740,7 +2759,7 @@ end
 
 -- Returns the slot icon matching the item's type, if there is one
 function ItemsTabClass:GetItemIcon(item)
-	return itemTypeIcons[item.type] or (item.base and item.base.weapon and itemTypeIcons["Weapon"])
+	return itemTypeIcons[item.type] or (item.base and item.base.weapon and itemTypeIcons["Weapon"] or (item.base and item.base.tags.shield and itemTypeIcons["Shield"]))
 end
 
 -- Returns the first slot in which the given item is equipped
@@ -2833,10 +2852,12 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 			return not item.clusterJewel or item.clusterJewel.sizeIndex <= node.expansionJewel.size
 		end
 	elseif item.type == "Flask" and slotType == "Flask" then
-		if item.base.subType == "Life" and slotName:match("Flask 1") then
+		local flaskType = item.base.subType
+		if (flaskType == "Life" and slotName:match("Flask 1")) or (flaskType == "Mana" and slotName:match("Flask 2")) then
 			return true
-		elseif item.base.subType == "Mana" and slotName:match("Flask 2") then
-			return true
+		elseif (flaskType == "Life" and slotName:match("Flask 2")) or (flaskType == "Mana" and slotName:match("Flask 1")) then
+			local belt = self.items[itemSet.Belt.selItemId]
+			return belt and belt.baseModList:Flag(nil, "LifeManaFlaskAnySlot")
 		end
 	elseif item.base.subType == "Transcendent Arm" and slotType == "Arm" then
 		return true
@@ -2844,7 +2865,7 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 		return true
 	elseif item.type == slotType then
 		return true
-	elseif item.type == "Jewel" and slotName:match("Jewel Socket") and not (item.rarity == "UNIQUE") then
+	elseif item.type == "Jewel" and slotName:match("Jewel Socket") and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC" then
 		local parentSlotName = slotName:gsub(" Jewel Socket %d", "") -- Ring 1 Jewel Socket 1 -> Ring 1
 		local slotItem = itemSet[parentSlotName] and self.items[itemSet[parentSlotName].selItemId]
 		-- Sekhema's Resolve restricts which base jewel can be socketed, other items (Tabula only for now) have no restriction
@@ -2876,7 +2897,7 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 		elseif weapon1Base.type == "Staff" and instrumentsOfPower then
 			return item.type == "Focus"
 		elseif weapon1Base == "Unarmed" or weapon1Base.tags.onehand or (giantsBlood and (weapon1Base.tags.axe or weapon1Base.tags.mace or weapon1Base.tags.sword)) then
-			return item.type == "Shield" or item.type == "Focus" or item.type == "Sceptre"
+			return item.type == "Targe" or item.type == "Buckler" or item.type == "Crest Shield" or item.type == "Tower Shield" or item.type == "Focus" or item.type == "Sceptre"
 					or (item.base.tags.one_hand_weapon and weapon1Base.type ~= "Wand" and weapon1Base.type ~= "Sceptre" and item.type ~= "Spear")
 					or (giantsBlood and (item.base.tags.axe or item.base.tags.mace or item.base.tags.sword))
 		end
@@ -2972,6 +2993,9 @@ function ItemsTabClass:CraftItem()
 				end
 				item.itemSocketCount = #item.sockets
 			end
+		end
+		if base.base.jewelSocketLimit then
+			item.jewelSocketCount = base.base.jewelSocketLimit
 		end
 		local raritySel = controls.rarity.selIndex
 		if base.base.flask
@@ -3640,7 +3664,7 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 				return modA.level > modB.level
 			end)
 		elseif sourceId == "ESSENCE" then
-			local itemType = (self.displayItem.type == "Staff" and self.displayItem.base.subType) or self.displayItem.type
+			local itemType = self.displayItem.type
 			for _, essence in pairs(self.build.data.essences) do
 				local modId = essence.mods[itemType]
 				if modId then
@@ -3910,6 +3934,47 @@ function ItemsTabClass:FormatItemSource(text)
 			   :gsub("prophecy{([^}]+)}",colorCodes.PROPHECY.."%1"..colorCodes.SOURCE)
 end
 
+-- Compares the item in the main skill minion's item set without changing the player's equipment
+function ItemsTabClass:AddMinionItemCompareToTooltip(tooltip, item, hoveredSlot, calcFunc, calcBase)
+	local minion = self.build.calcsTab.mainEnv.minion
+	local itemSet = minion and minion.itemSet
+	if not itemSet then
+		return
+	end
+	local hoveredSlotName = type(hoveredSlot) == "table" and hoveredSlot.slotName or hoveredSlot
+	local slotNames = { }
+	for slotName in pairsSortByKey(minion.uses) do
+		t_insert(slotNames, slotName)
+		local parentItem = minion.itemList[slotName]
+		for i = 1, parentItem and parentItem.jewelSocketCount or 0 do
+			t_insert(slotNames, slotName .. " Jewel Socket " .. i)
+		end
+	end
+	for _, slotName in ipairs(slotNames) do
+		local setSlotName = weaponSetSlotName(slotName, itemSet.weaponSet)
+		-- A slot being hovered belongs to the active item set
+		local affected = not main.slotOnlyTooltips or not hoveredSlot or itemSet.id == self.activeItemSetId and hoveredSlotName == setSlotName
+		local usable = item.type == "Jewel" or not self.slots[slotName].weaponSet or itemLib.canEquipMinionWeapon(minion.type, item)
+		if affected and usable and self:IsItemValidForSlot(item, setSlotName, itemSet, {}) then
+			local selItem = self.items[itemSet[setSlotName].selItemId]
+			local minionItems = { id = itemSet.id, [slotName] = item ~= selItem and item or false }
+			local tags = item.base.tags
+			-- An off-hand already held alongside a two-hander stays when swapping to another weapon that allows it
+			local keepsOffHand = selItem and selItem.base.tags.twohand and (tags.axe or tags.mace or tags.sword)
+			if slotName == "Weapon 1" and item ~= selItem and tags.twohand and not keepsOffHand then
+				minionItems["Weapon 2"] = false
+			end
+			local header
+			if item == selItem then
+				header = s_format("^7Removing this item from %s's %s will give you:", minion.minionData.name, slotName)
+			else
+				header = s_format("^7Equipping this item in %s's %s will give you:%s", minion.minionData.name, slotName,
+					selItem and "\n(replacing " .. colorCodes[selItem.rarity] .. selItem.name .. "^7)" or "")
+			end
+			self.build:AddStatComparesToTooltip(tooltip, calcBase, calcFunc({ minionItems = minionItems }), header)
+		end
+	end
+end
 function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 	local fontSizeSmall = main.showFlavourText and 16 or 14
 	local fontSizeBig = main.showFlavourText and 18 or 16
@@ -4687,6 +4752,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 		end
 
 		tooltip:AddLine(14, colorCodes.TIP .. "Tip: Press Ctrl+D"..itemTabHint.." to disable the display of stat differences.")
+		self:AddMinionItemCompareToTooltip(tooltip, item, slot, calcFunc, calcBase)
 
 		local function getReplacedItemAndOutput(compareSlot)
 			local selItem = self.items[compareSlot.selItemId]
@@ -4698,11 +4764,13 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 				selItem, output = getReplacedItemAndOutput(compareSlot)
 			end
 			local header
+			-- The label of a jewel socket doesn't say which item it is in
+			local slotLabel = compareSlot.parentSlot and baseWeaponSlotName(compareSlot.slotName) or compareSlot.label or compareSlot.slotName
 			if item == selItem then
-				header = "^7Removing this item from " .. compareSlot.label .. " will give you:"
+				header = "^7Removing this item from " .. slotLabel .. " will give you:"
 			else
 				header = string.format("^7Equipping this item in %s will give you:%s",
-					compareSlot.label or compareSlot.slotName,
+					slotLabel,
 					selItem and "\n(replacing " .. colorCodes[selItem.rarity] .. selItem.name .. "^7)" or "")
 			end
 			self.build:AddStatComparesToTooltip(tooltip, calcBase, output, header)

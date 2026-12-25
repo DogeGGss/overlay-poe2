@@ -21,4 +21,4 @@ Las instrucciones están en [LEEME.txt](LEEME.txt). Es una versión de prueba pa
 ## Créditos
 
 Hecho sin fines de lucro. No está afiliado a Grinding Gear Games ni avalado por esa empresa.
-La carpeta `motor` contiene una copia recortada de [PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) 0.27.0, con licencia MIT ([LICENSE.md](motor/LICENSE.md)).
+La carpeta `motor` contiene una copia recortada de [PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) 0.28 con la [propuesta 3009](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3009) (revisión `8a9a7cc`), con licencia MIT ([LICENSE.md](motor/LICENSE.md)).

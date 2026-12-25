@@ -31,7 +31,7 @@ end
 
 ---------------------------------------------------------------- nombres en español
 local ES = {
-	AverageHit = "Golpe promedio", AverageDamage = "Daño promedio", AverageBurstDamage = "Daño promedio de ráfaga", WarcryCastTime = "Tiempo de grito", ChannelTime = "Tiempo de canalización",
+	Toughness = "Dureza", 	AverageHit = "Golpe promedio", AverageDamage = "Daño promedio", AverageBurstDamage = "Daño promedio de ráfaga", WarcryCastTime = "Tiempo de grito", ChannelTime = "Tiempo de canalización",
 	HitSpeed = "Golpes por segundo", PreEffectiveCritChance = "Prob. de crítico", CritChance = "Prob. de crítico efectiva", CritMultiplier = "Multiplicador de crítico", HitChance = "Prob. de acertar",
 	AccuracyHitChanceUncapped = "Prob. de acertar sin tope", TotalDPS = "DPS de golpes", TotalDot = "DPS de daño en el tiempo", WithDotDPS = "DPS total con daño en el tiempo", BleedDPS = "DPS de sangrado",
 	IgniteDPS = "DPS de ignición", PoisonDPS = "DPS de veneno", WithBleedDPS = "DPS total con sangrado", WithIgniteDPS = "DPS total con ignición", WithPoisonDPS = "DPS total con veneno", TotalDotDPS = "DPS total en el tiempo",
@@ -63,6 +63,8 @@ local function category(stat)
 	return "Daño"
 end
 
+local nodeStats
+local notes = {}
 ---------------------------------------------------------------- estadísticas
 local function flagsOf(actor)
 	return actor and actor.mainSkill and actor.mainSkill.activeEffect and actor.mainSkill.activeEffect.statSet and actor.mainSkill.activeEffect.statSet.skillFlags or {}
@@ -195,16 +197,26 @@ local SLOT_ES = { ["Weapon 1"] = "Arma", ["Weapon 2"] = "Mano izquierda", ["Weap
 local function slotLabel(name)
 	return SLOT_ES[name] or (name:gsub("^Charm", "Amuleto menor"):gsub("^Jewel %d+", "Joya"))
 end
-local function itemInfo(item)
+local itemInfo
+function itemInfo(item, b, slotName)
 	if not item then return nil end
-	local mods = {}
+	local mods, unread, reflects = {}, {}, nil
 	for _, listName in ipairs({ "enchantModLines", "runeModLines", "implicitModLines", "explicitModLines" }) do
 		for _, line in ipairs(item[listName] or {}) do
 			local ok, shown = pcall(function() return item:CheckModLineVariant(line) end)
-			if not ok or shown then mods[#mods + 1] = clean(itemLib.formatModLine and itemLib.formatModLine(line) or line.line) end
+			if not ok or shown then
+				mods[#mods + 1] = clean(itemLib.formatModLine and itemLib.formatModLine(line) or line.line)
+				if line.extra and not mods[#mods]:find("Reflects opposite", 1, true) then unread[#unread + 1] = mods[#mods] end
+			end
 		end
 	end
-	return { name = clean(item.title or item.name), base = clean(item.baseName), rarity = item.rarity, mods = mods }
+	-- Kalandra copia el otro anillo: PoB lo calcula y acá se muestra qué copia
+	if b and (item.name or ""):match("Kalandra.s Touch") then
+		local other = b.itemsTab.slots[slotName == "Ring 1" and "Ring 2" or "Ring 1"]
+		other = other and b.itemsTab.items[other.selItemId]
+		reflects = other and other ~= item and itemInfo(other) or nil
+	end
+	return { name = clean(item.title or item.name), base = clean(item.baseName), rarity = item.rarity, mods = mods, unread = unread, reflects = reflects }
 end
 local function slotItem(b, slotName)
 	local slot = b and b.itemsTab and b.itemsTab.slots[slotName]
@@ -215,7 +227,7 @@ local function gearList()
 	for _, slot in ipairs(build.itemsTab.orderedSlots) do
 		if not slot.nodeId then
 			local a, b = currentLoaded and slotItem(build, slot.slotName), goal and slotItem(goal, slot.slotName)
-			if a or b then list[#list + 1] = { slot = slot.slotName, label = slotLabel(slot.slotName), cur = itemInfo(a), goal = itemInfo(b) } end
+			if a or b then list[#list + 1] = { slot = slot.slotName, label = slotLabel(slot.slotName), cur = itemInfo(a, build, slot.slotName), goal = itemInfo(b, goal, slot.slotName) } end
 		end
 	end
 	return list
@@ -280,6 +292,45 @@ local function treeDiff()
 	return { cur = ca, goal = cb, common = common, missing = missing, extra = extra }
 end
 
+-- Suma los textos de las pasivas: "10% increased X" dos veces es "20% increased X"
+function nodeStats(nodes)
+	local map, list = {}, {}
+	for _, node in ipairs(nodes) do
+		for _, raw in ipairs(node.sd or {}) do
+			local line = clean(raw)
+			local n = line:match("^[+-]?%d+%.?%d*") or line:match("^Gain (%d+%.?%d*)%% of")
+			local key = n and line:gsub((n:gsub("%p", "%%%0")), "#", 1) or line
+			if not map[key] then map[key] = { key = key, sum = 0, count = 0, value = n ~= nil, plus = n and n:sub(1, 1) == "+" or false }; list[#list + 1] = map[key] end
+			map[key].count = map[key].count + 1
+			if n then map[key].sum = map[key].sum + tonumber(n) end
+		end
+	end
+	return list
+end
+local function treeStats()
+	local rows, by = {}, {}
+	for _, side in ipairs({ { "cur", currentLoaded and build or false }, { "goal", goal or false } }) do
+		local sets = { [0] = {} }
+		for _, node in pairs(side[2] and side[2].spec.allocNodes or {}) do
+			if node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then local m = node.allocMode or 0; sets[m] = sets[m] or {}; table.insert(sets[m], node) end
+		end
+		for m, nodes in pairs(sets) do
+			for _, s in ipairs(nodeStats(nodes)) do
+				local k = m .. s.key
+				if not by[k] then by[k] = { set = m, text = s.key, value = s.value, plus = s.plus }; rows[#rows + 1] = by[k] end
+				by[k][side[1]] = s.value and s.sum or s.count
+			end
+		end
+	end
+	table.sort(rows, function(x, y)
+		if x.set ~= y.set then return x.set < y.set end
+		if x.value ~= y.value then return x.value end
+		if x.text ~= y.text then return x.text:gsub("^[^%a]+", "") < y.text:gsub("^[^%a]+", "") end
+		return false
+	end)
+	return rows
+end
+
 ---------------------------------------------------------------- foto completa
 local function buildInfo(b)
 	if not b then return nil end
@@ -303,16 +354,24 @@ local function resistRows(a, b)
 	end
 	return rows
 end
+local findSquire
 local function warnings(b)
-	local list, o = {}, b and b.calcsTab.mainOutput
+	local list, o, parts = {}, b and b.calcsTab.mainOutput, {}
 	if not o then return list end
+	local _, squireGroup = findSquire(b)
+	local function ofSquire(source)
+		for _, gem in ipairs(source and source.sourceGem and squireGroup and squireGroup.gemList or {}) do if gem == source.sourceGem then return true end end
+		return false
+	end
 	for _, at in ipairs({ { "Str", "Fuerza" }, { "Dex", "Destreza" }, { "Int", "Inteligencia" } }) do
 		local req, have = o["Req" .. at[1]] or 0, o[at[1]] or 0
-		if type(req) == "number" and req > have then list[#list + 1] = ("Te faltan %d de %s para lo que llevas puesto"):format(math.ceil(req - have), at[2]) end
+		if type(req) == "number" and req > have and not ofSquire(o["Req" .. at[1] .. "Item"]) then parts[#parts + 1] = ("%d de %s"):format(math.ceil(req - have), at[2]) end
 	end
+	if #parts > 0 then list[#list + 1] = "Te faltan " .. table.concat(parts, ", ", 1, math.max(1, #parts - 1)) .. (#parts > 1 and " y " .. parts[#parts] or "") .. " para lo que llevas puesto" end
 	if (o.SpiritUnreserved or 0) < 0 then list[#list + 1] = ("Te pasas %d de espíritu"):format(-o.SpiritUnreserved) end
 	return list
 end
+local function findSquireAny() return (currentLoaded and findSquire(build) or goal and findSquire(goal)) and true or false end
 local function snapshot()
 	local a, b = currentLoaded and build.calcsTab.mainOutput or nil, goal and goal.calcsTab.mainOutput or nil
 	local pa, pb = currentLoaded and build.calcsTab.mainEnv.player or nil, goal and goal.calcsTab.mainEnv.player or nil
@@ -334,8 +393,119 @@ local function snapshot()
 		loadouts = loadouts(), loadout = goal and goal.treeTab.activeSpec or 0,
 		resist = resistRows(a, b), stats = statRows(a, flagsOf(pa), b, flagsOf(pb)), warnings = warnings(currentLoaded and build or nil),
 		penalty = currentLoaded and (build.configTab.input.resistancePenalty or -60) or nil, penaltyFixed = penalty ~= nil,
-		gear = gearList(), gems = gemList(), tree = treeDiff(), all = all, engine = launch.versionNumber or "?",
+		gear = gearList(), gems = gemList(), tree = treeDiff(), treeStats = treeStats(), notes = currentLoaded and notes or {}, squire = findSquireAny(), all = all, engine = launch.versionNumber or "?",
 	}
+end
+
+---------------------------------------------------------------- lectura del personaje que manda GGG
+-- Cada cosa que no se puede leer queda anotada: un ítem no debe desaparecer en silencio.
+local RARITY = { normal = 0, magic = 1, rare = 2, unique = 3, relic = 9, foil = 9 }
+local KNOWN_FRAME = { [0] = true, true, true, true, [9] = true, [10] = true, [11] = true, [12] = true, [13] = true, [14] = true }
+local INV_ES = { Weapon = "Arma", Offhand = "Mano izquierda", Weapon2 = "Arma (set 2)", Offhand2 = "Mano izquierda (set 2)", Helm = "Casco", BodyArmour = "Pecho", Gloves = "Guantes", Boots = "Botas", Amulet = "Amuleto", Ring = "Anillo izquierdo", Ring2 = "Anillo derecho", Ring3 = "Tercer anillo", Belt = "Cinturón" }
+local STAND_IN = { Helm = "Helmet", BodyArmour = "Body Armour", Gloves = "Gloves", Boots = "Boots", Amulet = "Amulet", Ring = "Ring", Ring2 = "Ring", Ring3 = "Ring", Belt = "Belt" }
+local function plain(s) return (tostring(s or ""):gsub("%[([^%]|]*)|?([^%]]*)%]", function(a, b) return b ~= "" and b or a end)) end
+local function prepareItem(it, squire)
+	it.name, it.typeLine, it.ilvl = it.name or "", it.typeLine or it.baseType or "", it.ilvl or 0
+	local inv = tostring(it.inventoryId or ""):gsub("^MercenaryCompanion", "")
+	local label = INV_ES[inv]
+	if not label then return end
+	if squire then label = label .. " del Squire" end
+	if not KNOWN_FRAME[it.frameType or -1] then
+		local text = tostring(it.rarity or it.frameTypeId or ""):lower()
+		for word, id in pairs(RARITY) do if text:find(word, 1, true) then it.frameType = id end end
+		if not KNOWN_FRAME[it.frameType or -1] then it.frameType = it.name ~= "" and 2 or 0 end
+	end
+	local function base(name) return name and data.getItemBase(sanitiseText(name)) and sanitiseText(name) or nil end
+	local found = base(it.typeLine) or base(it.baseType)
+	if not found then
+		local best
+		for name in pairs(data.itemBasesByName) do if it.typeLine:find(name, 1, true) and (not best or #name > #best) then best = name end end
+		found = best
+	end
+	if found then
+		if it.name ~= "" then it.typeLine = found end
+		return
+	end
+	-- La base más simple de esa ranura: solo hace falta para colgarle los modificadores, sin pedir atributos
+	local kind, pick, low = STAND_IN[inv], nil, nil
+	for name, list in pairs(kind and data.itemBasesByName or {}) do
+		local b = list[1]
+		if b.type == kind then
+			local q = b.req or {}
+			local cost = (q.level or 0) * 1000 + (q.str or 0) + (q.dex or 0) + (q.int or 0) + #(b.implicitLines or {}) * 1e6
+			if not pick or cost < low or cost == low and name < pick then pick, low = name, cost end
+		end
+	end
+	if pick then
+		notes[#notes + 1] = ("%s: PoB no conoce la base %s. Cuento sus modificadores, pero no lo que aporta la base"):format(label, it.typeLine)
+		if it.name == "" then it.name = it.typeLine end
+		it.typeLine, it.implicitMods = pick, it.implicitMods or {}
+		if it.frameType < 2 then it.frameType = 2 end
+	else
+		notes[#notes + 1] = ("%s: PoB no conoce %s y no lo cuenta"):format(label, it.typeLine)
+	end
+end
+-- GGG manda el total de las recompensas de campaña; si el árbol no trae alguna, se suma la parte que falta
+local function questRewards(stats)
+	local want, have, order = {}, {}, {}
+	local function add(to, line)
+		line = plain(line):gsub("^%s+", ""):gsub("%s+$", "")
+		local n = line:match("^[+-]?(%d+%.?%d*)")
+		local key = n and line:gsub("^([+-]?)%d+%.?%d*", "%1#")
+		if key and key:find("Resistance", 1, true) then
+			if not want[key] and to == want then order[#order + 1] = key end
+			to[key] = (to[key] or 0) + tonumber(n)
+		end
+	end
+	for _, s in ipairs(stats) do for line in tostring(s):gmatch("[^\n]+") do add(want, line) end end
+	for _, node in pairs(build.spec.allocNodes) do if node.isQuestReward then for _, line in ipairs(node.sd or {}) do add(have, clean(line)) end end end
+	local missing = {}
+	for _, key in ipairs(order) do local d = want[key] - (have[key] or 0) if d > 0 then missing[#missing + 1] = (key:gsub("#", tostring(d))) end end
+	if #missing == 0 then return end
+	local set = build.configTab.configSets[build.configTab.activeConfigSetId]
+	set.customModsList = set.customModsList or {}
+	table.insert(set.customModsList, { title = "Campaña", enabled = true, text = table.concat(missing, "\n") })
+	build.configTab:BuildModList()
+	build.buildFlag = true
+	notes[#notes + 1] = "Sumé estas recompensas de campaña, que no venían en el árbol: " .. table.concat(missing, ", ")
+end
+local function importChar(c)
+	notes = {}
+	for _, it in ipairs(c.equipment) do prepareItem(it) end
+	for _, it in ipairs(c.squire or {}) do prepareItem(it, true) end
+	for _, it in ipairs(c.jewels) do it.name, it.typeLine, it.ilvl = it.name or "", it.typeLine or it.baseType or "", it.ilvl or 0 end
+	for _, s in ipairs(c.skills) do s.typeLine = s.typeLine or s.baseType or "" end
+	local tab, known = build.importTab, main:LoadTree(latestTreeVersion).nodes
+	local unknown = 0
+	for _, id in ipairs(c.passives.hashes) do if not known[id] then unknown = unknown + 1 end end
+	if unknown > 0 then notes[#notes + 1] = ("PoB no conoce %d de tus pasivas y no las cuenta"):format(unknown) end
+	-- Un ítem raro no debe impedir que se lea el resto
+	local importItem, popup = tab.ImportItem, main.OpenMessagePopup
+	tab.ImportItem = function(self, it, ...)
+		local ok, err = pcall(importItem, self, it, ...)
+		if not ok then notes[#notes + 1] = ("%s: PoB no pudo leer %s"):format(INV_ES[it.inventoryId] or "Ítem", it.name ~= "" and it.name or it.typeLine) end
+	end
+	main.OpenMessagePopup = function(_, title, text)
+		if title == "Unrecognised Gems" then notes[#notes + 1] = "PoB no conoce estas gemas y no las cuenta: " .. clean(text):gsub("^[^\n]*\n", ""):gsub("\n", ", ") end
+	end
+	local ok, err = pcall(function() tab:ImportPassiveTreeAndJewels(c); tab:ImportItemsAndSkills(c) end)
+	tab.ImportItem, main.OpenMessagePopup = nil, nil
+	if tab.ImportItem ~= importItem then tab.ImportItem = importItem end
+	if main.OpenMessagePopup ~= popup then main.OpenMessagePopup = popup end
+	if not ok then error(err, 0) end
+	for _, it in ipairs(c.equipment) do
+		local slot = ({ Helm = "Helmet", BodyArmour = "Body Armour", Gloves = "Gloves", Boots = "Boots", Amulet = "Amulet", Ring = "Ring 1", Ring2 = "Ring 2", Belt = "Belt", Weapon = "Weapon 1" })[it.inventoryId]
+		if slot and build.itemsTab.slots[slot].selItemId == 0 and not table.concat(notes, "\n"):find(INV_ES[it.inventoryId] .. ":", 1, true) then
+			notes[#notes + 1] = ("%s: PoB no pudo leer %s y no lo cuenta"):format(INV_ES[it.inventoryId], it.name ~= "" and it.name or it.typeLine)
+		end
+	end
+	local lost = 0
+	for _, id in ipairs(c.passives.hashes) do if known[id] and not build.spec.allocNodes[id] then lost = lost + 1 end end
+	for _, list in pairs(c.passives.specialisations) do for _, id in ipairs(list) do if known[id] and not build.spec.allocNodes[id] then lost = lost + 1 end end end
+	if lost > 0 then notes[#notes + 1] = ("PoB no pudo conectar %d de tus pasivas y no las cuenta"):format(lost) end
+	questRewards(c.passives.quest_stats)
+	-- PoB adivina el acto por los puntos de pasivas y se queda corto si guardaste puntos: a este nivel la campaña ya terminó
+	if (c.level or 1) >= 65 then build.configTab.input.resistancePenalty = -60; build.configTab:BuildModList() end
 end
 
 ---------------------------------------------------------------- acciones
@@ -349,6 +519,7 @@ function A.goal(xml)
 end
 local function isBuildXml(xml) return xml:find("<PathOfBuilding2", 1, true) ~= nil end
 function A.currentXml(xml)
+	notes = {}
 	if not isBuildXml(xml) then error("El archivo no parece una build de Path of Building 2") end
 	loadBuildFromXML(xml, "Actual")
 	currentLoaded, ownConfig = true, copyTable(build.configTab.input)
@@ -367,8 +538,7 @@ function A.currentChar(json)
 	build.characterLevel, build.characterLevelAutoMode = c.level or 1, false
 	local tab = build.importTab
 	tab.controls.charImportItemsClearSkills.state, tab.controls.charImportItemsClearItems.state = true, true
-	tab:ImportPassiveTreeAndJewels(c)
-	tab:ImportItemsAndSkills(c)
+	importChar(c)
 	build.characterLevel = c.level or build.characterLevel
 	build.buildFlag = true
 	runCallback("OnFrame")
@@ -406,6 +576,177 @@ end
 function A.snapshot() return snapshot() end
 function A.clearGoal() goal, wantedSkill = nil, nil; sync(); return snapshot() end
 function A.clearCurrent() currentLoaded, ownConfig, wantedSkill = nil, nil, nil; sync(); return snapshot() end
+
+---------------------------------------------------------------- daño por habilidad, sets de armas y Squire
+-- Calcula una habilidad sin cambiar la elegida en la app
+local function run(b, gi, si, set)
+	local calcs, group = b.calcsTab.calcs, b.skillsTab.socketGroupList[gi]
+	local old = group and group.mainActiveSkill
+	if group and si then group.mainActiveSkill = si end
+	wipeGlobalCache()
+	local ok, env = pcall(function()
+		local env = calcs.initEnv(b, "CALCULATOR", { mainSocketGroup = gi, weaponSet = set })
+		env.triggerSourceCache = {}
+		calcs.perform(env)
+		return env
+	end)
+	if group then group.mainActiveSkill = old end
+	wipeGlobalCache()
+	if not ok then return nil, env end
+	return env
+end
+local function skillNumbers(o)
+	if not o then return nil end
+	local own = (o.CombinedDPS or 0) > 0 or (o.TotalDPS or 0) > 0 or (o.AverageDamage or 0) > 0
+	local m = not own and o.Minion or o
+	return { hit = num(m.AverageDamage or 0), speed = num(m.HitSpeed or m.Speed or 0), dps = num((m.CombinedDPS or 0) > 0 and m.CombinedDPS or m.TotalDPS or 0), crit = num(m.CritChance or 0), minion = m ~= o }
+end
+local function usesSet(b, group, n) return group["set" .. n] ~= false end
+local function setLabel(b, group)
+	local list = {}
+	for n = 1, b.itemsTab:GetWeaponSetCount() do if usesSet(b, group, n) then list[#list + 1] = n end end
+	return #list == 1 and "Set " .. list[1] or "Todos los sets"
+end
+local function groupMain(group)
+	for _, gem in ipairs(group.gemList or {}) do
+		local ge = gem.grantedEffect or (gem.gemData and gem.gemData.grantedEffect)
+		if not (ge and ge.support) then local n = clean(ge and ge.name or gem.nameSpec) if n ~= "" then return n end end
+	end
+	return ""
+end
+function A.skills()
+	local rows, by = {}, {}
+	for _, side in ipairs({ { "goal", goal or false }, { "cur", currentLoaded and build or false } }) do
+		local b = side[2]
+		for _, e in ipairs(b and skillEntries(b) or {}) do
+			if e.enabled and not (by[e.name] and by[e.name][side[1]]) then
+				local env = run(b, e.group, e.index)
+				local n = env and skillNumbers(env.player.output)
+				if n then
+					local group = b.skillsTab.socketGroupList[e.group]
+					n.set = setLabel(b, group)
+					if not by[e.name] then by[e.name] = { name = e.name, group = groupMain(group) }; rows[#rows + 1] = by[e.name] end
+					by[e.name][side[1]] = n
+				end
+			end
+		end
+	end
+	table.sort(rows, function(x, y)
+		local function v(r) return math.max(r.cur and r.cur.dps or 0, r.goal and r.goal.dps or 0) end
+		if v(x) ~= v(y) then return v(x) > v(y) end
+		return x.name < y.name
+	end)
+	return { list = rows }
+end
+
+local function setsOf(b)
+	if not b then return nil end
+	local res, outs = { sets = {} }, {}
+	local main = b.mainSocketGroup
+	local count = b.itemsTab:GetWeaponSetCount()
+	for n = 1, count do
+		local names, first = {}, nil
+		for gi, group in ipairs(b.skillsTab.socketGroupList) do
+			if group.enabled ~= false and usesSet(b, group, n) then
+				first = first or gi
+				for si, skill in ipairs(group.displaySkillList or {}) do
+					local ge = skill.activeEffect and skill.activeEffect.grantedEffect
+					if ge and ge.name then
+						local env = run(b, gi, si, n)
+						local v = env and skillNumbers(env.player.output) or {}
+						names[#names + 1] = { name = ge.name, only = setLabel(b, group) ~= "Todos los sets", hit = v.hit, dps = v.dps }
+					end
+				end
+			end
+		end
+		local g = b.skillsTab.socketGroupList[main]
+		local same = g and usesSet(b, g, n)
+		local env = run(b, same and main or first or main, nil, n)
+		outs[n] = env and { out = env.player.output, flags = flagsOf(env.player), same = same } or nil
+		local suffix = n == 1 and "" or n == 2 and " Swap" or " Set 3"
+		local points, nodes = 0, {}
+		for _, node in pairs(b.spec.allocNodes) do if node.allocMode == n then points = points + 1; nodes[#nodes + 1] = node end end
+		table.sort(names, function(x, y) if (x.dps or 0) ~= (y.dps or 0) then return (x.dps or 0) > (y.dps or 0) end return x.name < y.name end)
+		res.sets[n] = { n = n, main = itemInfo(slotItem(b, "Weapon 1" .. suffix)), off = itemInfo(slotItem(b, "Weapon 2" .. suffix)), skills = names, points = points, stats = nodeStats(nodes), active = b.itemsTab.activeItemSet.weaponSet == n }
+	end
+	local x, y = outs[1], outs[2]
+	if x and y then
+		local both, rows = x.same and y.same, {}
+		for _, r in ipairs(statRows(x.out, x.flags, y.out, y.flags, true)) do
+			if both or (r.cat ~= "Daño" and r.cat ~= "Costos" and r.cat ~= "Esbirros") then rows[#rows + 1] = r end
+		end
+		res.rows, res.damage = rows, both and mainSkillName(b) or nil
+	end
+	return res
+end
+function A.sets() return { cur = setsOf(currentLoaded and build or nil), goal = setsOf(goal) } end
+
+local SQUIRE = "SquireCompanionPlayer"
+function findSquire(b)
+	for gi, group in ipairs(b and b.skillsTab and b.skillsTab.socketGroupList or {}) do
+		for _, gem in ipairs(group.gemList or {}) do
+			if gem.skillId == SQUIRE or (gem.gemData and gem.gemData.grantedEffectId == SQUIRE) then return gi, group, gem end
+		end
+	end
+end
+local function squireOf(b)
+	local gi, group, gem = findSquire(b)
+	if not gi then return nil end
+	local index = 1
+	for si, skill in ipairs(group.displaySkillList or {}) do if skill.activeEffect.grantedEffect.id == SQUIRE then index = si end end
+	local old = gem.skillMinionSkill
+	local env = run(b, gi, index)
+	local res = { level = nil, skills = {}, gear = {}, gems = {} }
+	local minion = env and env.minion
+	if minion then
+		res.level = minion.level
+		res.out, res.flags = minion.output, flagsOf(minion)
+		local best = -1
+		for k, skill in ipairs(minion.activeSkillList or {}) do
+			gem.skillMinionSkill = k
+			local e2 = run(b, gi, index)
+			local o = e2 and e2.minion and e2.minion.output
+			local v = skillNumbers(o) or {}
+			v.name, v.level = skill.activeEffect.grantedEffect.name, skill.activeEffect.level
+			res.skills[#res.skills + 1] = v
+			if o and (v.dps or 0) > best then best, res.out, res.flags, res.skill = v.dps or 0, o, flagsOf(e2.minion), v.name end
+		end
+	end
+	gem.skillMinionSkill = old
+	local set = b.itemsTab.itemSets[gem.skillMinionItemSet or -1]
+	if set and set == b.itemsTab.activeItemSet then res.shared = true end
+	for _, slot in ipairs(b.itemsTab.orderedSlots) do
+		local name = slot.slotName
+		if set and not slot.nodeId and type(set[name]) == "table" and (set[name].selItemId or 0) ~= 0 then res.gear[name] = itemInfo(b.itemsTab.items[set[name].selItemId]) end
+	end
+	for _, g in ipairs(group.gemList) do
+		local ge = g.grantedEffect or (g.gemData and g.gemData.grantedEffect)
+		res.gems[#res.gems + 1] = { name = clean(ge and ge.name or g.nameSpec), level = g.level, quality = g.quality, support = ge and ge.support and true or false }
+	end
+	return res
+end
+function A.squire()
+	local a, b = squireOf(currentLoaded and build or nil), squireOf(goal)
+	if not a and not b then return { has = false } end
+	local rows = statRows(a and a.out, a and a.flags or {}, b and b.out, b and b.flags or {}, false, true)
+	for _, e in ipairs({ { "Armour", "Armadura" }, { "Evasion", "Evasión" }, { "BlockChance", "Prob. de bloqueo", "%" }, { "Str", "Fuerza" }, { "Dex", "Destreza" }, { "Int", "Inteligencia" } }) do
+		local x, y = a and a.out and num(a.out[e[1]]), b and b.out and num(b.out[e[1]])
+		if (x or 0) ~= 0 or (y or 0) ~= 0 then rows[#rows + 1] = { id = "", stat = e[1], label = e[2], cur = x, goal = y, dec = 0, suffix = e[3] or "", lower = false } end
+	end
+	local gear, seen, skills, by = {}, {}, {}, {}
+	for _, slot in ipairs(build.itemsTab.orderedSlots) do
+		local n = slot.slotName
+		local x, y = a and a.gear[n], b and b.gear[n]
+		if (x or y) and not seen[n] then seen[n] = true; gear[#gear + 1] = { slot = n, label = slotLabel(n), cur = x, goal = y } end
+	end
+	for _, side in ipairs({ { "goal", b }, { "cur", a } }) do
+		for _, v in ipairs(side[2] and side[2].skills or {}) do
+			if not by[v.name] then by[v.name] = { name = v.name }; skills[#skills + 1] = by[v.name] end
+			by[v.name][side[1]] = v
+		end
+	end
+	return { has = true, inCur = a ~= nil, inGoal = b ~= nil, shared = a and a.shared or false, sharedGoal = b and b.shared or false, level = a and a.level, goalLevel = b and b.level, rows = rows, resist = resistRows(a and a.out, b and b.out), gear = gear, skills = skills, gemsCur = a and a.gems or {}, gemsGoal = b and b.gems or {} }
+end
 
 -- De dónde sale un número, con el desglose de PoB
 local SOURCES = {
