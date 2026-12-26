@@ -10,7 +10,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
 [assembly: System.Reflection.AssemblyTitle("Overlay PoE 2")]
-[assembly: System.Reflection.AssemblyVersion("0.5.1.0")]
+[assembly: System.Reflection.AssemblyVersion("0.6.0.0")]
 
 namespace OverlayPoE2
 {
@@ -59,7 +59,28 @@ namespace OverlayPoE2
             double aw = v.Width; v.Width = 1700; await Task.Delay(300); Foto(v, Path.Combine(carpeta, "ancha.png")); e.Config.Cerradas = new System.Collections.Generic.List<string> { "Resistencias", "Aguante", "Cuenta de PoB" }; v.Elegir("Life"); await Task.Delay(2500); v.Width = aw; await Task.Delay(300); Foto(v, Path.Combine(carpeta, "cerradas.png")); e.Config.Cerradas.Clear(); e.Config.Guardar();
             File.AppendAllText(Path.Combine(carpeta, "tiempos.txt"), "\n" + Ui.Cuenta("71105.2 (average damage)") + "\n" + Ui.Cuenta("x 24.00 (number of hits)") + "\n" + Ui.Cuenta("= 1706525.2 (total burst damage)") + "\n" + Ui.Cuenta("+61 1.5x 0.0325 v1.2.3 (T1) 1234567") + "\n" + Ui.F(3460049.4, 1) + " " + Ui.F(945.64, 1) + " " + Ui.F(-2514350.2, 1, "", true) + " " + Ui.F(123456789) + "\n");
             string arma = Path.Combine(Estado.Base, "pruebas", "arma.txt"); if (File.Exists(arma)) { v.Ir("Ítem copiado"); await e.Evaluar(File.ReadAllText(arma)); await Task.Delay(200); Foto(v, Path.Combine(carpeta, "item-arma.png")); }
+            await FotosNuevas(e, v, carpeta);
             v.VerMini(true); v.Mini.Left = -5000; await Task.Delay(300); Foto(v.Mini, Path.Combine(carpeta, "mini.png")); v.Mini.VerItem = true; await e.Evaluar(File.ReadAllText(Path.Combine(Estado.Base, "ejemplos", "item.txt"))); await Task.Delay(300); Foto(v.Mini, Path.Combine(carpeta, "mini-item.png"));
+        }
+        static System.Collections.Generic.IEnumerable<FrameworkElement> Todos(DependencyObject d) { for (int i = 0; i < VisualTreeHelper.GetChildrenCount(d); i++) { var h = VisualTreeHelper.GetChild(d, i); var f = h as FrameworkElement; if (f != null) yield return f; foreach (var x in Todos(h)) yield return x; } }
+        /// <summary>Fichas al pasar el mouse, etapas de la build y metas guardadas.</summary>
+        static async Task FotosNuevas(Estado e, Ventana v, string carpeta)
+        {
+            var l = new System.Collections.Generic.List<string>(); Action<string, bool> ver = (t, b) => l.Add((b ? "ok " : "FALLA ") + t);
+            foreach (string p in new[] { "Equipo", "Gemas", "Mejoras" })
+            {
+                v.Ir(p); do await Task.Delay(200); while (e.Ocupado); v.UpdateLayout(); int n = 0, mal = 0; var caja = new System.Windows.Controls.WrapPanel { Width = 1500 };
+                foreach (var x in Todos(v).Where(x => x.ToolTip is System.Windows.Controls.ToolTip).ToList()) { var tt = (System.Windows.Controls.ToolTip)x.ToolTip; tt.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.ToolTip.OpenedEvent)); for (int k = 0; k < 60 && !(tt.Content is System.Windows.Controls.StackPanel); k++) await Task.Delay(25); var c = tt.Content as System.Windows.Controls.StackPanel; n++; if (c == null) { mal++; continue; } tt.Content = null; if (n <= 7) caja.Children.Add(c.M(6, 6)); }
+                ver("fichas de " + p + ": " + n + ", sin datos " + mal, n > 2 && mal == 0); caja.Measure(new Size(1500, 3000)); caja.Arrange(new Rect(caja.DesiredSize)); Guardar(caja, Math.Max(1, (int)caja.ActualWidth), Math.Max(1, (int)caja.ActualHeight), Path.Combine(carpeta, "fichas-" + p + ".png"));
+            }
+            e.Config.VerStats = true; v.Ir("Gemas"); v.Ir("Equipo"); await Task.Delay(150); Foto(v, Path.Combine(carpeta, "equipo-stats.png")); e.Config.VerStats = false; double aw = v.Width; v.Width = 1700; v.Ir("Gemas"); await Task.Delay(300); Foto(v, Path.Combine(carpeta, "gemas-ancha.png")); v.Width = aw;
+            v.Ir("Pasivas"); foreach (string b in new[] { "Lista de diferencias", "Estadísticas sumadas", "Árbol" }) { var bt = Todos(v).OfType<System.Windows.Controls.Button>().First(x => x.Content as string == b); bt.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent)); await Task.Delay(700); if (b != "Árbol") Foto(v, Path.Combine(carpeta, "pasivas-" + b.Split(' ')[0] + ".png")); }
+            if (e.Ejemplo || !Environment.GetCommandLineArgs().Contains("--datos")) { File.AppendAllText(Path.Combine(carpeta, "tiempos.txt"), "\n" + string.Join("\n", l.ToArray()) + "\n"); return; }
+            string xml = File.ReadAllText(Path.Combine(Estado.Base, "ejemplos", "meta.xml")).Trim(), antes = File.ReadAllText(Config.En("meta.xml")), una = xml; string[] nom = { "Leveling", "Early Maps", "Late" };
+            foreach (string tag in new[] { "Spec", "ItemSet", "SkillSet" }) { var m = System.Text.RegularExpressions.Regex.Match(xml, "<" + tag + "\\s[^>]*>.*?</" + tag + ">", System.Text.RegularExpressions.RegexOptions.Singleline); string todo = ""; for (int i = 0; i < 3; i++) todo += System.Text.RegularExpressions.Regex.Replace(m.Value, "^<" + tag + "\\s([^>]*)>", q => "<" + tag + " " + System.Text.RegularExpressions.Regex.Replace(q.Groups[1].Value, "\\b(id|title)=\"[^\"]*\"", "") + (tag == "Spec" ? "" : " id=\"" + (i + 1) + "\"") + " title=\"" + nom[i] + "\">"); xml = xml.Substring(0, m.Index) + todo + xml.Substring(m.Index + m.Length); }
+            await e.CargarMeta(xml); v.Ir("Cargar"); await Task.Delay(200); ver("la build ofrece 3 etapas", e.Foto != null && e.TieneEtapas && e.Foto["loadouts"].L.Count == 3); await e.ElegirEtapa("loadout", "2"); ver("se recuerda la etapa", e.Config.Etapa == "2,2,2,1"); await e.GuardarMeta("Early"); await e.ElegirEtapa("loadout", "3"); ver("la meta guardada sigue la etapa elegida", e.Config.Metas.Count == 1 && e.Config.Metas[0].Etapa == "3,3,3,1");
+            await e.CargarMeta(una); ver("una build de una etapa no pregunta", !e.TieneEtapas && e.Config.Etapa == "" && e.Config.MetaEnUso == ""); await e.GuardarMeta("Final"); await e.UsarMeta("Early"); ver("cambiar de meta guardada", !e.AvisoMalo && e.Foto["loadout"].I == 3 && e.Config.MetaEnUso == "Early"); v.Ir("Ajustes"); v.Ir("Cargar"); await Task.Delay(200); Foto(v, Path.Combine(carpeta, "etapas.png")); v.Width = 1080; await Task.Delay(300); Foto(v, Path.Combine(carpeta, "etapas-chica.png")); v.Width = aw;
+            await e.UsarMeta("Final"); foreach (string x in new[] { "Early", "Final" }) { string f = Config.En(e.Config.Metas.First(y => y.Nombre == x).Archivo); e.BorrarMeta(x); ver("borrar " + x, !File.Exists(f)); } ver("queda la meta de antes", File.ReadAllText(Config.En("meta.xml")).Trim() == una); await e.CargarMeta(antes); File.AppendAllText(Path.Combine(carpeta, "tiempos.txt"), "\n" + string.Join("\n", l.ToArray()) + "\n");
         }
         static async Task FotosArbol(Estado e, Ventana v, string carpeta)
         {
@@ -75,7 +96,11 @@ namespace OverlayPoE2
         }
         static void Foto(Window w, string f)
         {
-            w.UpdateLayout(); var el = (FrameworkElement)w.Content; int an = (int)Math.Ceiling(el.ActualWidth), al = (int)Math.Ceiling(el.ActualHeight); var d = new DrawingVisual(); using (var c = d.RenderOpen()) { c.DrawRectangle(Ui.Fondo, null, new Rect(0, 0, an, al)); c.DrawRectangle(new VisualBrush(el) { Stretch = Stretch.None, AlignmentX = AlignmentX.Left, AlignmentY = AlignmentY.Top }, null, new Rect(0, 0, an, al)); }
+            w.UpdateLayout(); var el = (FrameworkElement)w.Content; Guardar(el, (int)Math.Ceiling(el.ActualWidth), (int)Math.Ceiling(el.ActualHeight), f);
+        }
+        static void Guardar(FrameworkElement el, int an, int al, string f)
+        {
+            var d = new DrawingVisual(); using (var c = d.RenderOpen()) { c.DrawRectangle(Ui.Fondo, null, new Rect(0, 0, an, al)); c.DrawRectangle(new VisualBrush(el) { Stretch = Stretch.None, AlignmentX = AlignmentX.Left, AlignmentY = AlignmentY.Top }, null, new Rect(0, 0, an, al)); }
             var r = new RenderTargetBitmap(an, al, 96, 96, PixelFormats.Pbgra32); r.Render(d); var p = new PngBitmapEncoder(); p.Frames.Add(BitmapFrame.Create(r)); using (var s = File.Create(f)) p.Save(s);
         }
     }

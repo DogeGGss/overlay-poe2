@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
@@ -67,6 +68,7 @@ namespace OverlayPoE2
                 if (Config.Penalizacion != "") await Motor.Pedir("penalty", Config.Penalizacion);
                 foreach (var p in new[] { new[] { "meta.xml", "goal" }, new[] { "actual.xml", "currentXml" }, new[] { "actual.json", "currentChar" } })
                     if (File.Exists(Config.En(p[0]))) try { Nueva(await Motor.Pedir(p[1], File.ReadAllText(Config.En(p[0])))); } catch (MotorError e) { Registro.Error(e); fallo = p[0] == "meta.xml" ? "No se pudo abrir la meta guardada" : "No se pudo abrir el personaje guardado"; }
+                if (Config.Etapa != "" && Foto != null && Foto["hasGoal"].B) Nueva(await Motor.Pedir("stage", Config.Etapa));
                 if (fallo != null) throw new AvisoException(fallo + ". Cárgala otra vez");
                 return Foto == null ? "Carga tu personaje y la build a seguir" : Config.UltimaActualizacion;
             });
@@ -95,11 +97,45 @@ namespace OverlayPoE2
             {
                 string xml = await Builds.Leer(texto);
                 await Motor.Pedir("goal", xml);
-                File.WriteAllText(Config.En("meta.xml"), xml);
+                File.WriteAllText(Config.En("meta.xml"), xml); Config.Etapa = Config.MetaEnUso = ""; Config.Guardar();
                 await SalirDelEjemplo("goal"); Nueva(await Motor.Pedir("snapshot"));
                 return "Meta cargada";
             });
         }
+
+        // ---- etapas de una build y metas guardadas
+        public static readonly string[] Partes = { "tree", "items", "skills", "config" };
+        public static string EtapaDe(J foto) { return string.Join(",", Partes.Select(p => Math.Max(1, foto["stages"][p]["sel"].I).ToString()).ToArray()); }
+        /// <summary>¿La build trae algo para elegir?</summary>
+        public bool TieneEtapas { get { return Foto != null && Partes.Take(3).Any(p => Foto["stages"][p]["list"].L.Count > 1); } }
+        public Task ElegirEtapa(string accion, string valor)
+        {
+            return Hacer("Cambiando de etapa…", async () =>
+            {
+                Nueva(await Motor.Pedir(accion, valor)); if (Ejemplo) return "Estás viendo un ejemplo"; Config.Etapa = EtapaDe(Foto);
+                var g = Config.Metas.FirstOrDefault(x => x.Nombre == Config.MetaEnUso); if (g != null) g.Etapa = Config.Etapa; Config.Guardar(); return Config.UltimaActualizacion;
+            });
+        }
+        public Task GuardarMeta(string nombre)
+        {
+            return Hacer("Guardando la meta…", () =>
+            {
+                nombre = (nombre ?? "").Trim(); if (nombre == "") throw new AvisoException("Ponle un nombre a la meta para guardarla");
+                if (Ejemplo || !File.Exists(Config.En("meta.xml"))) throw new AvisoException("Primero carga la build a seguir");
+                var g = Config.Metas.FirstOrDefault(x => string.Equals(x.Nombre, nombre, StringComparison.CurrentCultureIgnoreCase)); if (g == null) Config.Metas.Add(g = new MetaGuardada { Archivo = "meta-" + Guid.NewGuid().ToString("N").Substring(0, 8) + ".xml" });
+                File.Copy(Config.En("meta.xml"), Config.En(g.Archivo), true); g.Nombre = nombre; g.Etapa = EtapaDe(Foto); Config.MetaEnUso = nombre; Config.Guardar(); return Task.FromResult("Meta guardada: " + nombre);
+            });
+        }
+        public Task UsarMeta(string nombre)
+        {
+            return Hacer("Cambiando de meta…", async () =>
+            {
+                var g = Config.Metas.FirstOrDefault(x => x.Nombre == nombre); if (g == null) throw new AvisoException("Esa meta ya no está guardada"); if (!File.Exists(Config.En(g.Archivo))) throw new AvisoException("No se encontró el archivo de esa meta. Cárgala otra vez");
+                string xml = File.ReadAllText(Config.En(g.Archivo)); await Motor.Pedir("goal", xml); if (g.Etapa != "") await Motor.Pedir("stage", g.Etapa);
+                File.WriteAllText(Config.En("meta.xml"), xml); Config.Etapa = g.Etapa; Config.MetaEnUso = nombre; Config.Guardar(); await SalirDelEjemplo("goal"); Nueva(await Motor.Pedir("snapshot")); return "Meta en uso: " + nombre;
+            });
+        }
+        public void BorrarMeta(string nombre) { var g = Config.Metas.FirstOrDefault(x => x.Nombre == nombre); if (g == null) return; Config.Metas.Remove(g); if (Config.MetaEnUso == nombre) Config.MetaEnUso = ""; Config.Guardar(); try { File.Delete(Config.En(g.Archivo)); } catch (Exception e) { Registro.Error(e); } }
 
         public int Espera { get { return Config.Origen == "cuenta" ? Math.Max(0, (int)Math.Ceiling(CuentaGGG.EsperaMinima - (DateTime.UtcNow - ultima).TotalSeconds)) : 0; } }
         public Task Actualizar()
@@ -157,7 +193,7 @@ namespace OverlayPoE2
                 if (Ejemplo) throw new AvisoException("Estás viendo el ejemplo. Carga tu personaje para guardarlo como meta");
                 string xml = (await Motor.Pedir("saveAsGoal"))["xml"].S; await Motor.Pedir("goal", xml);
                 if (File.Exists(Config.En("meta.xml"))) File.Copy(Config.En("meta.xml"), Config.En("meta-anterior.xml"), true);
-                File.WriteAllText(Config.En("meta.xml"), xml); Nueva(await Motor.Pedir("snapshot")); return "Tu personaje de hoy es ahora la meta";
+                File.WriteAllText(Config.En("meta.xml"), xml); Config.Etapa = Config.MetaEnUso = ""; Config.Guardar(); Nueva(await Motor.Pedir("snapshot")); return "Tu personaje de hoy es ahora la meta";
             });
         }
         public Task VolverMetaAnterior()
@@ -167,7 +203,7 @@ namespace OverlayPoE2
                 string xml = File.ReadAllText(Config.En("meta-anterior.xml")); await Motor.Pedir("goal", xml);
                 string ahora = File.Exists(Config.En("meta.xml")) ? File.ReadAllText(Config.En("meta.xml")) : null; File.WriteAllText(Config.En("meta.xml"), xml);
                 if (ahora != null) File.WriteAllText(Config.En("meta-anterior.xml"), ahora); else File.Delete(Config.En("meta-anterior.xml"));
-                Nueva(await Motor.Pedir("snapshot")); return "Volviste a la meta anterior";
+                Config.Etapa = Config.MetaEnUso = ""; Config.Guardar(); Nueva(await Motor.Pedir("snapshot")); return "Volviste a la meta anterior";
             });
         }
         public Task Penalizar(string v) { Config.Penalizacion = v; Config.Guardar(); return Elegir("penalty", v); }

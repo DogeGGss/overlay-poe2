@@ -14,6 +14,9 @@ using Microsoft.Win32;
 
 namespace OverlayPoE2
 {
+    /// <summary>Una build guardada con nombre, para cambiar entre leveling, mapas y final sin volver a pegar códigos.</summary>
+    public class MetaGuardada { public string Nombre = "", Archivo = "", Etapa = ""; }
+
     public class Config
     {
         public string Origen = "archivo";       // "archivo" (PoB 2), "codigo" (pegado) o "cuenta" (GGG)
@@ -22,6 +25,8 @@ namespace OverlayPoE2
         public string TeclaVentana = "Ctrl+F6", TeclaActualizar = "Ctrl+F7", TeclaItem = "Ctrl+F8", TeclaMini = "Ctrl+F9";
         public string Penalizacion = "";
         public List<string> Cerradas = new List<string>();
+        /// <summary>Etapa elegida de la meta en uso: número de árbol, equipo, gemas y configuración.</summary>
+        public string Etapa = ""; public List<MetaGuardada> Metas = new List<MetaGuardada>(); public string MetaEnUso = ""; public bool VerStats = false;
         public double MiniX = 24, MiniY = 80, Opacidad = 0.94;
         public string UltimaActualizacion = "", VersionSaltada = ""; public bool BuscarVersiones = true;
 

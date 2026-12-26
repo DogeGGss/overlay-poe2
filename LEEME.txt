@@ -19,7 +19,9 @@ TECLAS (se cambian en Ajustes)
 
 QUÉ PROBAR, EN ORDEN
 1. Ver un ejemplo.
-2. Cargar tu build a seguir con un código o un enlace.
+2. Cargar tu build a seguir con un código o un enlace. Si trae varias etapas, eliges cuál seguir.
+   Algunas guías (por ejemplo, las de Mobalytics) tienen un código distinto por etapa: carga cada uno y
+   guárdalo con un nombre en "Metas guardadas" para cambiar entre leveling, mapas y final.
 3. Cargar tu personaje desde un archivo guardado en Path of Building 2, o pegando su código
    (por ejemplo, el de su página en poe.ninja).
 4. Comparar vida, resistencias y DPS con lo que muestra PoB 2.
@@ -33,7 +35,8 @@ QUÉ PROBAR, EN ORDEN
    queda guardada y se recupera en Cargar.
 10. En Estadísticas, tocar un número: a la derecha aparece todo lo que influye (pasivas, equipo, joyas y gemas)
    y cuánto suma cada cosa. Tocar una pasiva la muestra en el árbol. Las categorías se abren y cierran.
-11. Opcional: conectar la cuenta. Usa el permiso de Path of Building, que GGG no aprobó
+11. En Equipo y Gemas, pasar el mouse sobre un ítem o una gema para ver su ficha completa.
+12. Opcional: conectar la cuenta. Usa el permiso de Path of Building, que GGG no aprobó
    para esta app. Hay un riesgo pequeño para la cuenta y la decisión es tuya.
 
 VERSIONES NUEVAS
@@ -52,4 +55,4 @@ DÓNDE GUARDA TUS DATOS
 
 Hecho sin fines de lucro. No está afiliado a Grinding Gear Games ni avalado por esa empresa.
 Los cálculos son de Path of Building Community para PoE 2, versión 0.28 más el cálculo del Squire, que PoB todavía tiene en revisión (licencia MIT, en motor\LICENSE.md).
-Los íconos del árbol de pasivas son arte de Path of Exile 2, propiedad de Grinding Gear Games, tomados de los datos de Path of Building Community.
+Los íconos del árbol, las gemas y los ítems son arte de Path of Exile 2, propiedad de Grinding Gear Games, tomados de los datos de Path of Building Community y de RePoE (repoe-fork.github.io).

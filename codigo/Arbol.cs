@@ -16,6 +16,7 @@ namespace OverlayPoE2
     public static class Hojas
     {
         class Pieza { public bool Icono; public Int32Rect R; }
+        public static bool Listas { get { return indice != null; } }
         static Dictionary<string, Pieza> indice; static BitmapSource iconos, marcos;
         static readonly Dictionary<string, ImageSource> listas = new Dictionary<string, ImageSource>();
         static BitmapSource Abrir(string f)
@@ -54,11 +55,11 @@ namespace OverlayPoE2
 
     public class Nodo
     {
-        public int Id, Celda; public double X, Y, Icono, Marco; public string Tipo, Img, On, Off, Nombre, Asc; public string[] Textos; public bool Mision, SoloSet; public List<J> Opciones;
+        public int Id, Celda; public double X, Y, X0, Y0, Icono, Marco; public string Tipo, Img, On, Off, Nombre, Asc; public string[] Textos; public bool Mision, SoloSet; public List<J> Opciones;
         public Point P { get { return new Point(X, Y); } }
         public string TipoEs { get { return Mision ? "Recompensa de campaña" : Asc != null ? "Ascendencia " + Asc : Tipo == "Keystone" ? "Piedra angular" : Tipo == "Notable" ? "Notable" : Tipo == "Socket" ? "Engaste de joya" : Opciones != null ? "Atributo a elección" : "Menor"; } }
     }
-    class Camino { public Nodo A, B; public Point C; public double R; }
+    class Camino { public Nodo A, B; public Point C, C0; public double R; }
     /// <summary>Lo asignado en un lado: tu personaje o la meta.</summary>
     class Lado
     {
@@ -71,11 +72,11 @@ namespace OverlayPoE2
     class Lienzo : FrameworkElement
     {
         const double ZONA = 3000; const int LADO = 40;
-        public static readonly Brush Oro = Ui.C("#E3C27A"), Falta = Ui.Meta, Sobra = Ui.Malo, Set1 = Ui.C("#C7A6FF"), Set2 = Ui.C("#7CC4EE");
+        public static readonly Brush Oro = Ui.C("#E3C27A"), Falta = Ui.Meta, Sobra = Ui.Malo, Set1 = Ui.C("#C7A6FF"), Set2 = Ui.C("#7CC4EE"), Set3 = Ui.C("#F0A95F"); public static Brush ColorSet(int n) { return n == 1 ? Set1 : n == 2 ? Set2 : Set3; }
         static readonly Brush lineaOff = Ui.C("#5A4A42"), halo = Ui.C("#336FD0BA"), haloSobra = Ui.C("#33FF8F70"), vacio = Ui.C("#1F1518"), discoAsc = Ui.C("#66120B0D"), radioJoya = Ui.C("#1FC98BDB");
         readonly ContainerVisual raiz = new ContainerVisual(), zonas = new ContainerVisual(); readonly DrawingVisual fondo = new DrawingVisual(), lineas = new DrawingVisual(), encima = new DrawingVisual(), camino = new DrawingVisual(); readonly MatrixTransform vista = new MatrixTransform();
         readonly Dictionary<int, DrawingVisual> dibujadas = new Dictionary<int, DrawingVisual>(); readonly Dictionary<int, int> nivelDe = new Dictionary<int, int>();
-        public readonly Dictionary<int, Nodo> Nodos = new Dictionary<int, Nodo>(); Dictionary<int, List<Nodo>> porZona = new Dictionary<int, List<Nodo>>(); List<Camino> caminos = new List<Camino>(); List<J> ascendencias = new List<J>();
+        public readonly Dictionary<int, Nodo> Nodos = new Dictionary<int, Nodo>(); Dictionary<int, List<Nodo>> porZona = new Dictionary<int, List<Nodo>>(); List<Camino> caminos = new List<Camino>(); List<J> ascendencias = new List<J>(); string central = "";
         public Lado Mio, Meta; public string Modo = "comparar"; public double Z = 0.05; public Point Centro; int nivel = -1; public bool Tocado;
         public Nodo Sobre; public HashSet<int> Ruta = new HashSet<int>(); public bool RutaQuita; public List<Nodo> Hallados = new List<Nodo>();
 
@@ -93,12 +94,21 @@ namespace OverlayPoE2
             Nodos.Clear(); caminos.Clear(); porZona = new Dictionary<int, List<Nodo>>(); Tocado = false;
             foreach (var x in d["nodes"].L)
             {
-                var n = new Nodo { Id = x["id"].I, X = x["x"].D, Y = x["y"].D, Tipo = x["t"].S, Icono = x["r"].D, Marco = x["o"].D, Img = x["i"].S, On = x["f"].S, Off = x["u"].S, Nombre = x["n"].S, Asc = x["a"].Nulo ? null : x["a"].S, Mision = x["q"].B, SoloSet = x["w"].B, Textos = x["s"].L.Select(y => y.S).ToArray(), Opciones = x["opts"].Nulo ? null : x["opts"].L };
-                n.Celda = Celda(n.X, n.Y); Nodos[n.Id] = n; List<Nodo> l; if (!porZona.TryGetValue(n.Celda, out l)) porZona[n.Celda] = l = new List<Nodo>(); l.Add(n);
+                var n = new Nodo { Id = x["id"].I, X0 = x["x"].D, Y0 = x["y"].D, Tipo = x["t"].S, Icono = x["r"].D, Marco = x["o"].D, Img = x["i"].S, On = x["f"].S, Off = x["u"].S, Nombre = x["n"].S, Asc = x["a"].Nulo ? null : x["a"].S, Mision = x["q"].B, SoloSet = x["w"].B, Textos = x["s"].L.Select(y => y.S).ToArray(), Opciones = x["opts"].Nulo ? null : x["opts"].L };
+                Nodos[n.Id] = n;
             }
-            foreach (var x in d["lines"].L) { var p = x.L; Nodo a, b; if (!Nodos.TryGetValue(p[0].I, out a) || !Nodos.TryGetValue(p[1].I, out b)) continue; caminos.Add(p.Count > 2 ? new Camino { A = a, B = b, C = new Point(p[2].D, p[3].D), R = p[4].D } : new Camino { A = a, B = b }); }
-            ascendencias = d["asc"].L;
+            foreach (var x in d["lines"].L) { var p = x.L; Nodo a, b; if (!Nodos.TryGetValue(p[0].I, out a) || !Nodos.TryGetValue(p[1].I, out b)) continue; caminos.Add(p.Count > 2 ? new Camino { A = a, B = b, C0 = new Point(p[2].D, p[3].D), R = p[4].D } : new Camino { A = a, B = b }); }
+            ascendencias = d["asc"].L; central = null; Acomodar();
         }
+        /// <summary>Igual que en el juego, la ascendencia elegida va en el hueco del centro del árbol. Las demás quedan afuera.</summary>
+        public string Central { get { return central ?? ""; } }
+        void Acomodar()
+        {
+            var l = VeMio ? Mio : Meta ?? Mio; string id = l == null ? "" : l.D["asc"].S; if (id == central) return; central = id; var a = ascendencias.FirstOrDefault(x => x["id"].S == id); double dx = a == null ? 0 : a["x"].D, dy = a == null ? 0 : a["y"].D;
+            porZona = new Dictionary<int, List<Nodo>>(); foreach (var n in Nodos.Values) { bool c = a != null && n.Asc == id; n.X = n.X0 - (c ? dx : 0); n.Y = n.Y0 - (c ? dy : 0); n.Celda = Celda(n.X, n.Y); List<Nodo> z; if (!porZona.TryGetValue(n.Celda, out z)) porZona[n.Celda] = z = new List<Nodo>(); z.Add(n); }
+            foreach (var k in caminos) k.C = a != null && k.A.Asc == id && k.B.Asc == id ? new Point(k.C0.X - dx, k.C0.Y - dy) : k.C0;
+        }
+        Point Lugar(J a) { return a["id"].S == central ? new Point() : new Point(a["x"].D, a["y"].D); }
         static int Celda(double x, double y) { return ((int)Math.Floor(y / ZONA) + LADO / 2) * LADO + (int)Math.Floor(x / ZONA) + LADO / 2; }
 
         // ---- qué se muestra de cada pasiva
@@ -114,7 +124,7 @@ namespace OverlayPoE2
         public bool Oculto(Nodo n) { return (!VeMio || Mio.Ocultos.Contains(n.Id)) && (!VeMeta || Meta.Ocultos.Contains(n.Id)) && (VeMio || VeMeta); }
 
         // ---- dibujo
-        public void Redibujar() { nivel = -1; Mover(); }
+        public void Redibujar() { Acomodar(); nivel = -1; Mover(); }
         public void Mover()
         {
             if (ActualWidth < 1) return; Z = Math.Max(0.01, Math.Min(1.4, Z)); vista.Matrix = new Matrix(Z, 0, 0, Z, ActualWidth / 2 - Centro.X * Z, ActualHeight / 2 - Centro.Y * Z);
@@ -143,7 +153,7 @@ namespace OverlayPoE2
             if (e >= 2) c.DrawEllipse(null, new Pen(e == 2 ? Falta : Sobra, Math.Max(9, Px(2))), p, r * 1.12, r * 1.12);
             int set; if (e > 0 && nivel < 4 && l.Puntos.TryGetValue(n.Id, out set) && set > 0)
             {
-                var q = new Point(p.X + r * 0.72, p.Y - r * 0.72); double t = Math.Max(19, Px(5)); c.DrawEllipse(set == 1 ? Set1 : Set2, new Pen(Ui.Oscuro, 3), q, t, t);
+                var q = new Point(p.X + r * 0.72, p.Y - r * 0.72); double t = Math.Max(19, Px(5)); c.DrawEllipse(ColorSet(set), new Pen(Ui.Oscuro, 3), q, t, t);
                 var f = Texto(set.ToString(), t * 1.5, Ui.Oscuro, true); c.DrawText(f, new Point(q.X - f.Width / 2, q.Y - f.Height / 2));
             }
         }
@@ -153,8 +163,8 @@ namespace OverlayPoE2
             using (var c = fondo.RenderOpen()) foreach (var a in ascendencias)
             {
                 string id = a["id"].S; bool mia = VeMio && Mio.D["asc"].S == id, meta = VeMeta && Meta.D["asc"].S == id, tapa = VeMio && Mio.D["asc"].S == a["by"].S || VeMeta && !VeMio && Meta.D["asc"].S == a["by"].S; if (!a["by"].Nulo && tapa || !a["of"].Nulo && !mia && !meta) continue;
-                var p = new Point(a["x"].D, a["y"].D); double r = a["r"].D * 0.96; c.DrawEllipse(discoAsc, new Pen(mia ? Oro : meta ? Falta : lineaOff, mia || meta ? Math.Max(14, Px(2.2)) : Math.Max(6, Px(0.8))), p, r, r);
-                var f = Texto(a["n"].S, Math.Max(150, Math.Min(330, Px(9))), mia ? Oro : meta ? Falta : Ui.Suave, false); c.DrawText(f, new Point(p.X - f.Width / 2, p.Y - r - f.Height * 1.15));
+                bool centro = id == central; var p = Lugar(a); double r = a["r"].D * (centro ? 1.0 : 0.96); c.DrawEllipse(discoAsc, new Pen(mia ? Oro : meta ? Falta : lineaOff, mia || meta ? Math.Max(14, Px(2.2)) : Math.Max(6, Px(0.8))), p, r, r);
+                if (centro) continue; var f = Texto(a["n"].S, Math.Max(150, Math.Min(330, Px(9))), mia ? Oro : meta ? Falta : Ui.Suave, false); c.DrawText(f, new Point(p.X - f.Width / 2, p.Y - r - f.Height * 1.15));
             }
         }
         static void Trazo(StreamGeometryContext g, Camino k)
@@ -196,10 +206,10 @@ namespace OverlayPoE2
         public void Acercar(double f, Point p) { Tocado = true; var a = AlArbol(p); Z = Math.Max(0.01, Math.Min(1.4, Z * f)); Centro = new Point(a.X - (p.X - ActualWidth / 2) / Z, a.Y - (p.Y - ActualHeight / 2) / Z); Mover(); }
         public void Encuadrar(Func<Nodo, bool> cuales = null)
         {
-            if (Nodos.Count == 0 || ActualWidth < 1) return; Tocado = cuales != null; var l = Nodos.Values.Where(cuales ?? (n => n.Asc == null && !n.Mision && Estado(n) > 0)).ToList(); if (l.Count == 0) l = Nodos.Values.ToList();
+            if (Nodos.Count == 0 || ActualWidth < 1) return; Tocado = cuales != null; var l = Nodos.Values.Where(cuales ?? (n => (n.Asc == null || n.Asc == central) && !n.Mision && Estado(n) > 0)).ToList(); if (l.Count == 0) l = Nodos.Values.ToList();
             double a = l.Min(n => n.X), b = l.Max(n => n.X), c = l.Min(n => n.Y), d = l.Max(n => n.Y); Centro = new Point((a + b) / 2, (c + d) / 2); Z = Math.Min(0.7, Math.Min(ActualWidth / (b - a + 700), ActualHeight / (d - c + 700))); Mover();
         }
-        public void Ascendencia() { string id = (VeMio ? Mio : Meta) == null ? "" : (VeMio ? Mio : Meta).D["asc"].S; var a = ascendencias.FirstOrDefault(x => x["id"].S == id); if (a == null) return; Tocado = true; Centro = new Point(a["x"].D, a["y"].D - 120); Z = Math.Min(ActualWidth, ActualHeight) / (a["r"].D * 2 + 700); Mover(); }
+        public void Ascendencia() { string id = (VeMio ? Mio : Meta) == null ? "" : (VeMio ? Mio : Meta).D["asc"].S; var a = ascendencias.FirstOrDefault(x => x["id"].S == id); if (a == null) return; Tocado = true; Centro = Lugar(a); Z = Math.Min(ActualWidth, ActualHeight) / (a["r"].D * 2 + 700); Mover(); }
         public Nodo En(Point pantalla)
         {
             var p = AlArbol(pantalla); Nodo r = null; double mejor = double.MaxValue;
@@ -261,18 +271,20 @@ namespace OverlayPoE2
             if (L.Mio != null && L.Meta != null) foreach (var m in new[] { new[] { "comparar", "Comparar" }, new[] { "mio", "Mi personaje" }, new[] { "meta", "Meta" } }) { string k = m[0]; p.Children.Add(Chico(m[1], () => modo(k), L.Modo == k, null).M(0, 0, 5)); }
             if (buscar.Parent != null) ((Panel)buscar.Parent).Children.Remove(buscar); if (cuantos.Parent != null) ((Panel)cuantos.Parent).Children.Remove(cuantos);
             p.Mas(Ui.T("Buscar", 13.5, Ui.Suave).M(12, 0, 7), buscar, cuantos.M(8, 0, 0));
-            var d = Ui.Pila(true); var c = new ComboBox { Width = 150, FontSize = 13.5, ItemsSource = new[] { "Puntos normales", "Puntos del set 1", "Puntos del set 2" }, SelectedIndex = puntos, ToolTip = "Qué puntos gasta el clic" }; System.Windows.Automation.AutomationProperties.SetName(c, "Puntos que gasta el clic"); c.SelectionChanged += (s, a) => puntos = Math.Max(0, c.SelectedIndex);
+            var lp = L.VeMio ? L.Mio : L.Meta; int sets = lp == null ? 2 : Math.Max(2, lp.D["sets"].I); puntos = Math.Min(puntos, sets); var d = Ui.Pila(true); var c = new ComboBox { Width = 150, FontSize = 13.5, ItemsSource = new[] { "Puntos normales", "Puntos del set 1", "Puntos del set 2", "Puntos del set 3" }.Take(sets + 1).ToList(), SelectedIndex = puntos, ToolTip = "Qué puntos gasta el clic" }; System.Windows.Automation.AutomationProperties.SetName(c, "Puntos que gasta el clic"); c.SelectionChanged += (s, a) => puntos = Math.Max(0, c.SelectedIndex);
             d.Mas(c.M(0, 0, 10), Chico("−", () => L.Acercar(1 / 1.5, Medio()), false, "Alejar").M(0, 0, 5), Chico("+", () => L.Acercar(1.5, Medio()), false, "Acercar").M(0, 0, 5), Chico("Mi árbol", () => L.Encuadrar(), false, "Volver a las pasivas asignadas").M(0, 0, 5), Chico("Ascendencia", () => L.Ascendencia(), false, null).M(0, 0, 5), Chico(Grande ? "Reducir" : "Ampliar", () => { Grande = !Grande; ampliar(); Barra(); }, false, "Oculta los números de arriba para ver más árbol"));
             barra.Child = Ui.Cols(-1, 0).Mas(p, d.En(1));
             bool dos = L.VeMio && L.VeMeta; var le = Ui.Pila(true); Action<Brush, string> marca = (b, t) => le.Children.Add(Ui.Pila(true, new System.Windows.Shapes.Ellipse { Width = 11, Height = 11, Stroke = b, StrokeThickness = 3, VerticalAlignment = VerticalAlignment.Center }, Ui.T(t, 13, Ui.Texto).M(6, 0, 15)));
             if (dos) { int f = L.Nodos.Values.Count(n => L.Estado(n) == 2), so = L.Nodos.Values.Count(n => L.Estado(n) == 3); marca(Lienzo.Oro, "Coincide"); marca(Lienzo.Falta, "Te falta (" + f + ")"); marca(Lienzo.Sobra, "No está en la meta (" + so + ")"); }
-            var pt = L.VeMio ? L.Mio : L.Meta; if (pt != null) { var q = pt.D["points"]; le.Children.Add(Ui.T((dos ? "Tú: " : "") + q["used"].S + " puntos, " + q["asc"].S + " de ascendencia" + string.Join("", new[] { "set1", "set2" }.Where(x => q[x].D > 0).Select(x => ", " + q[x].S + " solo del set " + x.Substring(3)).ToArray()), 13, Ui.Suave)); }
+            var pt = L.VeMio ? L.Mio : L.Meta; if (pt != null) { var q = pt.D["points"]; le.Children.Add(Ui.T((dos ? "Tú: " : "") + q["used"].S + " puntos, " + q["asc"].S + " de ascendencia" + string.Join("", new[] { "set1", "set2", "set3" }.Where(x => q[x].D > 0).Select(x => ", " + q[x].S + " solo del set " + x.Substring(3)).ToArray()), 13, Ui.Suave)); }
             if (L.Mio != null && L.Meta != null && L.Mio.D["version"].S != L.Meta.D["version"].S) le.Children.Add(Ui.T("La meta usa el árbol " + L.Meta.D["version"].S.Replace('_', '.') + ", más viejo que el tuyo", 13, Ui.Malo).M(15));
             leyenda.Child = le; leyenda.Background = Ui.C("#D9120B0D"); leyenda.Padding = new Thickness(9, 5, 9, 5); leyenda.CornerRadius = new CornerRadius(4);
             J tr = null; foreach (var l in new[] { L.Mio, L.Meta }) if (l != null && !l.D["trial"].Nulo) tr = l.D["trial"];
             prueba.Child = tr == null ? null : Ui.Caja(Ui.Pila(true, Ui.T("Estás probando cambios: " + tr["add"].S + (tr["add"].D == 1 ? " pasiva más y " : " pasivas más y ") + tr["del"].S + " menos", 14, Ui.Texto, null, true).M(0, 0, 14), Ui.B("Volver al árbol real", () => { var _ = e.ProbarArbol("treeReset", ""); }, true)), Ui.C("#F53A262A"), 9);
             leyenda.Margin = new Thickness(12, 0, 0, tr == null ? 10 : 70);
         }
+        /// <summary>Marca las pasivas que PoB no pudo conectar y va hasta ellas.</summary>
+        public void Mostrar(List<int> ids) { L.Hallados = ids.Where(L.Nodos.ContainsKey).Select(i => L.Nodos[i]).ToList(); if (L.Hallados.Count == 0) return; L.Encuadrar(L.Hallados.Contains); L.Z = Math.Min(L.Z, .3); L.Redibujar(); cuantos.Text = L.Hallados.Count + " sin conectar"; }
         Point Medio() { return new Point(L.ActualWidth / 2, L.ActualHeight / 2); }
         void Buscar()
         {
@@ -310,7 +322,7 @@ namespace OverlayPoE2
                 var ca = L.Cambio(n, L.Mio); var cb = L.Cambio(n, L.Meta); string a = ca == null ? n.Nombre : ca["n"].S, b = cb == null ? n.Nombre : cb["n"].S; int sa, sb; L.Mio.Puntos.TryGetValue(n.Id, out sa); L.Meta.Puntos.TryGetValue(n.Id, out sb); Func<int, string> st = x => x == 0 ? "puntos normales" : "el set " + x;
                 string t = est == 2 ? "Te falta para la meta" : est == 3 ? "La tienes, pero no está en la meta" : a != b ? "En la meta es " + b : sa != sb ? "La tienes con " + st(sa) + "; en la meta usa " + st(sb) : "La tienes, igual que en la meta"; s.Children.Add(Ui.Parrafo(t, 13.5, est == 2 || est == 1 && (a != b || sa != sb) ? Lienzo.Falta : est == 3 ? Lienzo.Sobra : Lienzo.Oro).M(0, 6, 0, 0));
             }
-            int set; var pr = L.VeMio && L.Mio.Puntos.ContainsKey(n.Id) ? L.Mio : L.Meta; if (est > 0 && pr != null && pr.Puntos.TryGetValue(n.Id, out set) && set > 0) s.Children.Add(Ui.T("Solo activa con el set " + set, 13.5, set == 1 ? Lienzo.Set1 : Lienzo.Set2));
+            int set; var pr = L.VeMio && L.Mio.Puntos.ContainsKey(n.Id) ? L.Mio : L.Meta; if (est > 0 && pr != null && pr.Puntos.TryGetValue(n.Id, out set) && set > 0) s.Children.Add(Ui.T("Solo activa con el set " + set, 13.5, Lienzo.ColorSet(set)));
             if (ruta != null)
             {
                 int c = ruta["ids"].L.Count; bool q = ruta["alloc"].B; string t = c == 0 ? "Sin camino desde tu árbol" : q ? (c == 1 ? "Si la quitas" : "Si la quitas, se van " + c + " pasivas") : c == 1 ? "Si la asignas (1 punto)" : "Si la asignas (" + c + " puntos con el camino)"; s.Children.Add(new Border { Height = 1, Background = Ui.Pista }.M(0, 9, 0, 7)); s.Children.Add(Ui.T(t, 14, q ? Ui.Malo : c == 0 ? Ui.Suave : Ui.Bien, null, true));

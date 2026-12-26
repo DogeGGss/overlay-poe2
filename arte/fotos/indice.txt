@@ -1,0 +1,3174 @@
+b:Aberrant Sledge	2831318	5105
+b:Absent Amulet	30273	2016
+b:Abyssal Cuirass	397832	9665
+b:Abyssal Flail	1937366	6518
+b:Abyssal Signet	3005561	2729
+b:Acrid Wand	3866090	3615
+b:Adherent Bow	1352247	6018
+b:Adherent Cuffs	2329782	7242
+b:Adherent Leggings	1246892	4527
+b:Adherent's Raiment	593325	6304
+b:Adorned Coat	541446	9565
+b:Adorned Gloves	2265459	6454
+b:Adorned Wraps	2364310	6693
+b:Aegis Buckler	1473063	7487
+b:Aegis Quarterstaff	2876210	4034
+b:Aeonic Quarterstaff	2896209	3300
+b:Aged Cuffs	2314282	7719
+b:Aged Tower Shield	3603315	9360
+b:Akoyan Club	2766496	4592
+b:Akoyan Spear	3147671	3972
+b:Alloy Crossbow	1686785	8411
+b:Alpha Talisman	3416163	7097
+b:Altar Robe	599629	5570
+b:Amber Amulet	4906	2418
+b:Amethyst Charm	1971808	2601
+b:Amethyst Ring	3019955	3056
+b:Amphora Trap	3783083	4786
+b:Ancestor Tower Shield	3709001	15657
+b:Ancestral Mail	741323	11384
+b:Ancestral Sword	3343375	4939
+b:Ancestral Tiara	2544612	4823
+b:Anchorite Garb	967481	8877
+b:Ancient Buckler	1436476	5987
+b:Ancient Cuffs	2314282	7719
+b:Ancient Gauntlets	2300813	5783
+b:Ancient Leggings	1275106	6261
+b:Ancient Mail	924352	11765
+b:Ancient Mitts	2136381	6991
+b:Ancient Visor	2604579	4803
+b:Anemic Flask	2030403	3945
+b:Anima Quarterstaff	2887009	4461
+b:Antidote Charm	1949667	2561
+b:Antler Focus	2045065	6067
+b:Anvil Maul	2797176	4452
+b:Apostle Leggings	1251419	5582
+b:Arcane Raiment	645792	12872
+b:Arced Blade	3322744	4379
+b:Arced Claw	1504830	4556
+b:Arched Greataxe	137690	5884
+b:Archon Crown	2644187	5312
+b:Arcing Quarterstaff	2862049	3916
+b:Arming Longsword	3338907	4468
+b:Armoured Claw	1525723	4122
+b:Aromatic Sceptre	3106647	4503
+b:Array Buckler	1465571	7492
+b:Arrayed Focus	2061850	8563
+b:Arsonist's Trap	3787869	6685
+b:Artillery Bow	1364456	6528
+b:Ascetic Garb	988574	8762
+b:Ashbark Talisman	3398025	5193
+b:Ashen Staff	3161896	3055
+b:Assassin Garb	1030470	7618
+b:Attuned Focus	2098404	6858
+b:Attuned Wand	3853240	2651
+b:Aureate Targe	3567654	10494
+b:Austere Garb	988574	8762
+b:Avian Mask	2668041	5122
+b:Avian Robe	556479	7957
+b:Avian Targe	3519526	11561
+b:Avian Tiara	2508118	5454
+b:Azure Amulet	2339	2567
+b:Balanced Longsword	3327123	4930
+b:Bandage Wraps	2353733	4760
+b:Bandit Hatchet	64414	5659
+b:Bandit Mace	2752059	3787
+b:Bandit Mask	2654083	4372
+b:Bangled Sandals	1180048	5857
+b:Barbarian Plate	261980	9340
+b:Barbarous Quarterstaff	2858966	3083
+b:Barbed Bracers	2198591	6036
+b:Barbed Spear	3137894	3407
+b:Baroque Gloves	2239861	6140
+b:Baroque Targe	3500323	8555
+b:Barricade Tower Shield	3626836	14001
+b:Barrier Quarterstaff	2876210	4034
+b:Basket Trap	3766940	5608
+b:Bastard Sword	3303605	4675
+b:Bastion Sabatons	1226723	5123
+b:Battle Axe	101775	6617
+b:Battle Pick	2742842	4515
+b:Beaded Circlet	2513572	6153
+b:Bearded Axe	55808	3829
+b:Bearskin Mantle	813723	7821
+b:Belted Coat	532655	8791
+b:Biostatic Ring	3036896	1827
+b:Blackfire Crossbow	1754092	8502
+b:Blacksmith Maul	2797176	4452
+b:Blacksteel Crest Shield	1593511	8000
+b:Blacksteel Gauntlets	2289233	5518
+b:Blacksteel Sabatons	1231846	4518
+b:Blacksteel Tower Shield	3753645	13295
+b:Bladed Quarterstaff	2872605	3605
+b:Bladed Shoes	1310396	6609
+b:Bladed Spear	3151643	3228
+b:Bladed Trap	3794554	6131
+b:Bladeguard Buckler	1436476	5987
+b:Blazon Crest Shield	1541185	6820
+b:Bleak Crossbow	1704590	49502
+b:Bloodletting Dagger	1835934	4576
+b:Bloodstone Amulet	14055	1955
+b:Blunt Quiver	2935192	7328
+b:Boarding Hatchet	88658	5423
+b:Bold Sabatons	1241499	5393
+b:Bolstered Mitts	2136381	6991
+b:Bolting Quarterstaff	2862049	3916
+b:Bombard Crossbow	1695196	9394
+b:Bone Raiment	571763	7016
+b:Bone Wand	3849916	3324
+b:Bound Boots	1133092	4351
+b:Bound Bracers	2186681	5328
+b:Bound Cuffs	2306596	7686
+b:Bound Leggings	1251419	5582
+b:Bound Sandals	1174080	5968
+b:Braced Sabatons	1220830	5893
+b:Braced Tower Shield	3612675	14161
+b:Braided Cuffs	2306596	7686
+b:Branched Spear	3134964	2930
+b:Brazier Trap	3787869	6685
+b:Breach Ring	3055386	2444
+b:Brigand Mace	2752059	3787
+b:Brigand Mask	2654083	4372
+b:Brimmed Helm	2569225	4577
+b:Broad Spear	3141301	3356
+b:Broadhead Quiver	2899509	9556
+b:Broadsword	3221595	4527
+b:Bronze Greaves	1073340	6239
+b:Buckled Wraps	2371003	5743
+b:Bulwark Greaves	1068532	4808
+b:Bulwark Tower Shield	3651139	14760
+b:Burnished Gauntlets	2294751	6062
+b:Cabalist Helm	2583739	5009
+b:Calescent Hammer	2727885	5046
+b:Calm Leg	2696704	1517
+b:Cambric Wraps	2358493	5817
+b:Cannonade Crossbow	1695196	9394
+b:Captain Gauntlets	2277935	5927
+b:Carved Greaves	1084394	5508
+b:Carved Targe	3541916	12629
+b:Carving Hatchet	75009	6168
+b:Cassis Helm	2588748	5299
+b:Caster Arm	2696704	1517
+b:Cavalry Boots	1142308	5842
+b:Cavalry Bow	1340346	4243
+b:Ceremonial Halberd	176428	5556
+b:Ceremonial Robe	599629	5570
+b:Chain Flail	1866152	4877
+b:Chain Mail	666788	12886
+b:Chain Tiara	2519725	5786
+b:Chain Vestments	821544	8152
+b:Champion Cuirass	363765	13078
+b:Champion Helm	2588748	5299
+b:Changeling Talisman	3385146	5731
+b:Charged Dirk	1850895	3517
+b:Charmed Shoes	1286426	5377
+b:Charred Shortsword	3235734	5818
+b:Chieftain Bow	1370984	6209
+b:Chieftain Cuirass	339102	12180
+b:Chieftain Sword	3343375	4939
+b:Chiming Staff	3180710	3457
+b:Chiseled Targe	3508878	10648
+b:Chronal Sceptre	3111150	4352
+b:Cinched Boots	1133092	4351
+b:Cinderbark Talisman	3398025	5193
+b:Cinquedea	1854412	3824
+b:Clamping Trap	3778054	5029
+b:Clandestine Jacket	997336	6942
+b:Clasped Sceptre	3091234	5574
+b:Clay Trap	3772548	5506
+b:Claymore	3348314	4794
+b:Cleansing Charm	1971808	2601
+b:Cleric Vestments	854439	7820
+b:Cloaked Mail	700567	8558
+b:Clockwork Trap	3832414	6269
+b:Closed Helm	2594047	5022
+b:Coiled Buckler	1415837	7069
+b:Colossal Life Flask	1990716	2910
+b:Colossal Mana Flask	2019423	3142
+b:Colosseum Plate	351282	12483
+b:Combat Arm	2696704	1517
+b:Commander Gauntlets	2277935	5927
+b:Commander Greathelm	2423159	4715
+b:Commander Sword	3275792	4988
+b:Commanding Arm	2696704	1517
+b:Composite Bow	1340346	4243
+b:Condemned Talisman	3460921	7391
+b:Conduit Trap	3806604	6811
+b:Conjurer Mantle	829696	7232
+b:Conqueror Plate	387659	10173
+b:Conscripted Instrument	1686785	8411
+b:Construct Crossbow	1704590	49502
+b:Construct Hammer	2755846	6056
+b:Corona Amulet	32289	2090
+b:Corroded Greathelm	2392201	5400
+b:Corroded Longsword	3299171	4434
+b:Corsair Cap	2478147	5603
+b:Corsair Coat	494748	11206
+b:Corsair Vest	486490	8258
+b:Corvus Mantle	901609	11048
+b:Coursing Spear	3126099	2779
+b:Covered Sabatons	1231846	4518
+b:Covert Hood	2493558	5119
+b:Covetous Blade	3368137	4320
+b:Cowled Helm	2583739	5009
+b:Crackling Quarterstaff	2862049	3916
+b:Crescent Axe	70073	4936
+b:Crescent Dagger	1824413	3456
+b:Crescent Quarterstaff	2865965	3567
+b:Crescent Targe	3500323	8555
+b:Crimson Amulet	0	2339
+b:Critical Wand	3886771	3963
+b:Crone Knife	1813990	3598
+b:Crossblade Spear	3144657	3014
+b:Crown Mace	2747357	4702
+b:Crucible Tower Shield	3695370	13631
+b:Crude Bow	1321062	5735
+b:Crude Claw	1480550	3678
+b:Cruel Talisman	3429996	5316
+b:Crumbling Maul	2820646	6741
+b:Cryptic Crown	2633874	4517
+b:Cryptic Helm	2583739	5009
+b:Cryptic Leggings	1262563	6196
+b:Crystal Focus	2061850	8563
+b:Cultist Bow	1352247	6018
+b:Cultist Crown	2618116	5355
+b:Cultist Focus	2070413	7076
+b:Cultist Gauntlets	2283862	5371
+b:Cultist Greathammer	2805879	6144
+b:Cultist Tower Shield	3640837	10302
+b:Cumbrous Crossbow	1771744	9773
+b:Cursed Blade	3368137	4320
+b:Cursespeaker's Robe	564436	7327
+b:Cutlass	3258829	5534
+b:Daggerfoot Shoes	1297858	5485
+b:Dark Blade	3290748	4722
+b:Dark Staff	3210027	3948
+b:Dastard Armour	679674	10535
+b:Death Mail	719643	11391
+b:Death Mantle	843879	10560
+b:Death Mask	2683667	4439
+b:Decorated Helm	2599069	5510
+b:Decrepifying Arm	2696704	1517
+b:Dedalian Crossbow	1781517	7740
+b:Deerstalker Hood	2468559	4314
+b:Defiant Tower Shield	3738666	14979
+b:Deflective Arm	2696704	1517
+b:Deified Crest Shield	1629445	10698
+b:Dekharan Crest Shield	1565280	11844
+b:Descry Crest Shield	1555814	9466
+b:Desert Buckler	1442463	7377
+b:Desert Cap	2463525	5034
+b:Desert Circlet	2513572	6153
+b:Desolate Crossbow	1704590	49502
+b:Destroyer Mitts	2166954	8117
+b:Detailed Mitts	2150494	7726
+b:Devotional Sceptre	3096808	4882
+b:Devouring Sceptre	3086290	4944
+b:Diamond	2706312	2865
+b:Disintegrating Maul	2820646	6741
+b:Distorted Amulet	44843	2120
+b:Divine Crown	2628208	5666
+b:Domed Helm	2569225	4577
+b:Double Belt	221468	4116
+b:Double Limb Bow	1377193	4947
+b:Doubled Gauntlets	2283862	5371
+b:Dousing Charm	1952228	2794
+b:Dragonscale Boots	1148150	4706
+b:Drakeskin Boots	1152856	4656
+b:Dread Hatchet	116285	6297
+b:Dread Longsword	3368137	4320
+b:Dreaming Quarterstaff	2883560	3449
+b:Druidic Circlet	2504074	4044
+b:Druidic Crown	2613415	4701
+b:Druidic Focus	2045065	6067
+b:Druidic Staff	3172252	4264
+b:Dualstring Bow	1344589	7658
+b:Dueling Wand	3895149	4915
+b:Dull Hatchet	46963	4331
+b:Dunerunner Sandals	1190937	6171
+b:Dusk Amulet	39675	1681
+b:Dusk Ring	3049378	1496
+b:Dyad Crossbow	1677438	9347
+b:Edged Buckler	1436476	5987
+b:Edged Claw	1500187	4643
+b:Effigial Tower Shield	3640837	10302
+b:Elaborate Sandals	1208845	6231
+b:Elegant Crossbow	1762594	9150
+b:Elegant Glaive	143574	4140
+b:Elegant Greathelm	2407414	4830
+b:Elegant Greaves	1079579	4815
+b:Elegant Mitts	2129902	6479
+b:Elegant Plate	297372	11400
+b:Elegant Slippers	1185905	5032
+b:Elegant Wraps	2358493	5817
+b:Elementalist Robe	605199	6292
+b:Elite Greathelm	2412244	4544
+b:Embellished Gloves	2233599	6262
+b:Ember Greataxe	171391	5037
+b:Emblem Crest Shield	1555814	9466
+b:Embossed Boots	1137443	4865
+b:Embroidered Boots	1162790	5469
+b:Embroidered Gloves	2260220	5239
+b:Emerald	2700885	2710
+b:Emerald Ring	3023011	3138
+b:Empyreal Crest Shield	1621268	8177
+b:Energy Blade One Handed	3295470	3701
+b:Energy Blade Two Handed	3378165	4928
+b:Engraved Bracers	2215619	5910
+b:Engraved Crest Shield	1548005	7809
+b:Engraved Crossbow	1668120	9318
+b:Engraved Focus	2051132	5470
+b:Engraved Helm	2573802	4595
+b:Engraved Knife	1827869	3855
+b:Enlightened Robe	658664	8124
+b:Enriched Bloodstone Amulet	37004	2671
+b:Enriched Crimson Amulet	34379	2625
+b:Esoteric Crossbow	1789257	9698
+b:Ethereal Blade	1807948	2414
+b:Evangelist Garb	951553	9217
+b:Evasive Leg	2696704	1517
+b:Execratus Hammer	2775918	4835
+b:Executioner Greataxe	131120	6570
+b:Explorer Armour	709125	10518
+b:Exquisite Vest	522902	9753
+b:Extended Cleaver	59637	4777
+b:Extravagant Crossbow	1789257	9698
+b:Face Mask	2654083	4372
+b:Faithful Leggings	1246892	4527
+b:Falchion	3280780	5125
+b:Falconer's Jacket	976358	6072
+b:Familial Talisman	3403218	7157
+b:Fanatic Bow	1352247	6018
+b:Fanatic Greathammer	2805879	6144
+b:Fang Talisman	3403218	7157
+b:Faridun Mask	2662498	5543
+b:Feathered Mitts	2143372	7122
+b:Feathered Raiment	611491	8737
+b:Feathered Robe	556479	7957
+b:Feathered Sandals	1190937	6171
+b:Feathered Targe	3519526	11561
+b:Feathered Tiara	2525511	6411
+b:Featherweight Boots	1162790	5469
+b:Felled Greatclub	2786766	5418
+b:Felt Cap	2454328	4309
+b:Fierce Greathelm	2427874	5234
+b:Fine Belt	232189	2953
+b:Fine Bracers	2204627	5116
+b:Fire Quiver	2909065	8306
+b:Firm Bracers	2180502	6179
+b:Fishing Rod	1858236	2690
+b:Fists of Stone	2353733	4760
+b:Flamberge	3312498	4589
+b:Flanged Mace	2732931	4227
+b:Flared Boots	1152856	4656
+b:Flared Mace	2732931	4227
+b:Flax Sandals	1197108	5355
+b:Flexed Crossbow	1649466	9681
+b:Flexile Sabatons	1236364	5135
+b:Flourished Longsword	3327123	4930
+b:Flowing Raiment	587040	6285
+b:Flying Spear	3131734	3230
+b:Forest Crown	2613415	4701
+b:Forge Maul	2797176	4452
+b:Forked Claw	1492538	3426
+b:Forked Spear	3134964	2930
+b:Forking Belt	248979	4167
+b:Fortified Hammer	2755846	6056
+b:Fortress Sabatons	1226723	5123
+b:Fortress Tower Shield	3651139	14760
+b:Frayed Shoes	1281367	5059
+b:Freebooter Cap	2478147	5603
+b:Frenzied Talisman	3410375	5788
+b:Frigid Wand	3873525	5008
+b:Full Plate	308772	10705
+b:Fungal Talisman	3410375	5788
+b:Fur Plate	261980	9340
+b:Fur-lined Targe	3478967	10521
+b:Furtive Wraps	2376746	5366
+b:Fury Cleaver	94081	7694
+b:Fury Talisman	3423260	6736
+b:Gallant Helm	2604579	4803
+b:Galvanic Wand	3862515	3575
+b:Gargantuan Life Flask	1993626	4554
+b:Gargantuan Mana Flask	2022565	3871
+b:Garment	253146	8834
+b:Gauze Wraps	2353733	4760
+b:Gelid Staff	3164951	4039
+b:Gemini Bow	1344589	7658
+b:Gemini Crossbow	1677438	9347
+b:Giant Life Flask	1987840	2876
+b:Giant Mana Flask	2016420	3003
+b:Giant Maul	2846424	7055
+b:Gilded Vestments	871764	10421
+b:Gilt Leggings	1268759	6347
+b:Glacial Fortress	3651139	14760
+b:Gladiator Armour	764196	12441
+b:Gladiatorial Helm	2594047	5022
+b:Glass Shank	1810362	3628
+b:Gleaming Cuffs	2322001	7781
+b:Gloam Amulet	39675	1681
+b:Gloam Ring	3050874	1480
+b:Glorious Plate	376843	10816
+b:Glowering Crest Shield	1582877	10634
+b:Gold Amulet	21188	2936
+b:Gold Circlet	2531922	6730
+b:Gold Gloves	2246001	7188
+b:Gold Ring	3031811	2639
+b:Goldcast Cuffs	2322001	7781
+b:Golden Blade	3213975	3402
+b:Golden Bracers	2387326	4875
+b:Golden Caligae	1317005	4057
+b:Golden Charm	1974409	2480
+b:Golden Greaves	1063537	4995
+b:Golden Hoop	3003745	1816
+b:Golden Mail	719643	11391
+b:Golden Mantle	1056815	6722
+b:Golden Obi	194632	2930
+b:Golden Plate	253146	8834
+b:Golden Shield	3590311	13004
+b:Golden Targe	3567654	10494
+b:Golden Visage	2691674	5030
+b:Golden Wreath	2688106	3568
+b:Goldwork Sabatons	1220830	5893
+b:Goldworked Tower Shield	3678575	16795
+b:Goliath Greathelm	2438745	5082
+b:Gothic Quarterstaff	2858966	3083
+b:Gothic Sword	3285905	4843
+b:Graceful Quarterstaff	2891470	4739
+b:Grand Bracers	2192009	6582
+b:Grand Cuisses	1063537	4995
+b:Grand Life Flask	1984993	2847
+b:Grand Mana Flask	2013737	2683
+b:Grand Manchettes	2116579	6944
+b:Grand Regalia	253146	8834
+b:Grand Spear	3141301	3356
+b:Grand Targe	3578148	12163
+b:Grand Visage	2392201	5400
+b:Grasping Mail	1045987	10828
+b:Grasping Ring	3045938	1622
+b:Great Flail	1928772	8594
+b:Greatbow	1382140	5472
+b:Greater Life Flask	1982308	2685
+b:Greater Mana Flask	2010930	2807
+b:Greatmace	2836423	4799
+b:Greatsword	3372457	5708
+b:Grim Gloves	2227088	6511
+b:Grinning Mask	2673163	5509
+b:Grounding Charm	1955022	2757
+b:Guarded Flail	1905290	6652
+b:Guarded Helm	2573802	4595
+b:Guardian Bow	1331577	4456
+b:Guardian Greathelm	2443827	5778
+b:Guardian Quarterstaff	2876210	4034
+b:Guardian Spear	3144657	3014
+b:Guarding Arm	2696704	1517
+b:Gutspike Buckler	1422906	6642
+b:Hallowed Crown	2623471	4737
+b:Hallowed Focus	2077489	7099
+b:Hallowed Sceptre	3115502	4989
+b:Hardened Bracers	2209743	5876
+b:Hardleather Coat	513849	9053
+b:Hardwood Spear	3120491	2835
+b:Hardwood Targe	3468312	10655
+b:Hatungo Garb	967481	8877
+b:Havoc Raiment	637093	8699
+b:Hawker's Jacket	976358	6072
+b:Heartcarver Mantle	843879	10560
+b:Heartwood Shortbow	1326797	4780
+b:Heavy Belt	225584	3368
+b:Heavy Bow	1387612	4150
+b:Heavy Crown	2628208	5666
+b:Heavy Greathammer	2816602	4044
+b:Heavy Plate	308772	10705
+b:Heavy Trap	3820188	5032
+b:Hefty Quarterstaff	2880244	3316
+b:Heirloom Cuffs	2314282	7719
+b:Helix Spear	3158495	3401
+b:Heraldric Tower Shield	3665899	12676
+b:Hermit Garb	936117	8261
+b:Heroic Armour	776637	11892
+b:Hewn Mask	2649499	4584
+b:Hexed Blade	1813990	3598
+b:Hexer's Robe	564436	7327
+b:Holy Flail	1871029	5163
+b:Holy Longsword	3362843	5294
+b:Homeguard Greathelm	2402546	4868
+b:Honed Dagger	1817588	3116
+b:Hooded Mask	2658455	4043
+b:Hook Axe	51294	4514
+b:Hook Trap	3813415	6773
+b:Hooked Claw	1509386	4927
+b:Horned Crown	2613415	4701
+b:Howling Talisman	3416163	7097
+b:Hungering Longsword	3308280	4218
+b:Hunter Hood	2468559	4314
+b:Hunting Bracers	2180502	6179
+b:Hunting Coat	424795	10007
+b:Hunting Shoes	1291803	6055
+b:Hunting Spear	3126099	2779
+b:Icicle Flail	1911942	8430
+b:Icicle Staff	3192694	4187
+b:Imperial Greathelm	2423159	4715
+b:Imperial Robe	620228	9216
+b:Imperial Sword	3275792	4988
+b:Infernal Crossbow	1754092	8502
+b:Inquisitor Crown	2628208	5666
+b:Intricate Crest Shield	1548005	7809
+b:Intricate Crossbow	1686785	8411
+b:Intricate Gloves	2246001	7188
+b:Invoking Belt	239610	4775
+b:Iron Buckler	1411036	4801
+b:Iron Crown	2609382	4033
+b:Iron Cuirass	271320	9442
+b:Iron Flail	1876192	6079
+b:Iron Greaves	1068532	4808
+b:Iron Ring	3005561	2729
+b:Ironclad Vestments	836928	6951
+b:Ironhead Spear	3123326	2773
+b:Ironmail Gauntlets	2271913	6022
+b:Ironwood Greathammer	2792184	4992
+b:Ironwood Shortbow	1326797	4780
+b:Ironwood Targe	3468312	10655
+b:Itinerant Jacket	960770	6711
+b:Jade Amulet	7324	1996
+b:Jade Club	2766496	4592
+b:Jade Talisman	3440270	6027
+b:Jade Tiara	2544612	4823
+b:Jagged Greataxe	158932	7530
+b:Jagged Spear	3137894	3407
+b:Jaw Trap	3778054	5029
+b:Jewelled Gloves	2239861	6140
+b:Jingling Buckler	1429548	6928
+b:Jingling Crest Shield	1565280	11844
+b:Jingling Focus	2056602	5248
+b:Juggernaut Plate	328211	10891
+b:Jungle Tiara	2525511	6411
+b:Kalguuran Cuffs	2329782	7242
+b:Kalguuran Forgehammer	2723255	4630
+b:Kalguuran Shortsword	3264363	5959
+b:Kamasan Tiara	2525511	6411
+b:Keth Raiment	587040	6285
+b:Keyblade	3383093	2053
+b:Khanda	3317087	5657
+b:Kinetic Ring	3042303	1993
+b:Knight Armour	731034	10289
+b:Knightly Mitts	2123523	6379
+b:Kopis	3270322	5470
+b:Lace Hood	2458637	4888
+b:Laced Boots	1133092	4351
+b:Laced Sandals	1174080	5968
+b:Lamellar Mail	752707	11489
+b:Lament Amulet	26418	1867
+b:Laminate Buckler	1442463	7377
+b:Lapis Amulet	9320	2517
+b:Lattice Sandals	1180048	5857
+b:Lavish Crown	2638391	5796
+b:Layered Gauntlets	2277935	5927
+b:Layered Vest	454860	12581
+b:Lazuli Ring	3008290	2566
+b:Lead Trap	3820188	5032
+b:Leaden Greathammer	2816602	4044
+b:Leather Buckler	1391762	5930
+b:Leather Vest	407497	7543
+b:Leatherbound Hood	2483750	4546
+b:Leatherplate Boots	1157512	5278
+b:Lesser Life Flask	1976889	2561
+b:Lesser Mana Flask	2006403	2098
+b:Lethal Trap	3794554	6131
+b:Leyline Focus	2061850	8563
+b:Light Halberd	126918	4202
+b:Linen Belt	201168	3039
+b:Linen Wraps	2358493	5817
+b:Lionheart Greaves	1073340	6239
+b:Lithe Blade	3322744	4379
+b:Lizardscale Boots	1148150	4706
+b:Lizardscale Coat	476070	10420
+b:Loaded Belt	232189	2953
+b:Long Belt	206876	3244
+b:Long Quarterstaff	2856122	2844
+b:Lumbering Talisman	3440270	6027
+b:Lumen Mace	2771088	4830
+b:Lunar Amulet	11837	2218
+b:Lunar Quarterstaff	2865965	3567
+b:Lupine Sceptre	3067087	5139
+b:Luxurious Robe	578779	8261
+b:Luxurious Slippers	1185905	5032
+b:Machete	3246861	5625
+b:Magus Tiara	2563238	5987
+b:Mail Belt	217888	3580
+b:Mail Breaker	1840510	3645
+b:Mail Sabatons	1215076	5754
+b:Mail Vestments	821544	8152
+b:Mailed Crown	2609382	4033
+b:Maji Platemail	679674	10535
+b:Maji Talisman	3423260	6736
+b:Makeshift Crossbow	1640143	9323
+b:Mammoth Targe	3478967	10521
+b:Mantled Mail	700567	8558
+b:Marabout Garb	951553	9217
+b:Maraketh Cuirass	288127	9245
+b:Marauding Mace	2752059	3787
+b:Marching Mace	2747357	4702
+b:Martyr Crown	2623471	4737
+b:Masked Greathelm	2407414	4830
+b:Massive Greathammer	2816602	4044
+b:Massive Mitts	2150494	7726
+b:Massive Spear	3141301	3356
+b:Masterwork Trap	3838683	8050
+b:Mechanised Trap	3832414	6269
+b:Medallion Trap	3825220	7194
+b:Medium Life Flask	1979450	2858
+b:Medium Mana Flask	2008501	2429
+b:Mercenary Greathelm	2397601	4945
+b:Mercenary Targe	3489488	10835
+b:Messer	3258829	5534
+b:Metalworked Tower Shield	3612675	14161
+b:Midnight Dirk	1831724	4210
+b:Militant Bow	1358265	6191
+b:Mnemonic Ring	3040404	1899
+b:Molten Hammer	2727885	5046
+b:Molten Shortsword	3235734	5818
+b:Monastic Garb	1004278	10503
+b:Montante	3358354	4489
+b:Monument Greataxe	181984	6655
+b:Monument Greaves	1095951	6109
+b:Moon Dagger	1824413	3456
+b:Morning Star	2761902	4594
+b:Mortuary Sword	3226122	5089
+b:Mosaic Targe	3554545	13109
+b:Moulded Mitts	2143372	7122
+b:Mystic Raiment	611491	8737
+b:Narrow Hood	2458637	4888
+b:Nettle Talisman	3390877	7148
+b:Noble Circlet	2549435	7467
+b:Noble Greathelm	2412244	4544
+b:Noble Sabatons	1220830	5893
+b:Noble Tower Shield	3665899	12676
+b:Oak Buckler	1397692	6878
+b:Oak Greathammer	2792184	4992
+b:Oak Mask	2649499	4584
+b:Obliterator Bow	1364456	6528
+b:Obsidian Dagger	1831724	4210
+b:Occultist Mantle	829696	7232
+b:Ochre Sceptre	3076680	4466
+b:Offering Wand	3869705	3820
+b:Oiled Jacket	944378	7175
+b:Omen Crest Shield	1582877	10634
+b:Omen Sceptre	3072226	4454
+b:Ominous Gloves	2227088	6511
+b:Oneiric Ring	3044296	1642
+b:Opulent Gloves	2239861	6140
+b:Oracular Focus	2112194	4385
+b:Orichalcum Spear	3123326	2773
+b:Ornate Belt	214362	3526
+b:Ornate Buckler	1457840	7731
+b:Ornate Cuffs	2322001	7781
+b:Ornate Gauntlets	2300813	5783
+b:Ornate Greaves	1079579	4815
+b:Ornate Knife	1827869	3855
+b:Ornate Longsword	3353108	5246
+b:Ornate Mitts	2136381	6991
+b:Ornate Plate	297372	11400
+b:Ornate Ringmail	924352	11765
+b:Overclad Armour	797706	7801
+b:Padded Leggings	1246892	4527
+b:Painted Buckler	1404570	6466
+b:Painted Crest Shield	1541185	6820
+b:Painted Crossbow	1668120	9318
+b:Painted Tower Shield	3603315	9360
+b:Paragon Greathelm	2412244	4544
+b:Paralysing Staff	3201164	4047
+b:Pariah Mask	2662498	5543
+b:Parrying Dagger	1847370	3525
+b:Patchwork Vest	415040	9755
+b:Pathfinder Coat	424795	10007
+b:Pauascale Gloves	2253189	7031
+b:Pearl Buckler	1449840	8000
+b:Pearl Ring	3026149	2847
+b:Pearlescent Amulet	24124	2294
+b:Pelage Targe	3478967	10521
+b:Pelt Leggings	1257001	5562
+b:Pelt Mantle	813723	7821
+b:Penetrating Quiver	2975385	9233
+b:Penumbra Amulet	41356	1980
+b:Penumbra Ring	3052354	1516
+b:Perching Staff	3184167	4259
+b:Permafrost Staff	3164951	4039
+b:Phalanx Tower Shield	3724658	14008
+b:Phantom Kris	1844155	3215
+b:Pict Claw	1484228	4291
+b:Piercing Claw	1529845	4519
+b:Piercing Crossbow	1762594	9150
+b:Pilgrim Vestments	805507	8216
+b:Pious Leggings	1275106	6261
+b:Pious Quarterstaff	2887009	4461
+b:Plate Belt	210120	4242
+b:Plate Gauntlets	2289233	5518
+b:Plate Piercer	1840510	3645
+b:Plated Buckler	1404570	6466
+b:Plated Claw	1495964	4223
+b:Plated Greaves	1068532	4808
+b:Plated Mace	2747357	4702
+b:Plated Mitts	2123523	6379
+b:Plated Vestments	836928	6951
+b:Plumed Cap	2498677	5397
+b:Plumed Focus	2077489	7099
+b:Pointed Maul	2827387	3931
+b:Polished Bracers	2204627	5116
+b:Polished Targe	3500323	8555
+b:Portent Amulet	28285	1988
+b:Precise Greathammer	2841222	5202
+b:Primal Markings	988574	8762
+b:Primal Talisman	3416163	7097
+b:Primed Quiver	2963540	11845
+b:Primordial Blade	3368137	4320
+b:Primordial Wand	3890734	4415
+b:Prismatic Ring	3028996	2815
+b:Profane Cleaver	108392	7893
+b:Pronged Spear	3134964	2930
+b:Prospero's Coin	1538383	2802
+b:Protector Bow	1331577	4456
+b:Pyrophyte Staff	3176516	4194
+b:Quartered Crest Shield	1577124	5753
+b:Quickslip Shoes	1291803	6055
+b:Quilted Vest	415040	9755
+b:Rabid Talisman	3423260	6736
+b:Radiant Focus	2105262	6932
+b:Raider Plate	280762	7365
+b:Rambler Jacket	960770	6711
+b:Rampart Tower Shield	3651139	14760
+b:Rattling Sceptre	3057830	5030
+b:Ravenous Staff	3161896	3055
+b:Rawhide Belt	197562	3606
+b:Rawhide Boots	1128990	4102
+b:Razor Quarterstaff	2872605	3605
+b:Razorglass Claw	1514313	5725
+b:Reaching Quarterstaff	2856122	2844
+b:Reaping Staff	3188426	4268
+b:Reaver Glaive	166462	4929
+b:Reckoner Jacket	1014781	8283
+b:Recurve Bow	1336033	4313
+b:Reefsteel Greaves	1089902	6049
+b:Refined Bracers	2192009	6582
+b:Refined Breach Ring	3055386	2444
+b:Refined Trap	3838683	8050
+b:Reflecting Staff	3164951	4039
+b:Regalia Longsword	3362843	5294
+b:Rending Halberd	153988	4944
+b:Rending Staff	3184167	4259
+b:Restorative Leg	2696704	1517
+b:Revered Vestments	889852	11757
+b:Rhoahide Coat	444107	10753
+b:Rider Bow	1340346	4243
+b:Ridged Buckler	1415837	7069
+b:Riding Coat	444107	10753
+b:Righteous Cuffs	2337024	7860
+b:Ring	3047560	1818
+b:Ring Flail	1896966	8324
+b:Ring Mail	666788	12886
+b:Ringed Buckler	1429548	6928
+b:Ringmail Gauntlets	2271913	6022
+b:Rippled Longsword	3312498	4589
+b:Ritual Dagger	1835934	4576
+b:Ritual Sword	3317087	5657
+b:River Raiment	587040	6285
+b:Riveted Mitts	2123523	6379
+b:Roaring Staff	3196881	4283
+b:Roaring Talisman	3446297	7384
+b:Robust Crossbow	1659147	8973
+b:Rogue Armour	679674	10535
+b:Rope Cuffs	2306596	7686
+b:Rotted Hood	2449605	4723
+b:Rotwood Oar	3184167	4259
+b:Rough Greaves	1063537	4995
+b:Royal Tower Shield	3612675	14161
+b:Ruby	2698221	2664
+b:Ruby Charm	1963268	2497
+b:Ruby Ring	3010856	2913
+b:Rugged Cuirass	271320	9442
+b:Ruination Maul	2820646	6741
+b:Runed Focus	2084588	7410
+b:Runefather's Grasping Mail	1045987	10828
+b:Runeforged Abyssal Cuirass	397832	9665
+b:Runeforged Adherent Cuffs	2329782	7242
+b:Runeforged Adherent's Raiment	593325	6304
+b:Runeforged Adorned Coat	541446	9565
+b:Runeforged Adorned Gloves	2265459	6454
+b:Runeforged Adorned Wraps	2364310	6693
+b:Runeforged Aegis Buckler	1473063	7487
+b:Runeforged Aged Cuffs	2314282	7719
+b:Runeforged Altar Robe	599629	5570
+b:Runeforged Ancestor Tower Shield	3709001	15657
+b:Runeforged Ancestral Mail	741323	11384
+b:Runeforged Ancestral Tiara	2544612	4823
+b:Runeforged Anchorite Garb	967481	8877
+b:Runeforged Ancient Buckler	1436476	5987
+b:Runeforged Ancient Cuffs	2314282	7719
+b:Runeforged Ancient Mitts	2136381	6991
+b:Runeforged Antler Focus	2045065	6067
+b:Runeforged Apostle Leggings	1251419	5582
+b:Runeforged Arcane Raiment	645792	12872
+b:Runeforged Arced Blade	3322744	4379
+b:Runeforged Archon Crown	2644187	5312
+b:Runeforged Array Buckler	1465571	7492
+b:Runeforged Arrayed Focus	2061850	8563
+b:Runeforged Ascetic Garb	988574	8762
+b:Runeforged Assassin Garb	1030470	7618
+b:Runeforged Attuned Focus	2105262	6932
+b:Runeforged Aureate Targe	3567654	10494
+b:Runeforged Austere Garb	988574	8762
+b:Runeforged Avian Mask	2668041	5122
+b:Runeforged Avian Targe	3519526	11561
+b:Runeforged Barbed Bracers	2198591	6036
+b:Runeforged Barbed Spear	3137894	3407
+b:Runeforged Baroque Gloves	2239861	6140
+b:Runeforged Baroque Targe	3500323	8555
+b:Runeforged Barricade Tower Shield	3626836	14001
+b:Runeforged Bastard Sword	3303605	4675
+b:Runeforged Bastion Sabatons	1226723	5123
+b:Runeforged Beaded Circlet	2513572	6153
+b:Runeforged Belted Coat	532655	8791
+b:Runeforged Blacksteel Crest Shield	1593511	8000
+b:Runeforged Blacksteel Gauntlets	2289233	5518
+b:Runeforged Blacksteel Sabatons	1231846	4518
+b:Runeforged Blacksteel Tower Shield	3753645	13295
+b:Runeforged Bladed Shoes	1310396	6609
+b:Runeforged Bladeguard Buckler	1436476	5987
+b:Runeforged Blazon Crest Shield	1541185	6820
+b:Runeforged Bloodletting Dagger	1835934	4576
+b:Runeforged Bold Sabatons	1241499	5393
+b:Runeforged Bolstered Mitts	2136381	6991
+b:Runeforged Bombard Crossbow	1695196	9394
+b:Runeforged Bone Raiment	571763	7016
+b:Runeforged Bound Bracers	2186681	5328
+b:Runeforged Bound Cuffs	2306596	7686
+b:Runeforged Bound Sandals	1174080	5968
+b:Runeforged Braced Sabatons	1220830	5893
+b:Runeforged Braced Tower Shield	3612675	14161
+b:Runeforged Brigand Mask	2654083	4372
+b:Runeforged Brimmed Helm	2569225	4577
+b:Runeforged Bronze Greaves	1073340	6239
+b:Runeforged Buckled Wraps	2371003	5743
+b:Runeforged Bulwark Greaves	1068532	4808
+b:Runeforged Bulwark Tower Shield	3651139	14760
+b:Runeforged Burnished Gauntlets	2294751	6062
+b:Runeforged Cabalist Helm	2583739	5009
+b:Runeforged Carved Greaves	1084394	5508
+b:Runeforged Carved Targe	3541916	12629
+b:Runeforged Cavalry Boots	1142308	5842
+b:Runeforged Ceremonial Robe	599629	5570
+b:Runeforged Chain Mail	666788	12886
+b:Runeforged Chain Tiara	2519725	5786
+b:Runeforged Champion Cuirass	363765	13078
+b:Runeforged Champion Helm	2588748	5299
+b:Runeforged Changeling Talisman	3385146	5731
+b:Runeforged Charmed Shoes	1286426	5377
+b:Runeforged Chieftain Cuirass	339102	12180
+b:Runeforged Chiseled Targe	3508878	10648
+b:Runeforged Cinched Boots	1133092	4351
+b:Runeforged Clandestine Jacket	997336	6942
+b:Runeforged Cleric Vestments	854439	7820
+b:Runeforged Cloaked Mail	700567	8558
+b:Runeforged Closed Helm	2594047	5022
+b:Runeforged Colosseum Plate	351282	12483
+b:Runeforged Commander Gauntlets	2277935	5927
+b:Runeforged Commander Greathelm	2423159	4715
+b:Runeforged Composite Bow	1340346	4243
+b:Runeforged Conjurer Mantle	829696	7232
+b:Runeforged Conqueror Plate	387659	10173
+b:Runeforged Corsair Cap	2478147	5603
+b:Runeforged Corsair Coat	494748	11206
+b:Runeforged Corsair Vest	486490	8258
+b:Runeforged Corvus Mantle	901609	11048
+b:Runeforged Covered Sabatons	1231846	4518
+b:Runeforged Covert Hood	2493558	5119
+b:Runeforged Cowled Helm	2583739	5009
+b:Runeforged Crescent Quarterstaff	2865965	3567
+b:Runeforged Crescent Targe	3500323	8555
+b:Runeforged Crone Knife	1813990	3598
+b:Runeforged Crucible Tower Shield	3695370	13631
+b:Runeforged Crude Bow	1321062	5735
+b:Runeforged Crumbling Maul	2820646	6741
+b:Runeforged Cryptic Crown	2633874	4517
+b:Runeforged Cryptic Helm	2583739	5009
+b:Runeforged Cryptic Leggings	1262563	6196
+b:Runeforged Crystal Focus	2061850	8563
+b:Runeforged Cultist Crown	2618116	5355
+b:Runeforged Cultist Focus	2070413	7076
+b:Runeforged Cultist Gauntlets	2283862	5371
+b:Runeforged Cultist Greathammer	2805879	6144
+b:Runeforged Daggerfoot Shoes	1297858	5485
+b:Runeforged Dastard Armour	679674	10535
+b:Runeforged Death Mail	719643	11391
+b:Runeforged Death Mantle	843879	10560
+b:Runeforged Death Mask	2683667	4439
+b:Runeforged Decorated Helm	2599069	5510
+b:Runeforged Deerstalker Hood	2468559	4314
+b:Runeforged Defiant Tower Shield	3738666	14979
+b:Runeforged Deified Crest Shield	1629445	10698
+b:Runeforged Dekharan Crest Shield	1565280	11844
+b:Runeforged Desert Buckler	1442463	7377
+b:Runeforged Desert Cap	2463525	5034
+b:Runeforged Destroyer Mitts	2166954	8117
+b:Runeforged Detailed Mitts	2150494	7726
+b:Runeforged Divine Crown	2628208	5666
+b:Runeforged Doubled Gauntlets	2283862	5371
+b:Runeforged Dragonscale Boots	1148150	4706
+b:Runeforged Drakeskin Boots	1152856	4656
+b:Runeforged Druidic Crown	2613415	4701
+b:Runeforged Druidic Focus	2045065	6067
+b:Runeforged Dualstring Bow	1344589	7658
+b:Runeforged Dunerunner Sandals	1190937	6171
+b:Runeforged Dyad Crossbow	1677438	9347
+b:Runeforged Edged Buckler	1436476	5987
+b:Runeforged Effigial Tower Shield	3640837	10302
+b:Runeforged Elaborate Sandals	1208845	6231
+b:Runeforged Elegant Focus	2098404	6858
+b:Runeforged Elegant Greathelm	2407414	4830
+b:Runeforged Elegant Greaves	1079579	4815
+b:Runeforged Elegant Plate	297372	11400
+b:Runeforged Elegant Slippers	1185905	5032
+b:Runeforged Elegant Wraps	2358493	5817
+b:Runeforged Elementalist Robe	605199	6292
+b:Runeforged Elite Greathelm	2412244	4544
+b:Runeforged Emblem Crest Shield	1555814	9466
+b:Runeforged Embossed Boots	1137443	4865
+b:Runeforged Embroidered Boots	1162790	5469
+b:Runeforged Embroidered Gloves	2260220	5239
+b:Runeforged Empyreal Crest Shield	1621268	8177
+b:Runeforged Engraved Bracers	2215619	5910
+b:Runeforged Engraved Focus	2051132	5470
+b:Runeforged Enlightened Robe	658664	8124
+b:Runeforged Explorer Armour	709125	10518
+b:Runeforged Exquisite Vest	522902	9753
+b:Runeforged Face Mask	2654083	4372
+b:Runeforged Faithful Leggings	1246892	4527
+b:Runeforged Falconer's Jacket	976358	6072
+b:Runeforged Familial Talisman	3403218	7157
+b:Runeforged Faridun Mask	2662498	5543
+b:Runeforged Feathered Mitts	2143372	7122
+b:Runeforged Feathered Raiment	611491	8737
+b:Runeforged Feathered Robe	556479	7957
+b:Runeforged Feathered Sandals	1190937	6171
+b:Runeforged Feathered Targe	3519526	11561
+b:Runeforged Feathered Tiara	2525511	6411
+b:Runeforged Felled Greatclub	2786766	5418
+b:Runeforged Felt Cap	2454328	4309
+b:Runeforged Fierce Greathelm	2427874	5234
+b:Runeforged Fine Bracers	2204627	5116
+b:Runeforged Firm Bracers	2180502	6179
+b:Runeforged Fists of Stone	2353733	4760
+b:Runeforged Flared Boots	1152856	4656
+b:Runeforged Flax Sandals	1197108	5355
+b:Runeforged Flexile Sabatons	1236364	5135
+b:Runeforged Flowing Raiment	587040	6285
+b:Runeforged Forge Maul	2797176	4452
+b:Runeforged Forked Spear	3134964	2930
+b:Runeforged Fortress Sabatons	1226723	5123
+b:Runeforged Fortress Tower Shield	3651139	14760
+b:Runeforged Frayed Shoes	1281367	5059
+b:Runeforged Freebooter Cap	2478147	5603
+b:Runeforged Full Plate	308772	10705
+b:Runeforged Fur Plate	261980	9340
+b:Runeforged Furtive Wraps	2376746	5366
+b:Runeforged Gallant Helm	2604579	4803
+b:Runeforged Garment	253146	8834
+b:Runeforged Gauze Wraps	2353733	4760
+b:Runeforged Gilded Vestments	871764	10421
+b:Runeforged Gilt Leggings	1268759	6347
+b:Runeforged Gladiator Armour	764196	12441
+b:Runeforged Gladiatorial Helm	2588748	5299
+b:Runeforged Glass Shank	1810362	3628
+b:Runeforged Gleaming Cuffs	2322001	7781
+b:Runeforged Glorious Plate	376843	10816
+b:Runeforged Glowering Crest Shield	1582877	10634
+b:Runeforged Gold Circlet	2531922	6730
+b:Runeforged Gold Gloves	2246001	7188
+b:Runeforged Goldcast Cuffs	2322001	7781
+b:Runeforged Golden Mail	719643	11391
+b:Runeforged Golden Targe	3567654	10494
+b:Runeforged Goldworked Tower Shield	3678575	16795
+b:Runeforged Goliath Greathelm	2438745	5082
+b:Runeforged Gothic Quarterstaff	2858966	3083
+b:Runeforged Grand Bracers	2192009	6582
+b:Runeforged Grand Cuisses	1063537	4995
+b:Runeforged Grand Manchettes	2116579	6944
+b:Runeforged Grand Regalia	253146	8834
+b:Runeforged Grand Targe	3578148	12163
+b:Runeforged Grand Visage	2392201	5400
+b:Runeforged Grasping Mail	1045987	10828
+b:Runeforged Grim Gloves	2227088	6511
+b:Runeforged Grinning Mask	2673163	5509
+b:Runeforged Guarded Helm	2573802	4595
+b:Runeforged Guardian Greathelm	2443827	5778
+b:Runeforged Gutspike Buckler	1422906	6642
+b:Runeforged Hallowed Crown	2623471	4737
+b:Runeforged Hallowed Focus	2077489	7099
+b:Runeforged Hardened Bracers	2209743	5876
+b:Runeforged Hardleather Coat	513849	9053
+b:Runeforged Hardwood Spear	3120491	2835
+b:Runeforged Hardwood Targe	3468312	10655
+b:Runeforged Hatungo Garb	967481	8877
+b:Runeforged Havoc Raiment	637093	8699
+b:Runeforged Hawker's Jacket	976358	6072
+b:Runeforged Heartcarver Mantle	843879	10560
+b:Runeforged Heavy Crown	2628208	5666
+b:Runeforged Heavy Plate	308772	10705
+b:Runeforged Heraldric Tower Shield	3665899	12676
+b:Runeforged Hermit Garb	936117	8261
+b:Runeforged Heroic Armour	776637	11892
+b:Runeforged Hewn Mask	2649499	4584
+b:Runeforged Hexer's Robe	564436	7327
+b:Runeforged Hooded Mask	2658455	4043
+b:Runeforged Horned Crown	2613415	4701
+b:Runeforged Hunter Hood	2468559	4314
+b:Runeforged Hunting Shoes	1291803	6055
+b:Runeforged Hunting Spear	3126099	2779
+b:Runeforged Imperial Greathelm	2423159	4715
+b:Runeforged Imperial Robe	620228	9216
+b:Runeforged Inquisitor Crown	2628208	5666
+b:Runeforged Intricate Crest Shield	1548005	7809
+b:Runeforged Intricate Gloves	2246001	7188
+b:Runeforged Iron Buckler	1411036	4801
+b:Runeforged Iron Crown	2609382	4033
+b:Runeforged Iron Cuirass	271320	9442
+b:Runeforged Iron Greaves	1068532	4808
+b:Runeforged Ironclad Vestments	836928	6951
+b:Runeforged Ironhead Spear	3123326	2773
+b:Runeforged Itinerant Jacket	960770	6711
+b:Runeforged Jade Tiara	2544612	4823
+b:Runeforged Jewelled Gloves	2239861	6140
+b:Runeforged Jingling Buckler	1429548	6928
+b:Runeforged Jingling Crest Shield	1565280	11844
+b:Runeforged Juggernaut Plate	328211	10891
+b:Runeforged Jungle Tiara	2525511	6411
+b:Runeforged Kalguuran Cuffs	2329782	7242
+b:Runeforged Kalguuran Forgehammer	2723255	4630
+b:Runeforged Kamasan Tiara	2525511	6411
+b:Runeforged Keth Raiment	587040	6285
+b:Runeforged Knight Armour	731034	10289
+b:Runeforged Knightly Mitts	2123523	6379
+b:Runeforged Lace Hood	2458637	4888
+b:Runeforged Laced Boots	1133092	4351
+b:Runeforged Lamellar Mail	752707	11489
+b:Runeforged Laminate Buckler	1442463	7377
+b:Runeforged Lattice Sandals	1180048	5857
+b:Runeforged Lavish Crown	2638391	5796
+b:Runeforged Layered Gauntlets	2277935	5927
+b:Runeforged Layered Vest	454860	12581
+b:Runeforged Leaden Greathammer	2816602	4044
+b:Runeforged Leather Buckler	1391762	5930
+b:Runeforged Leather Vest	407497	7543
+b:Runeforged Leatherbound Hood	2483750	4546
+b:Runeforged Leatherplate Boots	1157512	5278
+b:Runeforged Leyline Focus	2061850	8563
+b:Runeforged Linen Wraps	2358493	5817
+b:Runeforged Lizardscale Boots	1148150	4706
+b:Runeforged Lizardscale Coat	476070	10420
+b:Runeforged Long Quarterstaff	2856122	2844
+b:Runeforged Luxurious Slippers	1185905	5032
+b:Runeforged Magus Focus	2112194	4385
+b:Runeforged Magus Tiara	2563238	5987
+b:Runeforged Mail Sabatons	1215076	5754
+b:Runeforged Mail Vestments	821544	8152
+b:Runeforged Makeshift Crossbow	1640143	9323
+b:Runeforged Mammoth Targe	3478967	10521
+b:Runeforged Mantled Mail	700567	8558
+b:Runeforged Marabout Garb	951553	9217
+b:Runeforged Maraketh Cuirass	288127	9245
+b:Runeforged Marching Mace	2747357	4702
+b:Runeforged Martyr Crown	2623471	4737
+b:Runeforged Masked Greathelm	2407414	4830
+b:Runeforged Massive Mitts	2150494	7726
+b:Runeforged Monastic Garb	1004278	10503
+b:Runeforged Monument Greaves	1095951	6109
+b:Runeforged Morning Star	2761902	4594
+b:Runeforged Mosaic Targe	3554545	13109
+b:Runeforged Moulded Mitts	2143372	7122
+b:Runeforged Mystic Raiment	611491	8737
+b:Runeforged Nettle Talisman	3390877	7148
+b:Runeforged Noble Circlet	2549435	7467
+b:Runeforged Noble Greathelm	2412244	4544
+b:Runeforged Noble Sabatons	1220830	5893
+b:Runeforged Noble Tower Shield	3665899	12676
+b:Runeforged Oak Greathammer	2792184	4992
+b:Runeforged Occultist Mantle	829696	7232
+b:Runeforged Omen Crest Shield	1582877	10634
+b:Runeforged Opulent Gloves	2239861	6140
+b:Runeforged Ornate Buckler	1457840	7731
+b:Runeforged Ornate Cuffs	2322001	7781
+b:Runeforged Ornate Gauntlets	2300813	5783
+b:Runeforged Ornate Greaves	1079579	4815
+b:Runeforged Ornate Mitts	2136381	6991
+b:Runeforged Ornate Plate	297372	11400
+b:Runeforged Overclad Armour	797706	7801
+b:Runeforged Padded Leggings	1246892	4527
+b:Runeforged Painted Tower Shield	3603315	9360
+b:Runeforged Paragon Greathelm	2412244	4544
+b:Runeforged Pariah Mask	2662498	5543
+b:Runeforged Pathfinder Coat	424795	10007
+b:Runeforged Pauascale Gloves	2253189	7031
+b:Runeforged Pearl Buckler	1449840	8000
+b:Runeforged Pelage Targe	3478967	10521
+b:Runeforged Pelt Leggings	1257001	5562
+b:Runeforged Pelt Mantle	813723	7821
+b:Runeforged Phalanx Tower Shield	3724658	14008
+b:Runeforged Piercing Crossbow	1762594	9150
+b:Runeforged Pilgrim Vestments	805507	8216
+b:Runeforged Pious Leggings	1275106	6261
+b:Runeforged Plate Gauntlets	2289233	5518
+b:Runeforged Plated Buckler	1404570	6466
+b:Runeforged Plated Vestments	836928	6951
+b:Runeforged Plumed Cap	2498677	5397
+b:Runeforged Plumed Focus	2077489	7099
+b:Runeforged Pointed Maul	2827387	3931
+b:Runeforged Polished Bracers	2204627	5116
+b:Runeforged Polished Targe	3500323	8555
+b:Runeforged Primal Markings	988574	8762
+b:Runeforged Quartered Crest Shield	1577124	5753
+b:Runeforged Quickslip Shoes	1291803	6055
+b:Runeforged Quilted Vest	415040	9755
+b:Runeforged Raider Plate	280762	7365
+b:Runeforged Rambler Jacket	960770	6711
+b:Runeforged Rampart Tower Shield	3651139	14760
+b:Runeforged Rawhide Boots	1128990	4102
+b:Runeforged Reckoner Jacket	1014781	8283
+b:Runeforged Recurve Bow	1336033	4313
+b:Runeforged Reefsteel Greaves	1089902	6049
+b:Runeforged Refined Bracers	2192009	6582
+b:Runeforged Revered Vestments	889852	11757
+b:Runeforged Rhoahide Coat	444107	10753
+b:Runeforged Ridged Buckler	1415837	7069
+b:Runeforged Righteous Cuffs	2337024	7860
+b:Runeforged Ringed Buckler	1429548	6928
+b:Runeforged Ringmail Gauntlets	2271913	6022
+b:Runeforged River Raiment	587040	6285
+b:Runeforged Riveted Mitts	2123523	6379
+b:Runeforged Rogue Armour	679674	10535
+b:Runeforged Rope Cuffs	2306596	7686
+b:Runeforged Rough Greaves	1063537	4995
+b:Runeforged Royal Tower Shield	3612675	14161
+b:Runeforged Runed Focus	2084588	7410
+b:Runeforged Runner Vest	467441	8629
+b:Runeforged Rusted Cuirass	253146	8834
+b:Runeforged Rusted Greathelm	2392201	5400
+b:Runeforged Sacramental Robe	599629	5570
+b:Runeforged Sacred Focus	2077489	7099
+b:Runeforged Sacrificial Mantle	843879	10560
+b:Runeforged Sacrificial Regalia	1038088	7899
+b:Runeforged Saintly Crown	2623471	4737
+b:Runeforged Sanctuary Sword	3226122	5089
+b:Runeforged Sandsworn Sandals	1190937	6171
+b:Runeforged Sandsworn Tiara	2519725	5786
+b:Runeforged Scale Mail	719643	11391
+b:Runeforged Scalper's Jacket	976358	6072
+b:Runeforged Scholar's Raiment	629444	7649
+b:Runeforged Scoundrel Jacket	982430	6144
+b:Runeforged Scout's Vest	467441	8629
+b:Runeforged Seastorm Mantle	862259	9505
+b:Runeforged Sectarian Crest Shield	1577124	5753
+b:Runeforged Sectioned Bracers	2192009	6582
+b:Runeforged Secured Leggings	1251419	5582
+b:Runeforged Secured Wraps	2371003	5743
+b:Runeforged Seer Crest Shield	1601511	11199
+b:Runeforged Sekhema Sandals	1197108	5355
+b:Runeforged Sekheman Crest Shield	1565280	11844
+b:Runeforged Sentinel Greathelm	2433108	5637
+b:Runeforged Serpentscale Boots	1148150	4706
+b:Runeforged Serpentscale Coat	476070	10420
+b:Runeforged Shabby Hood	2449605	4723
+b:Runeforged Shaded Mask	2678672	4995
+b:Runeforged Shaman Mantle	829696	7232
+b:Runeforged Shamanistic Leggings	1257001	5562
+b:Runeforged Shielded Helm	2588748	5299
+b:Runeforged Shortbow	1326797	4780
+b:Runeforged Shortsword	3217377	4218
+b:Runeforged Shrouded Mail	700567	8558
+b:Runeforged Shrouded Vest	434802	9305
+b:Runeforged Sigil Crest Shield	1548005	7809
+b:Runeforged Signet Cuffs	2344884	8849
+b:Runeforged Silk Robe	578779	8261
+b:Runeforged Silk Slippers	1185905	5032
+b:Runeforged Sirenscale Gloves	2253189	7031
+b:Runeforged Skycrown Tiara	2508118	5454
+b:Runeforged Sleek Jacket	944378	7175
+b:Runeforged Slim Mace	2732931	4227
+b:Runeforged Slipstrike Vest	454860	12581
+b:Runeforged Smuggler Coat	494748	11206
+b:Runeforged Soaring Mask	2668041	5122
+b:Runeforged Soaring Targe	3519526	11561
+b:Runeforged Soldier Cuirass	271320	9442
+b:Runeforged Soldier Greathelm	2397601	4945
+b:Runeforged Solid Mask	2673163	5509
+b:Runeforged Sombre Gloves	2227088	6511
+b:Runeforged Sorcerous Tiara	2519725	5786
+b:Runeforged Spiked Bracers	2198591	6036
+b:Runeforged Spiked Buckler	1422906	6642
+b:Runeforged Spiked Club	2737158	5684
+b:Runeforged Spikeward Buckler	1422906	6642
+b:Runeforged Spined Bracers	2198591	6036
+b:Runeforged Spiral Wraps	2364310	6693
+b:Runeforged Spired Greathelm	2407414	4830
+b:Runeforged Spiritbone Crown	2633874	4517
+b:Runeforged Splintered Tower Shield	3590311	13004
+b:Runeforged Stacked Sabatons	1226723	5123
+b:Runeforged Stalking Bracers	2180502	6179
+b:Runeforged Steel Plate	297372	11400
+b:Runeforged Steelmail Gauntlets	2271913	6022
+b:Runeforged Steelpoint Quarterstaff	2869532	3073
+b:Runeforged Steelpoint Shoes	1297858	5485
+b:Runeforged Stitched Gloves	2233599	6262
+b:Runeforged Stocky Mitts	2116579	6944
+b:Runeforged Stoic Crest Shield	1612710	8558
+b:Runeforged Stone Cuirass	319477	8734
+b:Runeforged Stone Greaves	1084394	5508
+b:Runeforged Stone Targe	3508878	10648
+b:Runeforged Stone Tower Shield	3678575	16795
+b:Runeforged Stratified Targe	3531087	10829
+b:Runeforged Straw Sandals	1168259	5821
+b:Runeforged Strider Vest	505954	7895
+b:Runeforged Studded Boots	1142308	5842
+b:Runeforged Studded Greatclub	2801628	4251
+b:Runeforged Studded Sandals	1202463	6382
+b:Runeforged Studded Targe	3489488	10835
+b:Runeforged Studded Vest	454860	12581
+b:Runeforged Sturdy Crossbow	1659147	8973
+b:Runeforged Suede Bracers	2175071	5431
+b:Runeforged Swathed Cap	2463525	5034
+b:Runeforged Swiftstalker Coat	424795	10007
+b:Runeforged Tasalian Focus	2091998	6406
+b:Runeforged Tasalian Greaves	1089902	6049
+b:Runeforged Tattered Robe	551011	5468
+b:Runeforged Tawhoan Tower Shield	3709001	15657
+b:Runeforged Tempered Mitts	2129902	6479
+b:Runeforged Temple Maul	2812023	4579
+b:Runeforged Tense Crossbow	1649466	9681
+b:Runeforged Thane Mail	741323	11384
+b:Runeforged Threaded Shoes	1286426	5377
+b:Runeforged Tideseer Mantle	862259	9505
+b:Runeforged Titan Mitts	2158220	8734
+b:Runeforged Tonal Focus	2056602	5248
+b:Runeforged Torn Gloves	2221529	5559
+b:Runeforged Totemic Greaves	1102060	26930
+b:Runeforged Tournament Mail	788529	9177
+b:Runeforged Trailblazer Armour	709125	10518
+b:Runeforged Trapper Hood	2468559	4314
+b:Runeforged Treerunner Shoes	1291803	6055
+b:Runeforged Tribal Mask	2668041	5122
+b:Runeforged Trimmed Greaves	1079579	4815
+b:Runeforged Twig Circlet	2504074	4044
+b:Runeforged Twig Focus	2034348	4475
+b:Runeforged Twilight Tiara	2556902	6336
+b:Runeforged Umbral Garb	1023064	7406
+b:Runeforged Utility Wraps	2382112	5214
+b:Runeforged Utzaal Cuirass	319477	8734
+b:Runeforged Vaal Crest Shield	1582877	10634
+b:Runeforged Vaal Cuirass	319477	8734
+b:Runeforged Vaal Gloves	2246001	7188
+b:Runeforged Vaal Greaves	1084394	5508
+b:Runeforged Vaal Mitts	2143372	7122
+b:Runeforged Vaal Tower Shield	3678575	16795
+b:Runeforged Vaal Wraps	2364310	6693
+b:Runeforged Vagabond Armour	690209	10358
+b:Runeforged Veiled Mask	2662498	5543
+b:Runeforged Velour Shoes	1303343	7053
+b:Runeforged Velvet Cap	2488296	5262
+b:Runeforged Venerated Mantle	882185	7667
+b:Runeforged Vermeil Circlet	2538652	5960
+b:Runeforged Veteran Sabatons	1215076	5754
+b:Runeforged Vicious Talisman	3429996	5316
+b:Runeforged Vile Robe	564436	7327
+b:Runeforged Viper Cap	2472873	5274
+b:Runeforged Visored Helm	2578397	5342
+b:Runeforged Voodoo Focus	2070413	7076
+b:Runeforged Votive Raiment	593325	6304
+b:Runeforged Wanderer Shoes	1281367	5059
+b:Runeforged War Spear	3131734	3230
+b:Runeforged War Wraps	2353733	4760
+b:Runeforged Warded Helm	2573802	4595
+b:Runeforged Warden Bow	1331577	4456
+b:Runeforged Warlock Leggings	1257001	5562
+b:Runeforged Warlord Cuirass	339102	12180
+b:Runeforged Warmonger Greathelm	2397601	4945
+b:Runeforged Warpick	2742842	4515
+b:Runeforged Warrior Greathelm	2416788	6371
+b:Runeforged Waxed Jacket	944378	7175
+b:Runeforged Wayfarer Jacket	960770	6711
+b:Runeforged Wayward Crest Shield	1593511	8000
+b:Runeforged Weaver Leggings	1262563	6196
+b:Runeforged Whorl Focus	2091998	6406
+b:Runeforged Wicker Tiara	2508118	5454
+b:Runeforged Winged Spear	3128878	2856
+b:Runeforged Wolfskin Mantle	813723	7821
+b:Runeforged Wooden Buckler	1397692	6878
+b:Runeforged Wooden Club	2723255	4630
+b:Runeforged Woven Cap	2454328	4309
+b:Runeforged Woven Focus	2038823	6242
+b:Runeforged Wrapped Cap	2463525	5034
+b:Runeforged Wrapped Greathelm	2402546	4868
+b:Runeforged Wrapped Quarterstaff	2853479	2643
+b:Runeforged Wrapped Sandals	1174080	5968
+b:Runeforged Wyrmscale Coat	476070	10420
+b:Runeforged Zealot Bow	1358265	6191
+b:Runeforged Zealot Gauntlets	2283862	5371
+b:Runeforged Zenith Vestments	912657	11695
+b:Runemastered Aberrant Sledge	2831318	5105
+b:Runemastered Adorned Coat	541446	9565
+b:Runemastered Aged Cuffs	2314282	7719
+b:Runemastered Altar Robe	599629	5570
+b:Runemastered Ancestral Mail	741323	11384
+b:Runemastered Anchorite Garb	967481	8877
+b:Runemastered Ancient Leggings	1275106	6261
+b:Runemastered Ancient Mail	924352	11765
+b:Runemastered Ancient Visor	2604579	4803
+b:Runemastered Antler Focus	2045065	6067
+b:Runemastered Arcane Raiment	645792	12872
+b:Runemastered Array Buckler	1465571	7492
+b:Runemastered Ascetic Garb	988574	8762
+b:Runemastered Assassin Garb	1030470	7618
+b:Runemastered Barricade Tower Shield	3626836	14001
+b:Runemastered Beaded Circlet	2513572	6153
+b:Runemastered Blacksteel Tower Shield	3753645	13295
+b:Runemastered Blazon Crest Shield	1541185	6820
+b:Runemastered Bold Sabatons	1241499	5393
+b:Runemastered Bolstered Mitts	2136381	6991
+b:Runemastered Bone Raiment	571763	7016
+b:Runemastered Braced Sabatons	1220830	5893
+b:Runemastered Braced Tower Shield	3612675	14161
+b:Runemastered Brimmed Helm	2569225	4577
+b:Runemastered Bronze Greaves	1073340	6239
+b:Runemastered Buckled Wraps	2371003	5743
+b:Runemastered Burnished Gauntlets	2294751	6062
+b:Runemastered Chain Mail	666788	12886
+b:Runemastered Chain Tiara	2519725	5786
+b:Runemastered Chieftain Cuirass	339102	12180
+b:Runemastered Cinched Boots	1133092	4351
+b:Runemastered Cleric Vestments	854439	7820
+b:Runemastered Cloaked Mail	700567	8558
+b:Runemastered Closed Helm	2594047	5022
+b:Runemastered Corsair Cap	2478147	5603
+b:Runemastered Corvus Mantle	901609	11048
+b:Runemastered Covered Sabatons	1231846	4518
+b:Runemastered Covert Hood	2493558	5119
+b:Runemastered Cowled Helm	2583739	5009
+b:Runemastered Crescent Targe	3500323	8555
+b:Runemastered Crucible Tower Shield	3695370	13631
+b:Runemastered Crystal Focus	2061850	8563
+b:Runemastered Cultist Crown	2618116	5355
+b:Runemastered Death Mask	2683667	4439
+b:Runemastered Decorated Helm	2599069	5510
+b:Runemastered Deified Crest Shield	1629445	10698
+b:Runemastered Destroyer Mitts	2166954	8117
+b:Runemastered Doubled Gauntlets	2283862	5371
+b:Runemastered Dyad Crossbow	1677438	9347
+b:Runemastered Effigial Tower Shield	3640837	10302
+b:Runemastered Elementalist Robe	605199	6292
+b:Runemastered Elite Greathelm	2412244	4544
+b:Runemastered Emblem Crest Shield	1555814	9466
+b:Runemastered Embossed Boots	1137443	4865
+b:Runemastered Embroidered Gloves	2260220	5239
+b:Runemastered Engraved Focus	2051132	5470
+b:Runemastered Explorer Armour	709125	10518
+b:Runemastered Exquisite Vest	522902	9753
+b:Runemastered Face Mask	2654083	4372
+b:Runemastered Familial Talisman	3403218	7157
+b:Runemastered Feathered Robe	556479	7957
+b:Runemastered Feathered Sandals	1190937	6171
+b:Runemastered Feathered Tiara	2525511	6411
+b:Runemastered Featherweight Boots	1162790	5469
+b:Runemastered Felled Greatclub	2786766	5418
+b:Runemastered Felt Cap	2454328	4309
+b:Runemastered Fierce Greathelm	2427874	5234
+b:Runemastered Fine Bracers	2204627	5116
+b:Runemastered Firm Bracers	2180502	6179
+b:Runemastered Frayed Shoes	1281367	5059
+b:Runemastered Full Plate	308772	10705
+b:Runemastered Furtive Wraps	2376746	5366
+b:Runemastered Garment	253146	8834
+b:Runemastered Gauze Wraps	2353733	4760
+b:Runemastered Gilded Vestments	871764	10421
+b:Runemastered Glacial Fortress	3651139	14760
+b:Runemastered Gladiator Armour	764196	12441
+b:Runemastered Gold Circlet	2531922	6730
+b:Runemastered Goldcast Cuffs	2322001	7781
+b:Runemastered Goliath Greathelm	2438745	5082
+b:Runemastered Gothic Quarterstaff	2858966	3083
+b:Runemastered Grand Cuisses	1063537	4995
+b:Runemastered Grand Manchettes	2116579	6944
+b:Runemastered Grand Regalia	253146	8834
+b:Runemastered Grand Visage	2392201	5400
+b:Runemastered Grasping Mail	1045987	10828
+b:Runemastered Guarded Helm	2573802	4595
+b:Runemastered Hardwood Targe	3468312	10655
+b:Runemastered Havoc Raiment	637093	8699
+b:Runemastered Heavy Belt	225584	3368
+b:Runemastered Heavy Crown	2628208	5666
+b:Runemastered Heraldric Tower Shield	3665899	12676
+b:Runemastered Hermit Garb	936117	8261
+b:Runemastered Heroic Armour	776637	11892
+b:Runemastered Hewn Mask	2649499	4584
+b:Runemastered Hexer's Robe	564436	7327
+b:Runemastered Hooded Mask	2658455	4043
+b:Runemastered Horned Crown	2613415	4701
+b:Runemastered Hunter Hood	2468559	4314
+b:Runemastered Hunting Shoes	1291803	6055
+b:Runemastered Intricate Crest Shield	1548005	7809
+b:Runemastered Intricate Gloves	2246001	7188
+b:Runemastered Iron Buckler	1411036	4801
+b:Runemastered Iron Crown	2609382	4033
+b:Runemastered Iron Cuirass	271320	9442
+b:Runemastered Iron Greaves	1068532	4808
+b:Runemastered Ironclad Vestments	836928	6951
+b:Runemastered Ironhead Spear	3123326	2773
+b:Runemastered Jade Tiara	2544612	4823
+b:Runemastered Jewelled Gloves	2239861	6140
+b:Runemastered Jingling Crest Shield	1565280	11844
+b:Runemastered Keth Raiment	587040	6285
+b:Runemastered Knight Armour	731034	10289
+b:Runemastered Lace Hood	2458637	4888
+b:Runemastered Laced Boots	1133092	4351
+b:Runemastered Lamellar Mail	752707	11489
+b:Runemastered Laminate Buckler	1442463	7377
+b:Runemastered Lattice Sandals	1180048	5857
+b:Runemastered Lavish Crown	2638391	5796
+b:Runemastered Layered Gauntlets	2277935	5927
+b:Runemastered Leather Buckler	1391762	5930
+b:Runemastered Leather Vest	407497	7543
+b:Runemastered Leatherbound Hood	2483750	4546
+b:Runemastered Linen Wraps	2358493	5817
+b:Runemastered Lizardscale Boots	1148150	4706
+b:Runemastered Long Quarterstaff	2856122	2844
+b:Runemastered Magus Tiara	2563238	5987
+b:Runemastered Mail Sabatons	1215076	5754
+b:Runemastered Mail Vestments	821544	8152
+b:Runemastered Marabout Garb	951553	9217
+b:Runemastered Maraketh Cuirass	288127	9245
+b:Runemastered Martyr Crown	2623471	4737
+b:Runemastered Monument Greaves	1095951	6109
+b:Runemastered Moulded Mitts	2143372	7122
+b:Runemastered Nettle Talisman	3390877	7148
+b:Runemastered Oak Greathammer	2792184	4992
+b:Runemastered Omen Crest Shield	1582877	10634
+b:Runemastered Ornate Buckler	1457840	7731
+b:Runemastered Ornate Ringmail	924352	11765
+b:Runemastered Painted Tower Shield	3603315	9360
+b:Runemastered Pathfinder Coat	424795	10007
+b:Runemastered Pauascale Gloves	2253189	7031
+b:Runemastered Pilgrim Vestments	805507	8216
+b:Runemastered Plate Gauntlets	2289233	5518
+b:Runemastered Plated Buckler	1404570	6466
+b:Runemastered Plumed Cap	2498677	5397
+b:Runemastered Plumed Focus	2077489	7099
+b:Runemastered Primal Markings	988574	8762
+b:Runemastered Quilted Vest	415040	9755
+b:Runemastered Raider Plate	280762	7365
+b:Runemastered Rampart Tower Shield	3651139	14760
+b:Runemastered Reckoner Jacket	1014781	8283
+b:Runemastered Reefsteel Greaves	1089902	6049
+b:Runemastered Revered Vestments	889852	11757
+b:Runemastered Rhoahide Coat	444107	10753
+b:Runemastered Ridged Buckler	1415837	7069
+b:Runemastered Ringmail Gauntlets	2271913	6022
+b:Runemastered Riveted Mitts	2123523	6379
+b:Runemastered Rogue Armour	679674	10535
+b:Runemastered Rope Cuffs	2306596	7686
+b:Runemastered Rough Greaves	1063537	4995
+b:Runemastered Runic Fork	3846733	3183
+b:Runemastered Rusted Cuirass	253146	8834
+b:Runemastered Rusted Greathelm	2392201	5400
+b:Runemastered Sacrificial Mantle	843879	10560
+b:Runemastered Sacrificial Regalia	1038088	7899
+b:Runemastered Scale Mail	719643	11391
+b:Runemastered Scalper's Jacket	976358	6072
+b:Runemastered Scholar's Raiment	629444	7649
+b:Runemastered Scout's Vest	467441	8629
+b:Runemastered Sectioned Bracers	2192009	6582
+b:Runemastered Secured Leggings	1251419	5582
+b:Runemastered Serpentscale Coat	476070	10420
+b:Runemastered Shabby Hood	2449605	4723
+b:Runemastered Shaded Mask	2678672	4995
+b:Runemastered Shaman Mantle	829696	7232
+b:Runemastered Shielded Helm	2588748	5299
+b:Runemastered Shrouded Vest	434802	9305
+b:Runemastered Sigil Crest Shield	1548005	7809
+b:Runemastered Silk Robe	578779	8261
+b:Runemastered Silk Slippers	1185905	5032
+b:Runemastered Smuggler Coat	494748	11206
+b:Runemastered Soldier Greathelm	2397601	4945
+b:Runemastered Solid Mask	2673163	5509
+b:Runemastered Sombre Gloves	2227088	6511
+b:Runemastered Spiked Buckler	1422906	6642
+b:Runemastered Spined Bracers	2198591	6036
+b:Runemastered Spiral Wraps	2364310	6693
+b:Runemastered Spired Greathelm	2407414	4830
+b:Runemastered Spiritbone Crown	2633874	4517
+b:Runemastered Splintered Tower Shield	3590311	13004
+b:Runemastered Stacked Sabatons	1226723	5123
+b:Runemastered Steel Plate	297372	11400
+b:Runemastered Stitched Gloves	2233599	6262
+b:Runemastered Stocky Mitts	2116579	6944
+b:Runemastered Stone Greaves	1084394	5508
+b:Runemastered Straw Sandals	1168259	5821
+b:Runemastered Strider Vest	505954	7895
+b:Runemastered Studded Boots	1142308	5842
+b:Runemastered Studded Greatclub	2801628	4251
+b:Runemastered Studded Vest	454860	12581
+b:Runemastered Suede Bracers	2175071	5431
+b:Runemastered Tattered Robe	551011	5468
+b:Runemastered Tempered Mitts	2129902	6479
+b:Runemastered Tenebrous Crown	2644187	5312
+b:Runemastered Tense Crossbow	1649466	9681
+b:Runemastered Threaded Shoes	1286426	5377
+b:Runemastered Tideseer Mantle	862259	9505
+b:Runemastered Titan Mitts	2158220	8734
+b:Runemastered Tonal Focus	2056602	5248
+b:Runemastered Torment Club	2780753	6013
+b:Runemastered Torn Gloves	2221529	5559
+b:Runemastered Tribal Mask	2668041	5122
+b:Runemastered Trimmed Greaves	1079579	4815
+b:Runemastered Twig Circlet	2504074	4044
+b:Runemastered Twig Focus	2034348	4475
+b:Runemastered Twilight Tiara	2556902	6336
+b:Runemastered Utility Wraps	2382112	5214
+b:Runemastered Vaal Cuirass	319477	8734
+b:Runemastered Vaal Tower Shield	3678575	16795
+b:Runemastered Vagabond Armour	690209	10358
+b:Runemastered Vampiric Longsword	3308280	4218
+b:Runemastered Veiled Mask	2662498	5543
+b:Runemastered Velour Shoes	1303343	7053
+b:Runemastered Velvet Cap	2488296	5262
+b:Runemastered Venerable Defender	3567654	10494
+b:Runemastered Veridical Chain	14055	1955
+b:Runemastered Verisium Cuffs	2329782	7242
+b:Runemastered Vermeil Circlet	2538652	5960
+b:Runemastered Viper Cap	2472873	5274
+b:Runemastered Visored Helm	2578397	5342
+b:Runemastered Voodoo Focus	2070413	7076
+b:Runemastered Votive Raiment	593325	6304
+b:Runemastered Warding Quarterstaff	2883560	3449
+b:Runemastered Warrior Greathelm	2416788	6371
+b:Runemastered Waxed Jacket	944378	7175
+b:Runemastered Wayfarer Jacket	960770	6711
+b:Runemastered Wicker Tiara	2508118	5454
+b:Runemastered Wooden Buckler	1397692	6878
+b:Runemastered Wooden Club	2723255	4630
+b:Runemastered Woven Focus	2038823	6242
+b:Runemastered Wrapped Greathelm	2402546	4868
+b:Runemastered Wrapped Sandals	1174080	5968
+b:Runic Fork	3846733	3183
+b:Runic Shortsword	3264363	5959
+b:Runner Vest	467441	8629
+b:Rusted Cuirass	253146	8834
+b:Rusted Greathelm	2392201	5400
+b:Sabre	3231211	4523
+b:Sacral Quiver	2917371	8763
+b:Sacramental Robe	599629	5570
+b:Sacred Focus	2077489	7099
+b:Sacred Maul	2812023	4579
+b:Sacrificial Axe	81177	7481
+b:Sacrificial Mantle	843879	10560
+b:Sacrificial Regalia	1038088	7899
+b:Saintly Crown	2623471	4737
+b:Sanctified Staff	3205211	4816
+b:Sanctuary Sword	3226122	5089
+b:Sandsworn Cuirass	288127	9245
+b:Sandsworn Sandals	1190937	6171
+b:Sandsworn Tiara	2519725	5786
+b:Sapphire	2703595	2717
+b:Sapphire Charm	1965765	2620
+b:Sapphire Ring	3013769	3014
+b:Savage Greataxe	147714	6274
+b:Saw Blade	3332053	6854
+b:Scale Mail	719643	11391
+b:Scalper's Jacket	976358	6072
+b:Scarlet Pendant	14055	1955
+b:Scholar's Raiment	629444	7649
+b:Scimitar	3231211	4523
+b:Scoundrel Armour	679674	10535
+b:Scoundrel Jacket	982430	6144
+b:Scout's Vest	467441	8629
+b:Seaglass Spear	3147671	3972
+b:Searing Wand	3878533	4242
+b:Seastorm Mantle	862259	9505
+b:Sectarian Crest Shield	1577124	5753
+b:Sectioned Bracers	2192009	6582
+b:Secured Leggings	1251419	5582
+b:Secured Wraps	2371003	5743
+b:Seer Crest Shield	1601511	11199
+b:Sekhema Sandals	1197108	5355
+b:Sekheman Crest Shield	1565280	11844
+b:Sentinel Greathelm	2433108	5637
+b:Serpentscale Boots	1148150	4706
+b:Serpentscale Coat	476070	10420
+b:Serrated Quiver	2952494	11046
+b:Shabby Hood	2449605	4723
+b:Shaded Mask	2678672	4995
+b:Shaman Mantle	829696	7232
+b:Shamanistic Leggings	1257001	5562
+b:Sharktooth Claw	1520038	5685
+b:Shielded Helm	2588748	5299
+b:Shortbow	1326797	4780
+b:Shortsword	3217377	4218
+b:Shrine Sceptre	3081146	5144
+b:Shrouded Mail	700567	8558
+b:Shrouded Vest	434802	9305
+b:Sickle Sword	3241552	5309
+b:Siege Crossbow	1695196	9394
+b:Sigil Crest Shield	1548005	7809
+b:Signet Cuffs	2344884	8849
+b:Silk Robe	578779	8261
+b:Silk Slippers	1185905	5032
+b:Silver Charm	1960761	2507
+b:Silverbuckled Shoes	1286426	5377
+b:Simple Dagger	1817588	3116
+b:Sinew Belt	244385	4594
+b:Sinister Quarterstaff	2858966	3083
+b:Siphoning Wand	3855891	3022
+b:Sirenscale Gloves	2253189	7031
+b:Skinning Knife	1820704	3709
+b:Skulking Mask	2658455	4043
+b:Skullcrusher Quarterstaff	2880244	3316
+b:Skycrown Tiara	2508118	5454
+b:Slaughter Blade	3246861	5625
+b:Sleek Boots	1137443	4865
+b:Sleek Jacket	944378	7175
+b:Slender Flail	1886984	4945
+b:Slicing Quarterstaff	2872605	3605
+b:Slim Mace	2732931	4227
+b:Slipstrike Vest	454860	12581
+b:Smithing Hammer	2727885	5046
+b:Smooth Quarterstaff	2883560	3449
+b:Smuggler Coat	494748	11206
+b:Snakewood Greathammer	2792184	4992
+b:Snakewood Shortbow	1326797	4780
+b:Snare Trap	3813415	6773
+b:Soaring Mask	2668041	5122
+b:Soaring Spear	3128878	2856
+b:Soaring Targe	3519526	11561
+b:Solar Amulet	18495	2693
+b:Soldier Cuirass	271320	9442
+b:Soldier Greathelm	2397601	4945
+b:Soldier Helm	2578397	5342
+b:Soldiering Sabatons	1215076	5754
+b:Solemn Maul	2812023	4579
+b:Solid Mask	2673163	5509
+b:Sombre Gloves	2227088	6511
+b:Sorcerous Tiara	2519725	5786
+b:Spectral Kris	1844155	3215
+b:Spike Trap	3800685	5919
+b:Spiked Bracers	2198591	6036
+b:Spiked Buckler	1422906	6642
+b:Spiked Club	2737158	5684
+b:Spiked Spear	3137894	3407
+b:Spikeward Buckler	1422906	6642
+b:Spined Bracers	2198591	6036
+b:Spiny Talisman	3390877	7148
+b:Spiral Wraps	2364310	6693
+b:Spired Greathelm	2407414	4830
+b:Spiritbone Crown	2633874	4517
+b:Splintered Flail	1860926	5226
+b:Splintered Tower Shield	3590311	13004
+b:Splitting Greataxe	122582	4336
+b:Sprinters Leg	2696704	1517
+b:Stacked Sabatons	1226723	5123
+b:Staghorn Focus	2045065	6067
+b:Stalking Belt	235142	4468
+b:Stalking Bracers	2180502	6179
+b:Stalking Spear	3126099	2779
+b:Staunching Charm	1946992	2675
+b:Steel Plate	297372	11400
+b:Steelhead Spear	3123326	2773
+b:Steelmail Gauntlets	2271913	6022
+b:Steelpoint Quarterstaff	2869532	3073
+b:Steelpoint Shoes	1297858	5485
+b:Stellar Amulet	16010	2485
+b:Stitched Gloves	2233599	6262
+b:Stocky Mitts	2116579	6944
+b:Stoic Crest Shield	1612710	8558
+b:Stoic Sceptre	3062860	4227
+b:Stone Charm	1957779	2982
+b:Stone Cuirass	319477	8734
+b:Stone Flail	1891929	5037
+b:Stone Greaves	1084394	5508
+b:Stone Targe	3508878	10648
+b:Stone Tower Shield	3678575	16795
+b:Storm Dagger	1850895	3517
+b:Stout Crossbow	1659147	8973
+b:Stratified Targe	3531087	10829
+b:Straw Sandals	1168259	5821
+b:Strider Vest	505954	7895
+b:Strife Pick	2742842	4515
+b:Striking Quarterstaff	2856122	2844
+b:Striking Spear	3154871	3624
+b:Structured Hammer	2755846	6056
+b:Studded Boots	1142308	5842
+b:Studded Greatclub	2801628	4251
+b:Studded Sandals	1202463	6382
+b:Studded Targe	3489488	10835
+b:Studded Vest	454860	12581
+b:Sturdy Crossbow	1659147	8973
+b:Sturdy Leg	2696704	1517
+b:Suede Bracers	2175071	5431
+b:Surefooted Leg	2696704	1517
+b:Swathed Cap	2463525	5034
+b:Swift Bracers	2186681	5328
+b:Swift Spear	3131734	3230
+b:Swiftstalker Coat	424795	10007
+b:Talon Claw	1534364	4019
+b:Tasalian Focus	2091998	6406
+b:Tasalian Greaves	1089902	6049
+b:Tattered Robe	551011	5468
+b:Taut Crossbow	1649466	9681
+b:Tawhoan Greatclub	2831318	5105
+b:Tawhoan Tower Shield	3709001	15657
+b:Tearing Flail	1920372	8400
+b:Tempered Mitts	2129902	6479
+b:Templar Vestments	805507	8216
+b:Temple Maul	2812023	4579
+b:Temple Spear	3154871	3624
+b:Temporal Blade	3231211	4523
+b:Tenebrous Amulet	41356	1980
+b:Tenebrous Crown	2644187	5312
+b:Tenebrous Ring	3053870	1516
+b:Tense Crossbow	1649466	9681
+b:Tethering Bands	2329782	7242
+b:Thane Mail	741323	11384
+b:Thawing Charm	1943884	3108
+b:Threaded Shoes	1286426	5377
+b:Thunder Talisman	3435312	4958
+b:Tideseer Mantle	862259	9505
+b:Time-Lost Diamond	2718410	2976
+b:Time-Lost Emerald	2712325	2949
+b:Time-Lost Ruby	2709177	3148
+b:Time-Lost Sapphire	2715274	3136
+b:Timeless Jewel	2721386	1869
+b:Titan Mitts	2158220	8734
+b:Tonal Focus	2056602	5248
+b:Topaz Charm	1968385	3423
+b:Topaz Ring	3016783	3172
+b:Torment Club	2780753	6013
+b:Torn Gloves	2221529	5559
+b:Torture Wand	3882775	3996
+b:Totemic Greatclub	2831318	5105
+b:Totemic Greaves	1102060	26930
+b:Tournament Mail	788529	9177
+b:Toxic Quiver	2942520	9974
+b:Trailblazer Armour	709125	10518
+b:Transcendent Life Flask	1998180	3819
+b:Transcendent Mana Flask	2026436	3967
+b:Trapper Hood	2468559	4314
+b:Trarthan Cannon	1798955	8993
+b:Treasured Blade	3252486	6343
+b:Treerunner Shoes	1291803	6055
+b:Tribal Bow	1370984	6209
+b:Tribal Mask	2668041	5122
+b:Trimmed Greaves	1079579	4815
+b:Twig Circlet	2504074	4044
+b:Twig Focus	2034348	4475
+b:Twilight Longsword	3353108	5246
+b:Twilight Tiara	2556902	6336
+b:Twin Bow	1344589	7658
+b:Twin Crossbow	1677438	9347
+b:Twin Flail	1882271	4713
+b:Twisted Amulet	43336	1507
+b:Twisted Wand	3846733	3183
+b:Two-Point Quiver	2926134	9058
+b:Two-Stone Ring	3005561	2729
+b:Tyrant Blade	3368137	4320
+b:Ultimate Life Flask	2001999	4404
+b:Ultimate Mana Flask	2030403	3945
+b:Umbral Garb	1023064	7406
+b:Unset Ring	3034450	2446
+b:Urn Trap	3783083	4786
+b:Utility Belt	228952	3237
+b:Utility Wraps	2382112	5214
+b:Utzaal Cuirass	319477	8734
+b:Vaal Crest Shield	1582877	10634
+b:Vaal Cuirass	319477	8734
+b:Vaal Gloves	2246001	7188
+b:Vaal Greaves	1084394	5508
+b:Vaal Mitts	2143372	7122
+b:Vaal Tower Shield	3678575	16795
+b:Vaal Wraps	2364310	6693
+b:Vagabond Armour	690209	10358
+b:Vampiric Longsword	3308280	4218
+b:Vampiric Sword	3285905	4843
+b:Varnished Crossbow	1668120	9318
+b:Veiled Mask	2662498	5543
+b:Velour Shoes	1303343	7053
+b:Velvet Cap	2488296	5262
+b:Venerable Defender	3567654	10494
+b:Venerated Mantle	882185	7667
+b:Veridical Chain	14055	1955
+b:Vermeil Circlet	2538652	5960
+b:Veteran Sabatons	1215076	5754
+b:Vicious Talisman	3429996	5316
+b:Vile Greataxe	188639	5993
+b:Vile Robe	564436	7327
+b:Viper Cap	2472873	5274
+b:Visceral Quiver	2994781	8964
+b:Visored Helm	2578397	5342
+b:Vitalic Ring	3038723	1681
+b:Volant Quiver	2984618	10163
+b:Volatile Wand	3858913	3602
+b:Voltaic Staff	3168990	3262
+b:Voltaic Trap	3806604	6811
+b:Voltfang Talisman	3435312	4958
+b:Voodoo Focus	2070413	7076
+b:Votive Raiment	593325	6304
+b:Wanderer Armour	690209	10358
+b:Wanderer Shoes	1281367	5059
+b:War Spear	3131734	3230
+b:War Wraps	2353733	4760
+b:Warbow	1382140	5472
+b:Warded Helm	2573802	4595
+b:Warden Bow	1331577	4456
+b:Warding Quarterstaff	2883560	3449
+b:Warlock Leggings	1257001	5562
+b:Warlord Cuirass	339102	12180
+b:Warmonger Bow	1358265	6191
+b:Warmonger Greathelm	2397601	4945
+b:Warpick	2742842	4515
+b:Warrior Greathelm	2416788	6371
+b:Waxed Jacket	944378	7175
+b:Waxing Quarterstaff	2865965	3567
+b:Wayfarer Jacket	960770	6711
+b:Wayfarer Shoes	1281367	5059
+b:Wayward Crest Shield	1593511	8000
+b:Weaver Leggings	1262563	6196
+b:Whorl Focus	2091998	6406
+b:Wicker Tiara	2508118	5454
+b:Wide Belt	204207	2669
+b:Wildwood Talisman	3429996	5316
+b:Wingbeat Talisman	3453681	7240
+b:Winged Dagger	1854412	3824
+b:Winged Spear	3128878	2856
+b:Withered Wand	3846733	3183
+b:Wolfbone Claw	1488519	4019
+b:Wolfskin Mantle	813723	7821
+b:Wooden Buckler	1397692	6878
+b:Wooden Club	2723255	4630
+b:Wool Cap	2454328	4309
+b:Woven Cap	2454328	4309
+b:Woven Focus	2038823	6242
+b:Wrapped Cap	2463525	5034
+b:Wrapped Greathelm	2402546	4868
+b:Wrapped Quarterstaff	2853479	2643
+b:Wrapped Sandals	1174080	5968
+b:Wrath Sceptre	3101690	4957
+b:Wreath Focus	2038823	6242
+b:Wyrmscale Coat	476070	10420
+b:Zealot Bow	1358265	6191
+b:Zealot Crown	2618116	5355
+b:Zealot Gauntlets	2283862	5371
+b:Zealot Greathammer	2805879	6144
+b:Zenith Vestments	912657	11695
+g:Art/2DArt/BuffIcons/Beetlebite.dds	7137103	2232
+g:Art/2DArt/BuffIcons/BelmundsBane.dds	7139335	2237
+g:Art/2DArt/BuffIcons/DuelistReadyStanceBuff.dds	7141572	2370
+g:Art/2DArt/BuffIcons/EngulfedinDarknessDebuff.dds	7143942	2283
+g:Art/2DArt/BuffIcons/QuickGuard.dds	7146225	3530
+g:Art/2DArt/BuffIcons/RhysSword.dds	7149755	2174
+g:Art/2DArt/BuffIcons/Shockwave.dds	7151929	2173
+g:Art/2DArt/BuffIcons/consecrated.dds	7154102	2578
+g:Art/2DArt/SkillIcons/AbyssDeathPactSkill.dds	7156680	2527
+g:Art/2DArt/SkillIcons/AbyssalLichApparitionSkill.dds	7159207	2596
+g:Art/2DArt/SkillIcons/AbyssalLivingBomb.dds	7161803	2734
+g:Art/2DArt/SkillIcons/AcolyteOfChayulaSpecialNodeSkill.dds	7164537	2460
+g:Art/2DArt/SkillIcons/AgnarSkill.dds	7166997	3031
+g:Art/2DArt/SkillIcons/AlchemistsBoonSkill.dds	7170028	2749
+g:Art/2DArt/SkillIcons/AlphasHowlSkill.dds	7172777	2682
+g:Art/2DArt/SkillIcons/AmazonElementalInfusionSkillIcon.dds	7175459	2912
+g:Art/2DArt/SkillIcons/AmbushIcon.dds	7178371	2594
+g:Art/2DArt/SkillIcons/AncestorTotemSkill.dds	7180965	2623
+g:Art/2DArt/SkillIcons/AnchorDrop.dds	7183588	2929
+g:Art/2DArt/SkillIcons/AnvilofFaithSkill.dds	7186517	3201
+g:Art/2DArt/SkillIcons/ArakaalisFang.dds	7189718	2436
+g:Art/2DArt/SkillIcons/ArcaneCloak.dds	7192154	2339
+g:Art/2DArt/SkillIcons/ArchmageSkill.dds	7194493	2831
+g:Art/2DArt/SkillIcons/ArcticTombSkill.dds	7197324	2772
+g:Art/2DArt/SkillIcons/ArohonguisBloodMoon.dds	7200096	3006
+g:Art/2DArt/SkillIcons/AshcallerAncestralSpirits.dds	7203102	2623
+g:Art/2DArt/SkillIcons/AssassinBloodstalkerSkill.dds	7205725	2358
+g:Art/2DArt/SkillIcons/AssassinIntoTheShadowsSkill.dds	7208083	2892
+g:Art/2DArt/SkillIcons/AssassinMarkedForDeathSkill.dds	7210975	3242
+g:Art/2DArt/SkillIcons/AtmohuasLie.dds	7214217	2561
+g:Art/2DArt/SkillIcons/AttritionSkill.dds	7216778	2276
+g:Art/2DArt/SkillIcons/AtziriHeraldOfBlood.dds	7219054	2733
+g:Art/2DArt/SkillIcons/AtzirisContempt.dds	7221787	3074
+g:Art/2DArt/SkillIcons/AtzirisRule.dds	7224861	2666
+g:Art/2DArt/SkillIcons/BeserkSkill.dds	7227527	2921
+g:Art/2DArt/SkillIcons/BirthofFury.dds	7230448	2874
+g:Art/2DArt/SkillIcons/BladeTrap.dds	7233322	2618
+g:Art/2DArt/SkillIcons/BladesoftheBlackguardTriggeredSkill.dds	7235940	2974
+g:Art/2DArt/SkillIcons/BlockLink.dds	7238914	2349
+g:Art/2DArt/SkillIcons/BloodBladeStorm.dds	7241263	3016
+g:Art/2DArt/SkillIcons/BloodChannel.dds	7244279	2343
+g:Art/2DArt/SkillIcons/BloodLacerate.dds	7246622	2237
+g:Art/2DArt/SkillIcons/BloodMageLeechBearer.dds	7248859	2811
+g:Art/2DArt/SkillIcons/BloodMoonCrystals.dds	7251670	2782
+g:Art/2DArt/SkillIcons/BloodNovaSkillIcon.dds	7254452	2635
+g:Art/2DArt/SkillIcons/BloodTendrilsSkill.dds	7257087	2483
+g:Art/2DArt/SkillIcons/BloodmageDomination.dds	7259570	2508
+g:Art/2DArt/SkillIcons/BloodoftheArenaReservation.dds	7262078	2786
+g:Art/2DArt/SkillIcons/Bloodreap.dds	7264864	2523
+g:Art/2DArt/SkillIcons/Bloodspears.dds	7267387	2642
+g:Art/2DArt/SkillIcons/BlueflameBracers.dds	7270029	2526
+g:Art/2DArt/SkillIcons/BlueflameBracersChargedflame.dds	7272555	2812
+g:Art/2DArt/SkillIcons/BoneBlastWeaponSkill.dds	7275367	2438
+g:Art/2DArt/SkillIcons/BoneShrapnelSkillIcon.dds	7277805	2352
+g:Art/2DArt/SkillIcons/BowDefaultSkill.dds	7280157	2448
+g:Art/2DArt/SkillIcons/BruteAncestralWarriorTotem.dds	7282605	2289
+g:Art/2DArt/SkillIcons/BruteBoneshatter.dds	7284894	2809
+g:Art/2DArt/SkillIcons/BruteDoubleSlam.dds	7287703	3167
+g:Art/2DArt/SkillIcons/BruteEarthquake.dds	7290870	2983
+g:Art/2DArt/SkillIcons/BruteEarthshatter.dds	7293853	2123
+g:Art/2DArt/SkillIcons/BruteGroundSlam.dds	7295976	2530
+g:Art/2DArt/SkillIcons/BruteHammerOfTheGods.dds	7298506	3069
+g:Art/2DArt/SkillIcons/BruteHeavyStrike.dds	7301575	2568
+g:Art/2DArt/SkillIcons/BruteInfernalCry.dds	7304143	3488
+g:Art/2DArt/SkillIcons/BruteLeapSlam.dds	7307631	3105
+g:Art/2DArt/SkillIcons/BruteMagmaBarrier.dds	7310736	3005
+g:Art/2DArt/SkillIcons/BruteMoltenBlast.dds	7313741	2900
+g:Art/2DArt/SkillIcons/BrutePerfectStrike.dds	7316641	2448
+g:Art/2DArt/SkillIcons/BruteResonatingShield.dds	7319089	2860
+g:Art/2DArt/SkillIcons/BruteScavengedPlating.dds	7321949	2901
+g:Art/2DArt/SkillIcons/BruteSeismicCry.dds	7324850	3051
+g:Art/2DArt/SkillIcons/BruteShieldBlock.dds	7327901	2518
+g:Art/2DArt/SkillIcons/BruteShieldCharge.dds	7330419	2736
+g:Art/2DArt/SkillIcons/BruteShieldWall.dds	7333155	2639
+g:Art/2DArt/SkillIcons/BruteShockwaveTotem.dds	7335794	2795
+g:Art/2DArt/SkillIcons/BruteStampede.dds	7338589	2604
+g:Art/2DArt/SkillIcons/BruteSunder.dds	7341193	2333
+g:Art/2DArt/SkillIcons/BruteSuperchargedSlam.dds	7343526	2927
+g:Art/2DArt/SkillIcons/BruteVolcanicFissure.dds	7346453	2830
+g:Art/2DArt/SkillIcons/BruteWarbringerDefenders.dds	7349283	2825
+g:Art/2DArt/SkillIcons/BruteWarbringerEncasedJade.dds	7352108	2457
+g:Art/2DArt/SkillIcons/BuriedBladeSkillIcon.dds	7354565	2584
+g:Art/2DArt/SkillIcons/BurstShot.dds	7357149	2849
+g:Art/2DArt/SkillIcons/BurstShotIncendiary.dds	7359998	2907
+g:Art/2DArt/SkillIcons/BurstShotPermafrost.dds	7362905	2804
+g:Art/2DArt/SkillIcons/BurstShotPhysical.dds	7365709	2796
+g:Art/2DArt/SkillIcons/BurstShotStormblast.dds	7368505	2756
+g:Art/2DArt/SkillIcons/CaltropsOnDodgeSkillIcon.dds	7371261	2730
+g:Art/2DArt/SkillIcons/CandlemakerIncinerate.dds	7373991	2386
+g:Art/2DArt/SkillIcons/CarrionRaptorSkillIcon.dds	7376377	2598
+g:Art/2DArt/SkillIcons/CastLightningSpellOnHitSkill.dds	7378975	3004
+g:Art/2DArt/SkillIcons/CastOnCharm.dds	7381979	2563
+g:Art/2DArt/SkillIcons/CastOnCritSkill.dds	7384542	2738
+g:Art/2DArt/SkillIcons/CastOnDodgeRollSkill.dds	7387280	2708
+g:Art/2DArt/SkillIcons/CastOnFreezeSkill.dds	7389988	2868
+g:Art/2DArt/SkillIcons/CastOnIgniteSkill.dds	7392856	2945
+g:Art/2DArt/SkillIcons/CastOnMeleeBlockSkill.dds	7395801	2829
+g:Art/2DArt/SkillIcons/CastOnMeleeKillSkill.dds	7398630	2560
+g:Art/2DArt/SkillIcons/CastOnMeleeStunSkill.dds	7401190	2976
+g:Art/2DArt/SkillIcons/CastOnMinionDeath.dds	7404166	2580
+g:Art/2DArt/SkillIcons/CastOnShockSkill.dds	7406746	3072
+g:Art/2DArt/SkillIcons/CastWhileChannellingSkill.dds	7409818	2874
+g:Art/2DArt/SkillIcons/CastonFreezeShockIgnite.dds	7412692	3008
+g:Art/2DArt/SkillIcons/CatAspect.dds	7415700	3014
+g:Art/2DArt/SkillIcons/CeaselessRageSkill.dds	7418714	2875
+g:Art/2DArt/SkillIcons/CentuarFormIcon.dds	7421589	2993
+g:Art/2DArt/SkillIcons/ChainStrike.dds	7424582	3037
+g:Art/2DArt/SkillIcons/ChallengersAscentSkill.dds	7427619	3446
+g:Art/2DArt/SkillIcons/ChaosBoltWeaponSkill.dds	7431065	2445
+g:Art/2DArt/SkillIcons/ChaosElementalSummon.dds	7433510	2306
+g:Art/2DArt/SkillIcons/ChargeMasteryDeath.dds	7435816	2404
+g:Art/2DArt/SkillIcons/ChargedBlast.dds	7438220	3520
+g:Art/2DArt/SkillIcons/ChokingMistsSkillIcon.dds	7441740	3085
+g:Art/2DArt/SkillIcons/CoilOfUndoingSkill.dds	7444825	2939
+g:Art/2DArt/SkillIcons/CoinFlipMicroSkill.dds	7447764	2319
+g:Art/2DArt/SkillIcons/ColdProjectileMine.dds	7450083	3295
+g:Art/2DArt/SkillIcons/CommandShark.dds	7453378	2285
+g:Art/2DArt/SkillIcons/Conductivity.dds	7455663	2169
+g:Art/2DArt/SkillIcons/ConduitofBrinerot.dds	7457832	2696
+g:Art/2DArt/SkillIcons/ConquerorsBloodPools.dds	7460528	2868
+g:Art/2DArt/SkillIcons/ConvalescenceSkillIcon.dds	7463396	2682
+g:Art/2DArt/SkillIcons/ConvenantofBeidat.dds	7466078	2838
+g:Art/2DArt/SkillIcons/ConvenantofGhorr.dds	7468916	2869
+g:Art/2DArt/SkillIcons/ConvenantofKtash.dds	7471785	2982
+g:Art/2DArt/SkillIcons/CorpseEruption.dds	7474767	2423
+g:Art/2DArt/SkillIcons/CorruptedBloodStream.dds	7477190	2489
+g:Art/2DArt/SkillIcons/CraterSkillIcon.dds	7479679	2774
+g:Art/2DArt/SkillIcons/CrimsonChrysalis.dds	7482453	2033
+g:Art/2DArt/SkillIcons/DancingMiragesSkill.dds	7484486	2781
+g:Art/2DArt/SkillIcons/DarkRitual.dds	7487267	2626
+g:Art/2DArt/SkillIcons/DarkTempest.dds	7489893	3074
+g:Art/2DArt/SkillIcons/DeadRinger.dds	7492967	1988
+g:Art/2DArt/SkillIcons/DeadeyeMarkMetagemSkill.dds	7494955	2672
+g:Art/2DArt/SkillIcons/DeathPactSkill.dds	7497627	2425
+g:Art/2DArt/SkillIcons/DeathWalk.dds	7500052	2650
+g:Art/2DArt/SkillIcons/DecomposeSkill.dds	7502702	1923
+g:Art/2DArt/SkillIcons/DefianceBannerSkill.dds	7504625	2512
+g:Art/2DArt/SkillIcons/DeliriumAura.dds	7507137	2963
+g:Art/2DArt/SkillIcons/Depthcharge.dds	7510100	2870
+g:Art/2DArt/SkillIcons/Desecrate.dds	7512970	2980
+g:Art/2DArt/SkillIcons/Despair.dds	7515950	2331
+g:Art/2DArt/SkillIcons/DisciplineWeaponSkill.dds	7518281	2966
+g:Art/2DArt/SkillIcons/Disentegrate.dds	7521247	2788
+g:Art/2DArt/SkillIcons/DivineCry.dds	7524035	2951
+g:Art/2DArt/SkillIcons/DreadBannerSkill.dds	7526986	2325
+g:Art/2DArt/SkillIcons/DruidAwakenedForest.dds	7529311	2905
+g:Art/2DArt/SkillIcons/DruidBarkSkin.dds	7532216	2897
+g:Art/2DArt/SkillIcons/DruidBearMaul.dds	7535113	3153
+g:Art/2DArt/SkillIcons/DruidBearRampage.dds	7538266	2995
+g:Art/2DArt/SkillIcons/DruidBearSlam.dds	7541261	2947
+g:Art/2DArt/SkillIcons/DruidBearWarcry.dds	7544208	3265
+g:Art/2DArt/SkillIcons/DruidBriarpatch.dds	7547473	3014
+g:Art/2DArt/SkillIcons/DruidCrossSlash.dds	7550487	2951
+g:Art/2DArt/SkillIcons/DruidDevourShock.dds	7553438	3153
+g:Art/2DArt/SkillIcons/DruidElectricSpittle.dds	7556591	3009
+g:Art/2DArt/SkillIcons/DruidEntangle.dds	7559600	2725
+g:Art/2DArt/SkillIcons/DruidFeralInvocation.dds	7562325	2794
+g:Art/2DArt/SkillIcons/DruidFlameBreath.dds	7565119	2946
+g:Art/2DArt/SkillIcons/DruidFrozenClaws.dds	7568065	2882
+g:Art/2DArt/SkillIcons/DruidFuryoftheMountain.dds	7570947	3157
+g:Art/2DArt/SkillIcons/DruidLunarAssault.dds	7574104	3036
+g:Art/2DArt/SkillIcons/DruidLunarBlessing.dds	7577140	2869
+g:Art/2DArt/SkillIcons/DruidOracleSpellfluxSkill.dds	7580009	2922
+g:Art/2DArt/SkillIcons/DruidPrimalAvatar.dds	7582931	2715
+g:Art/2DArt/SkillIcons/DruidRollingMagma.dds	7585646	2940
+g:Art/2DArt/SkillIcons/DruidShamanUnleashtheElementsSkill.dds	7588586	2884
+g:Art/2DArt/SkillIcons/DruidSpellTotem.dds	7591470	3067
+g:Art/2DArt/SkillIcons/DruidSummonWolf.dds	7594537	2574
+g:Art/2DArt/SkillIcons/DruidTornado.dds	7597111	2470
+g:Art/2DArt/SkillIcons/DruidTundraHunter.dds	7599581	2895
+g:Art/2DArt/SkillIcons/DruidVolcano.dds	7602476	2990
+g:Art/2DArt/SkillIcons/DruidWalkingCalamity.dds	7605466	3222
+g:Art/2DArt/SkillIcons/DruidWildBeast.dds	7608688	2621
+g:Art/2DArt/SkillIcons/DruidWingBlast.dds	7611309	3348
+g:Art/2DArt/SkillIcons/DruidWolfHowl.dds	7614657	2902
+g:Art/2DArt/SkillIcons/DruidWolfLeapAttack.dds	7617559	2707
+g:Art/2DArt/SkillIcons/DruidWyvernSwipe.dds	7620266	2987
+g:Art/2DArt/SkillIcons/DualWieldAxeDefaultSkill.dds	7623253	2671
+g:Art/2DArt/SkillIcons/DualWieldClawDefaultSkill.dds	7625924	2813
+g:Art/2DArt/SkillIcons/DualWieldMaceDefaultSkill.dds	7628737	2598
+g:Art/2DArt/SkillIcons/DualWieldSwordDefaultSkill.dds	7631335	2734
+g:Art/2DArt/SkillIcons/DuelistArcaneParry.dds	7634069	2860
+g:Art/2DArt/SkillIcons/DuelistBigSwordWorldCutterBase.dds	7636929	3102
+g:Art/2DArt/SkillIcons/DuelistBloodRage.dds	7640031	2847
+g:Art/2DArt/SkillIcons/DuelistBloodlossSlash.dds	7642878	2517
+g:Art/2DArt/SkillIcons/DuelistBloodyChannelledDash.dds	7645395	2624
+g:Art/2DArt/SkillIcons/DuelistBuriedBlades.dds	7648019	2735
+g:Art/2DArt/SkillIcons/DuelistDash.dds	7650754	2357
+g:Art/2DArt/SkillIcons/DuelistDualWildReadyStanceGlory.dds	7653111	2884
+g:Art/2DArt/SkillIcons/DuelistEchoingStrikes.dds	7655995	3351
+g:Art/2DArt/SkillIcons/DuelistEngage.dds	7659346	2598
+g:Art/2DArt/SkillIcons/DuelistInsultingCry.dds	7661944	3009
+g:Art/2DArt/SkillIcons/DuelistKillZone.dds	7664953	2928
+g:Art/2DArt/SkillIcons/DuelistLightningAssault.dds	7667881	2640
+g:Art/2DArt/SkillIcons/DuelistLightningGlorySkill.dds	7670521	2656
+g:Art/2DArt/SkillIcons/DuelistOpenWound.dds	7673177	2867
+g:Art/2DArt/SkillIcons/DuelistParry.dds	7676044	2617
+g:Art/2DArt/SkillIcons/DuelistPerforate.dds	7678661	2865
+g:Art/2DArt/SkillIcons/DuelistPlungingBlade.dds	7681526	2678
+g:Art/2DArt/SkillIcons/DuelistSandBlade.dds	7684204	2715
+g:Art/2DArt/SkillIcons/DuelistSandVortex.dds	7686919	2934
+g:Art/2DArt/SkillIcons/DuelistShieldThrowCharge.dds	7689853	2078
+g:Art/2DArt/SkillIcons/DuelistShockedGroundSwordCall.dds	7691931	2860
+g:Art/2DArt/SkillIcons/DuelistSlicingWinds.dds	7694791	2538
+g:Art/2DArt/SkillIcons/DuelistSwordCyclone.dds	7697329	2857
+g:Art/2DArt/SkillIcons/DuelistSwordStormRain.dds	7700186	2817
+g:Art/2DArt/SkillIcons/DuelistTwoHandParry.dds	7703003	2714
+g:Art/2DArt/SkillIcons/ElementalConfluxSkill.dds	7705717	3280
+g:Art/2DArt/SkillIcons/ElementalDischargeSkillIcon.dds	7708997	3181
+g:Art/2DArt/SkillIcons/ElementalInvocationSkill.dds	7712178	2586
+g:Art/2DArt/SkillIcons/ElementalPowerSkillWand.dds	7714764	2637
+g:Art/2DArt/SkillIcons/ElementalSiphonSkillIcon.dds	7717401	2445
+g:Art/2DArt/SkillIcons/ElementalStrike.dds	7719846	2878
+g:Art/2DArt/SkillIcons/EmpoweredMedallion.dds	7722724	2286
+g:Art/2DArt/SkillIcons/EnervatingNovaWeaponSkill.dds	7725010	2966
+g:Art/2DArt/SkillIcons/EnsnaringArrow.dds	7727976	2263
+g:Art/2DArt/SkillIcons/ErvigsRuinBoulderToss.dds	7730239	2972
+g:Art/2DArt/SkillIcons/ErvigsRuinMushrooms.dds	7733211	2828
+g:Art/2DArt/SkillIcons/EverlastingGaze.dds	7736039	2534
+g:Art/2DArt/SkillIcons/ExpeditionAnimusExhange.dds	7738573	2872
+g:Art/2DArt/SkillIcons/ExpeditionBitterDead.dds	7741445	3187
+g:Art/2DArt/SkillIcons/ExpeditionCracklingBarrier.dds	7744632	3062
+g:Art/2DArt/SkillIcons/ExpeditionDetonateLiving.dds	7747694	3413
+g:Art/2DArt/SkillIcons/ExpeditionExplosiveTransmutation.dds	7751107	2943
+g:Art/2DArt/SkillIcons/ExpeditionFalseLife.dds	7754050	3190
+g:Art/2DArt/SkillIcons/ExpeditionFragmentsofthePast.dds	7757240	2731
+g:Art/2DArt/SkillIcons/ExpeditionFrostfireNova.dds	7759971	2608
+g:Art/2DArt/SkillIcons/ExpeditionGrimPillars.dds	7762579	2821
+g:Art/2DArt/SkillIcons/ExpeditionHollowShell.dds	7765400	3240
+g:Art/2DArt/SkillIcons/ExpeditionKalguuranWard.dds	7768640	2277
+g:Art/2DArt/SkillIcons/ExpeditionLeylines.dds	7770917	3146
+g:Art/2DArt/SkillIcons/ExpeditionMarkofRepulsion.dds	7774063	2875
+g:Art/2DArt/SkillIcons/ExpeditionRainofBlades.dds	7776938	3067
+g:Art/2DArt/SkillIcons/ExpeditionRemnantsofKalguur.dds	7780005	3135
+g:Art/2DArt/SkillIcons/ExpeditionRunewordHazard.dds	7783140	3114
+g:Art/2DArt/SkillIcons/ExpeditionRunewordManifest.dds	7786254	2850
+g:Art/2DArt/SkillIcons/ExpeditionRunicFortress.dds	7789104	3093
+g:Art/2DArt/SkillIcons/ExpeditionTriskelionCascade.dds	7792197	2392
+g:Art/2DArt/SkillIcons/ExpeditionVerisiumComet.dds	7794589	2557
+g:Art/2DArt/SkillIcons/ExpeditionVerisiumInfusion.dds	7797146	2757
+g:Art/2DArt/SkillIcons/ExpeditionWardboundMinions.dds	7799903	2676
+g:Art/2DArt/SkillIcons/ExpeditionWardforgedMinions.dds	7802579	2734
+g:Art/2DArt/SkillIcons/ExplosiveGrenade.dds	7805313	3212
+g:Art/2DArt/SkillIcons/ExplosiveGrowthSkillIcon.dds	7808525	2757
+g:Art/2DArt/SkillIcons/FallenFormation.dds	7811282	2793
+g:Art/2DArt/SkillIcons/FangsofFrostSkillIcon.dds	7814075	2192
+g:Art/2DArt/SkillIcons/FidelioSkill.dds	7816267	2508
+g:Art/2DArt/SkillIcons/FireBeam.dds	7818775	2344
+g:Art/2DArt/SkillIcons/FireBurst.dds	7821119	2400
+g:Art/2DArt/SkillIcons/FireElementalSummon.dds	7823519	2531
+g:Art/2DArt/SkillIcons/FireMortarBarrageMine.dds	7826050	3190
+g:Art/2DArt/SkillIcons/FireballSkillStaff.dds	7829240	2552
+g:Art/2DArt/SkillIcons/FirestormV2.dds	7831792	2840
+g:Art/2DArt/SkillIcons/FlailDefaultSkill.dds	7834632	2628
+g:Art/2DArt/SkillIcons/FlameDash.dds	7837260	2141
+g:Art/2DArt/SkillIcons/FlameLink.dds	7839401	2709
+g:Art/2DArt/SkillIcons/FlameOakswornSkill.dds	7842110	3088
+g:Art/2DArt/SkillIcons/FlamesOfJudgement.dds	7845198	3137
+g:Art/2DArt/SkillIcons/Flammability.dds	7848335	2363
+g:Art/2DArt/SkillIcons/FlashbangGrenade.dds	7850698	2740
+g:Art/2DArt/SkillIcons/FleshChunksSkillicon.dds	7853438	2077
+g:Art/2DArt/SkillIcons/FluttermothSkillIcon.dds	7855515	3087
+g:Art/2DArt/SkillIcons/FreezingBolts.dds	7858602	2462
+g:Art/2DArt/SkillIcons/FreezingMarkSkill.dds	7861064	2921
+g:Art/2DArt/SkillIcons/FreezingPulse.dds	7863985	2386
+g:Art/2DArt/SkillIcons/FreezingShardsStaff.dds	7866371	2407
+g:Art/2DArt/SkillIcons/FrenziedLungeSkillIcon.dds	7868778	2729
+g:Art/2DArt/SkillIcons/FrostDartsSkillIcon.dds	7871507	2135
+g:Art/2DArt/SkillIcons/FrostFury.dds	7873642	2593
+g:Art/2DArt/SkillIcons/FrostVortex.dds	7876235	2814
+g:Art/2DArt/SkillIcons/Frostbite.dds	7879049	2364
+g:Art/2DArt/SkillIcons/FrozenLegion.dds	7881413	2916
+g:Art/2DArt/SkillIcons/FrozenSphere.dds	7884329	2740
+g:Art/2DArt/SkillIcons/FrozenSweep.dds	7887069	2521
+g:Art/2DArt/SkillIcons/GalvanicFieldWeaponSkill.dds	7889590	2751
+g:Art/2DArt/SkillIcons/GamepadActions/MountRhoa.dds	7892341	2295
+g:Art/2DArt/SkillIcons/GemBarrier.dds	7894636	3073
+g:Art/2DArt/SkillIcons/Geyser.dds	7897709	2308
+g:Art/2DArt/SkillIcons/GhostfuseArrow.dds	7900017	2413
+g:Art/2DArt/SkillIcons/GloomForm.dds	7902430	2703
+g:Art/2DArt/SkillIcons/GraveCommand.dds	7905133	3049
+g:Art/2DArt/SkillIcons/GrenadeBallistaSkillIcon.dds	7908182	2433
+g:Art/2DArt/SkillIcons/GuillotineDrop.dds	7910615	2454
+g:Art/2DArt/SkillIcons/Hammerhead.dds	7913069	2990
+g:Art/2DArt/SkillIcons/HandoftheClanSkill.dds	7916059	2707
+g:Art/2DArt/SkillIcons/HandoftheLords.dds	7918766	2389
+g:Art/2DArt/SkillIcons/HarvesterSkill.dds	7921155	2506
+g:Art/2DArt/SkillIcons/HeartofIce.dds	7923661	2515
+g:Art/2DArt/SkillIcons/HeraldOfAgonySkill.dds	7926176	2915
+g:Art/2DArt/SkillIcons/HeraldOfAshSkill.dds	7929091	3098
+g:Art/2DArt/SkillIcons/HeraldOfBloodSkill.dds	7932189	2572
+g:Art/2DArt/SkillIcons/HeraldOfIceSkill.dds	7934761	2218
+g:Art/2DArt/SkillIcons/HeraldOfLight.dds	7936979	2765
+g:Art/2DArt/SkillIcons/HeraldOfThunderSkill.dds	7939744	2896
+g:Art/2DArt/SkillIcons/HeraldofChayulaSkillIcon.dds	7942640	2414
+g:Art/2DArt/SkillIcons/HimindrygrSkillIcon.dds	7945054	2716
+g:Art/2DArt/SkillIcons/HinekorasSightUnique.dds	7947770	2684
+g:Art/2DArt/SkillIcons/HolyPath.dds	7950454	3249
+g:Art/2DArt/SkillIcons/HolyRelicSkillIcon.dds	7953703	2553
+g:Art/2DArt/SkillIcons/HuntressBlazingLance.dds	7956256	3042
+g:Art/2DArt/SkillIcons/HuntressBloodHunt.dds	7959298	2631
+g:Art/2DArt/SkillIcons/HuntressBloodHuntSkillIcon.dds	7961929	2691
+g:Art/2DArt/SkillIcons/HuntressBucklerParry.dds	7964620	2330
+g:Art/2DArt/SkillIcons/HuntressExtraElements.dds	7966950	2938
+g:Art/2DArt/SkillIcons/HuntressGlacialLance.dds	7969888	2469
+g:Art/2DArt/SkillIcons/HuntressIceSpear.dds	7972357	2902
+g:Art/2DArt/SkillIcons/HuntressOverchargedSpear.dds	7975259	2744
+g:Art/2DArt/SkillIcons/HuntressRapidAssault.dds	7978003	2580
+g:Art/2DArt/SkillIcons/HuntressRemoteMineSpear.dds	7980583	2908
+g:Art/2DArt/SkillIcons/HuntressSpearField.dds	7983491	3202
+g:Art/2DArt/SkillIcons/HuntressStormSpear.dds	7986693	3257
+g:Art/2DArt/SkillIcons/HuntressSummonCompanion.dds	7989950	2525
+g:Art/2DArt/SkillIcons/HuntressTameBeast.dds	7992475	2931
+g:Art/2DArt/SkillIcons/HuntressTrinitySkillIcon.dds	7995406	3451
+g:Art/2DArt/SkillIcons/HuntressWhirlingSlash.dds	7998857	3011
+g:Art/2DArt/SkillIcons/HuskofDreamsSkill.dds	8001868	3055
+g:Art/2DArt/SkillIcons/Hydrosphere.dds	8004923	2899
+g:Art/2DArt/SkillIcons/IceCrash.dds	8007822	2545
+g:Art/2DArt/SkillIcons/IceElementalSummon.dds	8010367	2057
+g:Art/2DArt/SkillIcons/IceFragmentsSkillIcon.dds	8012424	2712
+g:Art/2DArt/SkillIcons/IceSpear.dds	8015136	2652
+g:Art/2DArt/SkillIcons/IceStormSkillStaff.dds	8017788	3005
+g:Art/2DArt/SkillIcons/IceStrike.dds	8020793	2784
+g:Art/2DArt/SkillIcons/IceWall.dds	8023577	2507
+g:Art/2DArt/SkillIcons/Iceshield.dds	8026084	2436
+g:Art/2DArt/SkillIcons/IdleHands.dds	8028520	2758
+g:Art/2DArt/SkillIcons/Igniferis.dds	8031278	3180
+g:Art/2DArt/SkillIcons/IllusionaryWolf.dds	8034458	2343
+g:Art/2DArt/SkillIcons/ImpaleSkillIcon.dds	8036801	2286
+g:Art/2DArt/SkillIcons/ImpalingBlade.dds	8039087	2473
+g:Art/2DArt/SkillIcons/InflitratorIzarosPrototypeSkill.dds	8041560	2499
+g:Art/2DArt/SkillIcons/InflitratorPerfectCrimeSkill.dds	8044059	2841
+g:Art/2DArt/SkillIcons/InflitratorReleaseDartsSkill.dds	8046900	2853
+g:Art/2DArt/SkillIcons/InflitratorVerisiumSentry.dds	8049753	3055
+g:Art/2DArt/SkillIcons/InspiringCry.dds	8052808	2557
+g:Art/2DArt/SkillIcons/Interact.dds	7135085	2018
+g:Art/2DArt/SkillIcons/IterExsilium.dds	8055365	2524
+g:Art/2DArt/SkillIcons/KaomsBootsSkill.dds	8057889	2867
+g:Art/2DArt/SkillIcons/KeeperoftheFlameTeleport.dds	8060756	2217
+g:Art/2DArt/SkillIcons/KeepersOblation.dds	8062973	2684
+g:Art/2DArt/SkillIcons/KnightBannerEzomyteSkill.dds	8065657	2561
+g:Art/2DArt/SkillIcons/KnightBannerKalguurSkill.dds	8068218	2590
+g:Art/2DArt/SkillIcons/KnightBannerKaruiSkill.dds	8070808	2557
+g:Art/2DArt/SkillIcons/KnightBannerMarakethSkill.dds	8073365	2490
+g:Art/2DArt/SkillIcons/KnightBannerVaalSkill.dds	8075855	2569
+g:Art/2DArt/SkillIcons/KnightChariotChargeSkill.dds	8078424	2786
+g:Art/2DArt/SkillIcons/KnightHonourableCombatantSkill.dds	8081210	2550
+g:Art/2DArt/SkillIcons/KnightSquireAttackSkill.dds	8083760	2697
+g:Art/2DArt/SkillIcons/KnightSquireGoSkill.dds	8086457	2557
+g:Art/2DArt/SkillIcons/KnightSquireHoldSkill.dds	8089014	2246
+g:Art/2DArt/SkillIcons/KnightSummonSquireSkill.dds	8091260	2548
+g:Art/2DArt/SkillIcons/LeechLink.dds	8093808	2205
+g:Art/2DArt/SkillIcons/LegionCommanderDemonBoss.dds	8096013	3174
+g:Art/2DArt/SkillIcons/LegionCommanderDemonElite1.dds	8099187	3188
+g:Art/2DArt/SkillIcons/LegionCommanderDemonFodder1.dds	8102375	3240
+g:Art/2DArt/SkillIcons/LegionCommanderDemonFodder2.dds	8105615	3097
+g:Art/2DArt/SkillIcons/LegionCommanderPaleBoss.dds	8108712	3108
+g:Art/2DArt/SkillIcons/LegionCommanderPaleElite1.dds	8111820	2952
+g:Art/2DArt/SkillIcons/LegionCommanderPaleFodder1.dds	8114772	3019
+g:Art/2DArt/SkillIcons/LegionCommanderPaleFodder3.dds	8117791	3286
+g:Art/2DArt/SkillIcons/LightningBoltSkillStaff.dds	8121077	2439
+g:Art/2DArt/SkillIcons/LightningExplosionMine.dds	8123516	3212
+g:Art/2DArt/SkillIcons/LightningGolem.dds	8126728	2952
+g:Art/2DArt/SkillIcons/LightningSpell.dds	8129680	2135
+g:Art/2DArt/SkillIcons/LightningStormSkill.dds	8131815	2869
+g:Art/2DArt/SkillIcons/LiguriumTalisman.dds	8134684	2844
+g:Art/2DArt/SkillIcons/LineOfAntsSkillIcon.dds	8137528	1985
+g:Art/2DArt/SkillIcons/LingeringMirageSkill.dds	8139513	2522
+g:Art/2DArt/SkillIcons/LivingBombWeaponSkill.dds	8142035	2828
+g:Art/2DArt/SkillIcons/LivingLightningSkill.dds	8144863	3146
+g:Art/2DArt/SkillIcons/MaliceWeaponSkill.dds	8148009	2828
+g:Art/2DArt/SkillIcons/MaligarosPerfectionSkill.dds	8150837	2614
+g:Art/2DArt/SkillIcons/ManaDrainWeaponSkill.dds	8153451	2324
+g:Art/2DArt/SkillIcons/ManaVoid.dds	8155775	3558
+g:Art/2DArt/SkillIcons/MarkoftheBloodhoundSkillIcon.dds	8159333	2731
+g:Art/2DArt/SkillIcons/MartialArtistCarrySpectralBellSkill.dds	8162064	2730
+g:Art/2DArt/SkillIcons/MartialArtistMantraofIllusionsSkill.dds	8164794	2785
+g:Art/2DArt/SkillIcons/MartialArtistSpectralBellSkill.dds	8167579	2796
+g:Art/2DArt/SkillIcons/MeleeInvocationSkill.dds	8170375	2403
+g:Art/2DArt/SkillIcons/MercArtilleryBallista.dds	8172778	2261
+g:Art/2DArt/SkillIcons/MercClusterGrenade.dds	8175039	3050
+g:Art/2DArt/SkillIcons/MercEmergencyReload.dds	8178089	2664
+g:Art/2DArt/SkillIcons/MercRipwireBallista.dds	8180753	2945
+g:Art/2DArt/SkillIcons/MercShardDespoiler.dds	8183698	2705
+g:Art/2DArt/SkillIcons/MesmerHypnotiseIcon.dds	8186403	2875
+g:Art/2DArt/SkillIcons/MetaGenerosity.dds	8189278	2600
+g:Art/2DArt/SkillIcons/MinionFocusFire.dds	8191878	2548
+g:Art/2DArt/SkillIcons/MistRavenCommand.dds	8194426	2566
+g:Art/2DArt/SkillIcons/MistRavenSummon.dds	8196992	2673
+g:Art/2DArt/SkillIcons/MoltenStrike.dds	8199665	2934
+g:Art/2DArt/SkillIcons/MonkBreachWalk.dds	8202599	2428
+g:Art/2DArt/SkillIcons/MonkChargedStaff.dds	8205027	2418
+g:Art/2DArt/SkillIcons/MonkComboAttack.dds	8207445	3035
+g:Art/2DArt/SkillIcons/MonkFlickerStrikeTeleport.dds	8210480	2755
+g:Art/2DArt/SkillIcons/MonkFreezingBackflip.dds	8213235	3021
+g:Art/2DArt/SkillIcons/MonkFreezingWord.dds	8216256	2927
+g:Art/2DArt/SkillIcons/MonkGaleStrikeSwing.dds	8219183	2758
+g:Art/2DArt/SkillIcons/MonkGatheringStorm.dds	8221941	2420
+g:Art/2DArt/SkillIcons/MonkGhostDance.dds	8224361	2060
+g:Art/2DArt/SkillIcons/MonkGlacialCascade.dds	8226421	3184
+g:Art/2DArt/SkillIcons/MonkHandOfChayula.dds	8229605	2696
+g:Art/2DArt/SkillIcons/MonkIceAmbush.dds	8232301	3158
+g:Art/2DArt/SkillIcons/MonkInvokerMeditate.dds	8235459	2917
+g:Art/2DArt/SkillIcons/MonkInvokerUnboundAvatar.dds	8238376	2974
+g:Art/2DArt/SkillIcons/MonkInvokerWildStrike.dds	8241350	3134
+g:Art/2DArt/SkillIcons/MonkKillingPalm.dds	8244484	3083
+g:Art/2DArt/SkillIcons/MonkLightningStrike.dds	8247567	3039
+g:Art/2DArt/SkillIcons/MonkLingeringIllusion.dds	8250606	2358
+g:Art/2DArt/SkillIcons/MonkMantraofDestruction.dds	8252964	2557
+g:Art/2DArt/SkillIcons/MonkShatteringPalm.dds	8255521	3247
+g:Art/2DArt/SkillIcons/MonkSiphoningStrike.dds	8258768	2826
+g:Art/2DArt/SkillIcons/MonkStormWave.dds	8261594	2874
+g:Art/2DArt/SkillIcons/MonkTempestBell.dds	8264468	2657
+g:Art/2DArt/SkillIcons/MonkTempestFlurry.dds	8267125	2552
+g:Art/2DArt/SkillIcons/MonkVaultingImpact.dds	8269677	2412
+g:Art/2DArt/SkillIcons/MonkVoidIllusion.dds	8272089	3199
+g:Art/2DArt/SkillIcons/MonkWhirlingAssault.dds	8275288	2696
+g:Art/2DArt/SkillIcons/MonkWindPalm.dds	8277984	2747
+g:Art/2DArt/SkillIcons/MoonbeamSkillIcon.dds	8280731	2531
+g:Art/2DArt/SkillIcons/Murkmaw.dds	8283262	2485
+g:Art/2DArt/SkillIcons/MurkshaftToads.dds	8285747	3460
+g:Art/2DArt/SkillIcons/NattblomSkillIcon.dds	8289207	2997
+g:Art/2DArt/SkillIcons/OilGrenade.dds	8292204	2948
+g:Art/2DArt/SkillIcons/OneHandAxeDefaultSkill.dds	8295152	2397
+g:Art/2DArt/SkillIcons/OneHandClawDefaultSkill.dds	8297549	2622
+g:Art/2DArt/SkillIcons/OneHandDaggerDefaultSkill.dds	8300171	2305
+g:Art/2DArt/SkillIcons/OneHandMaceDefaultSkill.dds	8302476	2490
+g:Art/2DArt/SkillIcons/OneHandSwordDefaultSkill.dds	8304966	2370
+g:Art/2DArt/SkillIcons/OrosSacrifice.dds	8307336	2513
+g:Art/2DArt/SkillIcons/OverwhelmingPressureSkill.dds	8309849	2281
+g:Art/2DArt/SkillIcons/Penance.dds	8312130	2397
+g:Art/2DArt/SkillIcons/PerfectDraw.dds	8314527	2958
+g:Art/2DArt/SkillIcons/PowerShot.dds	8317485	2640
+g:Art/2DArt/SkillIcons/PowerShotIncendiary.dds	8320125	2771
+g:Art/2DArt/SkillIcons/PowerShotPermafrost.dds	8322896	2532
+g:Art/2DArt/SkillIcons/PowerShotPhysical.dds	8325428	2596
+g:Art/2DArt/SkillIcons/PowerShotStormblast.dds	8328024	2564
+g:Art/2DArt/SkillIcons/PowerSiphonWeaponSkill.dds	8330588	2271
+g:Art/2DArt/SkillIcons/PowertreadLeyline.dds	8332859	3177
+g:Art/2DArt/SkillIcons/PrimalStrikesSkillIcon.dds	8336036	3140
+g:Art/2DArt/SkillIcons/PrimalistBloodBoilsSkillIcon.dds	8339176	2571
+g:Art/2DArt/SkillIcons/PrimalistStabCorpseSkillIcon.dds	8341747	2800
+g:Art/2DArt/SkillIcons/PrismaticRain.dds	8344547	2465
+g:Art/2DArt/SkillIcons/Purge.dds	8347012	2583
+g:Art/2DArt/SkillIcons/PurityofChaosWeaponSkill.dds	8349595	2491
+g:Art/2DArt/SkillIcons/PurityofColdWeaponSkill.dds	8352086	3047
+g:Art/2DArt/SkillIcons/PurityofFireWeaponSkill.dds	8355133	3087
+g:Art/2DArt/SkillIcons/PurityofLightningWeaponSkill.dds	8358220	2728
+g:Art/2DArt/SkillIcons/PyromanticPactSkill.dds	8360948	2972
+g:Art/2DArt/SkillIcons/QuarterstaffDefaultSkill.dds	8363920	2249
+g:Art/2DArt/SkillIcons/QuickDash.dds	8366169	2698
+g:Art/2DArt/SkillIcons/QuickStep.dds	8368867	2691
+g:Art/2DArt/SkillIcons/RaccoonPetSkillIcon.dds	8371558	2139
+g:Art/2DArt/SkillIcons/RadiantGrief.dds	8373697	2693
+g:Art/2DArt/SkillIcons/RainOfBlades.dds	8376390	2357
+g:Art/2DArt/SkillIcons/RainOfSpores.dds	8378747	3087
+g:Art/2DArt/SkillIcons/RangerBarrageSkill.dds	8381834	2527
+g:Art/2DArt/SkillIcons/RangerBrewConcoctionBleedSkill.dds	8384361	3153
+g:Art/2DArt/SkillIcons/RangerBrewConcoctionColdSkill.dds	8387514	3203
+g:Art/2DArt/SkillIcons/RangerBrewConcoctionFireSkill.dds	8390717	3414
+g:Art/2DArt/SkillIcons/RangerBrewConcoctionLightningSkill.dds	8394131	3245
+g:Art/2DArt/SkillIcons/RangerBrewConcoctionPoisonSkill.dds	8397376	3133
+g:Art/2DArt/SkillIcons/RangerCombatFrenzySkill.dds	8400509	2939
+g:Art/2DArt/SkillIcons/RangerDeadeyeMirageSkill.dds	8403448	2598
+g:Art/2DArt/SkillIcons/RangerDetonatingArrowSkill.dds	8406046	2672
+g:Art/2DArt/SkillIcons/RangerElectrocutingRodSkill.dds	8408718	2290
+g:Art/2DArt/SkillIcons/RangerFreezingSalvoSkill.dds	8411008	2836
+g:Art/2DArt/SkillIcons/RangerFrostEscapeShot.dds	8413844	2873
+g:Art/2DArt/SkillIcons/RangerGasCloudSkill.dds	8416717	2503
+g:Art/2DArt/SkillIcons/RangerIceShot.dds	8419220	2669
+g:Art/2DArt/SkillIcons/RangerLightningArrow.dds	8421889	2235
+g:Art/2DArt/SkillIcons/RangerLightningRodRainSkill.dds	8424124	2597
+g:Art/2DArt/SkillIcons/RangerMagneticSalvo.dds	8426721	2766
+g:Art/2DArt/SkillIcons/RangerPlagueBearerSkill.dds	8429487	2938
+g:Art/2DArt/SkillIcons/RangerPoisonBloomSkill.dds	8432425	3204
+g:Art/2DArt/SkillIcons/RangerPoisonBurstArrow.dds	8435629	2427
+g:Art/2DArt/SkillIcons/RangerPoisonVineArrowSkill.dds	8438056	2746
+g:Art/2DArt/SkillIcons/RangerRainOfArrowsSkill.dds	8440802	2554
+g:Art/2DArt/SkillIcons/RangerShearingBolts.dds	8443356	2846
+g:Art/2DArt/SkillIcons/RangerShockchainSkill.dds	8446202	2716
+g:Art/2DArt/SkillIcons/RangerShockingArrow.dds	8448918	2546
+g:Art/2DArt/SkillIcons/RangerSnipeShotArrow.dds	8451464	2551
+g:Art/2DArt/SkillIcons/RangerSpiralVolleySkill.dds	8454015	2714
+g:Art/2DArt/SkillIcons/RangerTornadoShotSkill.dds	8456729	2398
+g:Art/2DArt/SkillIcons/RangerToxicDomain.dds	8459127	2718
+g:Art/2DArt/SkillIcons/RangerWindDancerSkill.dds	8461845	2589
+g:Art/2DArt/SkillIcons/RapidShot.dds	8464434	2895
+g:Art/2DArt/SkillIcons/RapidShotIncendiary.dds	8467329	2888
+g:Art/2DArt/SkillIcons/RapidShotPermafrost.dds	8470217	2750
+g:Art/2DArt/SkillIcons/RapidShotPhysical.dds	8472967	2740
+g:Art/2DArt/SkillIcons/RapidShotStormblast.dds	8475707	2878
+g:Art/2DArt/SkillIcons/ReachofNight.dds	8478585	2307
+g:Art/2DArt/SkillIcons/ReapWeaponSkill.dds	8480892	2287
+g:Art/2DArt/SkillIcons/RedbladeForgeSkill.dds	8483179	3028
+g:Art/2DArt/SkillIcons/RequiemChargeSkillCrossbow.dds	8486207	2393
+g:Art/2DArt/SkillIcons/RequiemShotSkillCrossbow.dds	8488600	2512
+g:Art/2DArt/SkillIcons/RhoaMountSkillIcon.dds	8491112	2303
+g:Art/2DArt/SkillIcons/Riposte.dds	8493415	2989
+g:Art/2DArt/SkillIcons/RitualistQueenInTheMistsSkill.dds	8496404	2794
+g:Art/2DArt/SkillIcons/RockGolemSummon.dds	8499198	2175
+g:Art/2DArt/SkillIcons/RodofEnervation.dds	8501373	2039
+g:Art/2DArt/SkillIcons/Rolldodge.dds	7132225	2860
+g:Art/2DArt/SkillIcons/RoostOfTheRavenKingCommand.dds	8503412	2961
+g:Art/2DArt/SkillIcons/RoostOfTheRavenKingSwarm.dds	8506373	3084
+g:Art/2DArt/SkillIcons/Runeseeker.dds	8509457	2845
+g:Art/2DArt/SkillIcons/SaboteurTriggerbots.dds	8512302	2680
+g:Art/2DArt/SkillIcons/SandBlink.dds	8514982	2588
+g:Art/2DArt/SkillIcons/SandEncrustedReservationSkill.dds	8517570	2478
+g:Art/2DArt/SkillIcons/ScatteringCalamity.dds	8520048	2564
+g:Art/2DArt/SkillIcons/Screamcatcher.dds	8522612	2806
+g:Art/2DArt/SkillIcons/ScreamingDevastation.dds	8525418	2818
+g:Art/2DArt/SkillIcons/SearingWandSkill.dds	8528236	2513
+g:Art/2DArt/SkillIcons/SeethingMetal.dds	8530749	2507
+g:Art/2DArt/SkillIcons/SerlesMasterwork.dds	8533256	2906
+g:Art/2DArt/SkillIcons/SerpentBearerSkill.dds	8536162	2946
+g:Art/2DArt/SkillIcons/SeveredArmWeaponSkill.dds	8539108	2324
+g:Art/2DArt/SkillIcons/ShadowAssault.dds	8541432	2515
+g:Art/2DArt/SkillIcons/ShadowBladeVortex.dds	8543947	2725
+g:Art/2DArt/SkillIcons/ShadowBladeofNight.dds	8546672	2486
+g:Art/2DArt/SkillIcons/ShadowCloakOfDarkness.dds	8549158	2669
+g:Art/2DArt/SkillIcons/ShadowClusterTrap.dds	8551827	3030
+g:Art/2DArt/SkillIcons/ShadowCobraLash.dds	8554857	2624
+g:Art/2DArt/SkillIcons/ShadowConcussiveTrap.dds	8557481	2900
+g:Art/2DArt/SkillIcons/ShadowContingencyPlan.dds	8560381	2727
+g:Art/2DArt/SkillIcons/ShadowDarkWhispers.dds	8563108	2989
+g:Art/2DArt/SkillIcons/ShadowDuplicity.dds	8566097	2734
+g:Art/2DArt/SkillIcons/ShadowEclipse.dds	8568831	3007
+g:Art/2DArt/SkillIcons/ShadowEtherealKnives.dds	8571838	2600
+g:Art/2DArt/SkillIcons/ShadowExtraction.dds	8574438	2725
+g:Art/2DArt/SkillIcons/ShadowFireTrap.dds	8577163	3293
+g:Art/2DArt/SkillIcons/ShadowFreezingTrap.dds	8580456	2953
+g:Art/2DArt/SkillIcons/ShadowGrimBargain.dds	8583409	2502
+g:Art/2DArt/SkillIcons/ShadowJaggedEdge.dds	8585911	2881
+g:Art/2DArt/SkillIcons/ShadowMachinations.dds	8588792	3345
+g:Art/2DArt/SkillIcons/ShadowNightmare.dds	8592137	2369
+g:Art/2DArt/SkillIcons/ShadowNoxiousTrap.dds	8594506	2572
+g:Art/2DArt/SkillIcons/ShadowNullTrap.dds	8597078	2680
+g:Art/2DArt/SkillIcons/ShadowParalysisTrap.dds	8599758	3413
+g:Art/2DArt/SkillIcons/ShadowPartsScavenger.dds	8603171	3146
+g:Art/2DArt/SkillIcons/ShadowPestilentVolley.dds	8606317	2532
+g:Art/2DArt/SkillIcons/ShadowShrapnelTrap.dds	8608849	3358
+g:Art/2DArt/SkillIcons/ShadowSmokeBomb.dds	8612207	3249
+g:Art/2DArt/SkillIcons/ShadowTrapConduitSkill.dds	8615456	2778
+g:Art/2DArt/SkillIcons/ShadowTrapGasCloud.dds	8618234	2728
+g:Art/2DArt/SkillIcons/ShadowVipersBite.dds	8620962	2968
+g:Art/2DArt/SkillIcons/ShadowVirulentStrike.dds	8623930	3085
+g:Art/2DArt/SkillIcons/ShadowWeaverTrap.dds	8627015	2481
+g:Art/2DArt/SkillIcons/ShadowWhirlingBlades.dds	8629496	2515
+g:Art/2DArt/SkillIcons/ShadowstepSkill.dds	8632011	2787
+g:Art/2DArt/SkillIcons/ShamanUnleashHailstorm.dds	8634798	2960
+g:Art/2DArt/SkillIcons/ShamanUnleashLightningStrike.dds	8637758	2837
+g:Art/2DArt/SkillIcons/ShamanUnleashMeteor.dds	8640595	2615
+g:Art/2DArt/SkillIcons/ShankgonneSkill.dds	8643210	3055
+g:Art/2DArt/SkillIcons/ShardofWinter.dds	8646265	2998
+g:Art/2DArt/SkillIcons/ShieldCrush.dds	8649263	2275
+g:Art/2DArt/SkillIcons/ShieldNightfall1.dds	8651538	2363
+g:Art/2DArt/SkillIcons/ShieldNightfall2.dds	8653901	2968
+g:Art/2DArt/SkillIcons/Shiversting.dds	8656869	2912
+g:Art/2DArt/SkillIcons/ShockGrenade.dds	8659781	3171
+g:Art/2DArt/SkillIcons/ShockingMarkSkill.dds	8662952	3036
+g:Art/2DArt/SkillIcons/ShockwaveSlam.dds	8665988	2249
+g:Art/2DArt/SkillIcons/SiegeCascadePermafrost.dds	8668237	2666
+g:Art/2DArt/SkillIcons/SiegeCascadePhysical.dds	8670903	2750
+g:Art/2DArt/SkillIcons/SiegeCascadeStormblast.dds	8673653	2847
+g:Art/2DArt/SkillIcons/Siegebreaker.dds	8676500	3049
+g:Art/2DArt/SkillIcons/SigilofPowerWeaponSkill.dds	8679549	2979
+g:Art/2DArt/SkillIcons/SiphonElements.dds	8682528	2832
+g:Art/2DArt/SkillIcons/SirensScales.dds	8685360	3157
+g:Art/2DArt/SkillIcons/SkitteringStoneSkillIcon.dds	8688517	2236
+g:Art/2DArt/SkillIcons/SmithOfKitavaCreateWeaponSkillIcon.dds	8690753	2418
+g:Art/2DArt/SkillIcons/SmithOfKitavaImbueWeaponSkillIcon.dds	8693171	2387
+g:Art/2DArt/SkillIcons/SmithOfKitavaTriggerFireballsSkillIcon.dds	8695558	2980
+g:Art/2DArt/SkillIcons/SmokeBomb.dds	8698538	2683
+g:Art/2DArt/SkillIcons/SnappingAdder.dds	8701221	2397
+g:Art/2DArt/SkillIcons/SolarisSpearSkillIcon.dds	8703618	2672
+g:Art/2DArt/SkillIcons/SoleraisRadiance.dds	8706290	2933
+g:Art/2DArt/SkillIcons/SorceressArc.dds	8709223	2624
+g:Art/2DArt/SkillIcons/SorceressArcticArmour.dds	8711847	2978
+g:Art/2DArt/SkillIcons/SorceressBallLightning.dds	8714825	2575
+g:Art/2DArt/SkillIcons/SorceressBarrierInvocation.dds	8717400	2985
+g:Art/2DArt/SkillIcons/SorceressBlazingCluster.dds	8720385	2968
+g:Art/2DArt/SkillIcons/SorceressBlinkReservation.dds	8723353	2680
+g:Art/2DArt/SkillIcons/SorceressColdSnap.dds	8726033	3290
+g:Art/2DArt/SkillIcons/SorceressComet.dds	8729323	2742
+g:Art/2DArt/SkillIcons/SorceressElementalStorm.dds	8732065	3076
+g:Art/2DArt/SkillIcons/SorceressEnergyRemnants.dds	8735141	2805
+g:Art/2DArt/SkillIcons/SorceressEyeofWinter.dds	8737946	2963
+g:Art/2DArt/SkillIcons/SorceressFireDjinnEmberSlash.dds	8740909	2862
+g:Art/2DArt/SkillIcons/SorceressFireDjinnFlameRunes.dds	8743771	3535
+g:Art/2DArt/SkillIcons/SorceressFireDjinnMeteoricSlam.dds	8747306	3337
+g:Art/2DArt/SkillIcons/SorceressFlameWall.dds	8750643	3052
+g:Art/2DArt/SkillIcons/SorceressFlameblast.dds	8753695	3192
+g:Art/2DArt/SkillIcons/SorceressFrostBomb.dds	8756887	3084
+g:Art/2DArt/SkillIcons/SorceressFrostWall.dds	8759971	3213
+g:Art/2DArt/SkillIcons/SorceressFrostbolt.dds	8763184	2717
+g:Art/2DArt/SkillIcons/SorceressGreaterFireball.dds	8765901	2726
+g:Art/2DArt/SkillIcons/SorceressIceNova.dds	8768627	2808
+g:Art/2DArt/SkillIcons/SorceressIncinerate.dds	8771435	2457
+g:Art/2DArt/SkillIcons/SorceressLightningConduit.dds	8773892	3185
+g:Art/2DArt/SkillIcons/SorceressLightningWarp.dds	8777077	3101
+g:Art/2DArt/SkillIcons/SorceressManaTempest.dds	8780178	2757
+g:Art/2DArt/SkillIcons/SorceressOrbOfStorms.dds	8782935	2913
+g:Art/2DArt/SkillIcons/SorceressRollingMagma.dds	8785848	2734
+g:Art/2DArt/SkillIcons/SorceressSandDjinnCorpseBeetles.dds	8788582	2744
+g:Art/2DArt/SkillIcons/SorceressSandDjinnDaggerslamSkill.dds	8791326	2679
+g:Art/2DArt/SkillIcons/SorceressSandDjinnExplosiveTeleport.dds	8794005	3290
+g:Art/2DArt/SkillIcons/SorceressSolarOrb.dds	8797295	2659
+g:Art/2DArt/SkillIcons/SorceressSpark.dds	8799954	2712
+g:Art/2DArt/SkillIcons/SorceressSummonFireDjinn.dds	8802666	3001
+g:Art/2DArt/SkillIcons/SorceressSummonSandDjinn.dds	8805667	2977
+g:Art/2DArt/SkillIcons/SorceressSummonWaterDjinn.dds	8808644	3135
+g:Art/2DArt/SkillIcons/SorceressTemporalistReloadCooldown.dds	8811779	2778
+g:Art/2DArt/SkillIcons/SorceressTemporalistTemporalRift.dds	8814557	2503
+g:Art/2DArt/SkillIcons/SorceressTemporalistTimeStop.dds	8817060	2909
+g:Art/2DArt/SkillIcons/SorceressTemporalistUnleash.dds	8819969	2914
+g:Art/2DArt/SkillIcons/SorceressWaterDjinnChiilldedGroundBurst.dds	8822883	3201
+g:Art/2DArt/SkillIcons/SorceressWaterDjinnCommandOasis.dds	8826084	2912
+g:Art/2DArt/SkillIcons/SorceressWaterDjinnESRechargeCommand.dds	8828996	2935
+g:Art/2DArt/SkillIcons/SoulLink.dds	8831931	2293
+g:Art/2DArt/SkillIcons/SoulrendSkill.dds	8834224	2255
+g:Art/2DArt/SkillIcons/SpearDefaultSkill.dds	8836479	2312
+g:Art/2DArt/SkillIcons/SpectralSpiral.dds	8838791	2573
+g:Art/2DArt/SkillIcons/SpellDamageAura.dds	8841364	2820
+g:Art/2DArt/SkillIcons/SpellcastingMinionSupport.dds	8844184	2514
+g:Art/2DArt/SkillIcons/SpellslingerWeaponSkill.dds	8846698	2929
+g:Art/2DArt/SkillIcons/SpireofIreSkillIcon.dds	8849627	2650
+g:Art/2DArt/SkillIcons/SpiritsofSolerai.dds	8852277	2788
+g:Art/2DArt/SkillIcons/StalkingPustule.dds	8855065	2360
+g:Art/2DArt/SkillIcons/StandardBolts.dds	8857425	1963
+g:Art/2DArt/SkillIcons/StoneWard.dds	8859388	3113
+g:Art/2DArt/SkillIcons/StormBlade.dds	8862501	2428
+g:Art/2DArt/SkillIcons/StormCascade.dds	8864929	2561
+g:Art/2DArt/SkillIcons/StormCasterCold.dds	8867490	2173
+g:Art/2DArt/SkillIcons/StormCasterLightning.dds	8869663	2351
+g:Art/2DArt/SkillIcons/SubterraneanTrap.dds	8872014	2799
+g:Art/2DArt/SkillIcons/SummonCarrionGolem.dds	8874813	2736
+g:Art/2DArt/SkillIcons/SummonElemental.dds	8877549	2701
+g:Art/2DArt/SkillIcons/SummonKeeperoftheFlameMonk.dds	8880250	2977
+g:Art/2DArt/SkillIcons/SummonMercCompanion.dds	8883227	2249
+g:Art/2DArt/SkillIcons/SummonPetrificationStatue.dds	8885476	2350
+g:Art/2DArt/SkillIcons/Support/BlankBlueSupport.dds	8887826	2579
+g:Art/2DArt/SkillIcons/Support/FanTheFlames.dds	8890405	2772
+g:Art/2DArt/SkillIcons/Support/GroundingRodSupport.dds	8893177	2506
+g:Art/2DArt/SkillIcons/Support/GroundingShocksSupport.dds	8895683	2546
+g:Art/2DArt/SkillIcons/TacticianDeathFromAboveSkillIcon.dds	8898229	2551
+g:Art/2DArt/SkillIcons/TectonicSlam.dds	8900780	3123
+g:Art/2DArt/SkillIcons/TempestoftheMutewind.dds	8903903	2897
+g:Art/2DArt/SkillIcons/TemporalScepterAura.dds	8906800	2737
+g:Art/2DArt/SkillIcons/TemporalistSynchronisationofPainSkill.dds	8909537	3035
+g:Art/2DArt/SkillIcons/TheAncientOrder.dds	8912572	3137
+g:Art/2DArt/SkillIcons/TheCelestialBrace.dds	8915709	3191
+g:Art/2DArt/SkillIcons/TheFlameofHope.dds	8918900	2497
+g:Art/2DArt/SkillIcons/TheHollowMaskSkill.dds	8921397	3052
+g:Art/2DArt/SkillIcons/TheInfinitePursuit.dds	8924449	2673
+g:Art/2DArt/SkillIcons/ThePackLeaderBaseMinionSkill.dds	8927122	3110
+g:Art/2DArt/SkillIcons/ThePackleaderCommandSkill.dds	8930232	2723
+g:Art/2DArt/SkillIcons/TheRedemption.dds	8932955	2212
+g:Art/2DArt/SkillIcons/TheRiver.dds	8935167	2258
+g:Art/2DArt/SkillIcons/TheSandsofTime.dds	8937425	2439
+g:Art/2DArt/SkillIcons/ThunderfistUniqueSkill.dds	8939864	2952
+g:Art/2DArt/SkillIcons/ThunderousLeapSkillIcon.dds	8942816	3082
+g:Art/2DArt/SkillIcons/ThunderstepSkill.dds	8945898	2868
+g:Art/2DArt/SkillIcons/TimeAnomaly.dds	8948766	2566
+g:Art/2DArt/SkillIcons/TimeOfNeedSkill.dds	8951332	2498
+g:Art/2DArt/SkillIcons/ToxicGrenade.dds	8953830	2768
+g:Art/2DArt/SkillIcons/TriggerLink.dds	8956598	2630
+g:Art/2DArt/SkillIcons/Triggered Tornado.dds	8959228	2214
+g:Art/2DArt/SkillIcons/TwisterSkillIcon.dds	8961442	2411
+g:Art/2DArt/SkillIcons/TwoHandAxeDefaultSkill.dds	8963853	2359
+g:Art/2DArt/SkillIcons/TwoHandDaggerDefaultSkill.dds	8966212	2535
+g:Art/2DArt/SkillIcons/TwoHandMaceDefaultSkill.dds	8968747	2312
+g:Art/2DArt/SkillIcons/TwoHandSpearDefaultSkill.dds	8971059	2641
+g:Art/2DArt/SkillIcons/TwoHandSwordDefaultSkill.dds	8973700	2236
+g:Art/2DArt/SkillIcons/UnarmedDefaultSkill.dds	8975936	2185
+g:Art/2DArt/SkillIcons/Upheaval.dds	8978121	3026
+g:Art/2DArt/SkillIcons/ValakosLuckLightningCoilSkill.dds	8981147	2867
+g:Art/2DArt/SkillIcons/VesselofWrath.dds	8984014	3125
+g:Art/2DArt/SkillIcons/ViciousHex.dds	8987139	3251
+g:Art/2DArt/SkillIcons/VigilantStrike.dds	8990390	2672
+g:Art/2DArt/SkillIcons/VileDisruption.dds	8993062	2798
+g:Art/2DArt/SkillIcons/VoidburstIcon.dds	8995860	3185
+g:Art/2DArt/SkillIcons/VolatileDeadWeaponSkill.dds	8999045	2668
+g:Art/2DArt/SkillIcons/VolcanicEruptionSkillIcon.dds	9001713	2691
+g:Art/2DArt/SkillIcons/VolcanicFissure.dds	9004404	2736
+g:Art/2DArt/SkillIcons/WarBannerSkill.dds	9007140	2450
+g:Art/2DArt/SkillIcons/WardingSteel.dds	9009590	3166
+g:Art/2DArt/SkillIcons/WarpedHorizonSkill.dds	9012756	3140
+g:Art/2DArt/SkillIcons/WarriorAncestralCry.dds	9015896	3221
+g:Art/2DArt/SkillIcons/WarriorForgeHammer.dds	9019117	3118
+g:Art/2DArt/SkillIcons/WarriorShieldingCry.dds	9022235	3029
+g:Art/2DArt/SkillIcons/WatcherintheDark1.dds	9025264	2718
+g:Art/2DArt/SkillIcons/WatcherintheDark2.dds	9027982	2320
+g:Art/2DArt/SkillIcons/WeaponFeastofFlesh.dds	9030302	2688
+g:Art/2DArt/SkillIcons/WildspeakerBearSkill.dds	9032990	2510
+g:Art/2DArt/SkillIcons/WildspeakerOwlFeathersSkill.dds	9035500	2703
+g:Art/2DArt/SkillIcons/WildspeakerVividStagsSkill.dds	9038203	2451
+g:Art/2DArt/SkillIcons/WindSerpentsFurySkillIcon.dds	9040654	2530
+g:Art/2DArt/SkillIcons/Windripper.dds	9043184	2583
+g:Art/2DArt/SkillIcons/WindstormLanceSkillIcon.dds	9045767	2932
+g:Art/2DArt/SkillIcons/WinnowingFlame.dds	9048699	2143
+g:Art/2DArt/SkillIcons/WitchArcherSkeleton.dds	9050842	2536
+g:Art/2DArt/SkillIcons/WitchArsonistSkeleton.dds	9053378	2217
+g:Art/2DArt/SkillIcons/WitchBindSpectre.dds	9055595	2794
+g:Art/2DArt/SkillIcons/WitchBlasphemy.dds	9058389	2766
+g:Art/2DArt/SkillIcons/WitchBlight.dds	9061155	2436
+g:Art/2DArt/SkillIcons/WitchBoneCage.dds	9063591	2809
+g:Art/2DArt/SkillIcons/WitchBoneOffering.dds	9066400	2479
+g:Art/2DArt/SkillIcons/WitchBoneStorm.dds	9068879	2584
+g:Art/2DArt/SkillIcons/WitchBruteSkeleton.dds	9071463	2152
+g:Art/2DArt/SkillIcons/WitchClericSkeleton.dds	9073615	2269
+g:Art/2DArt/SkillIcons/WitchConsumeCorpse.dds	9075884	2270
+g:Art/2DArt/SkillIcons/WitchContagion.dds	9078154	2798
+g:Art/2DArt/SkillIcons/WitchDarkEffigy.dds	9080952	2470
+g:Art/2DArt/SkillIcons/WitchDetonateDead.dds	9083422	3118
+g:Art/2DArt/SkillIcons/WitchEssenceDrain.dds	9086540	2096
+g:Art/2DArt/SkillIcons/WitchFirestorm.dds	9088636	3095
+g:Art/2DArt/SkillIcons/WitchFrostSkeleton.dds	9091731	2344
+g:Art/2DArt/SkillIcons/WitchGrimFeast.dds	9094075	2461
+g:Art/2DArt/SkillIcons/WitchHexBlast.dds	9096536	3041
+g:Art/2DArt/SkillIcons/WitchPainOffering.dds	9099577	2413
+g:Art/2DArt/SkillIcons/WitchPowerOffering.dds	9101990	2266
+g:Art/2DArt/SkillIcons/WitchProfaneRitual.dds	9104256	2902
+g:Art/2DArt/SkillIcons/WitchRaiseZombie.dds	9107158	2380
+g:Art/2DArt/SkillIcons/WitchRavenousSwarm.dds	9109538	3312
+g:Art/2DArt/SkillIcons/WitchReaverSkeleton.dds	9112850	2334
+g:Art/2DArt/SkillIcons/WitchReservationRaginSpirits.dds	9115184	2814
+g:Art/2DArt/SkillIcons/WitchSpectre.dds	9117998	2823
+g:Art/2DArt/SkillIcons/WitchStormSkeleton.dds	9120821	2166
+g:Art/2DArt/SkillIcons/WitchSummonInfernalFamiliar.dds	9122987	2700
+g:Art/2DArt/SkillIcons/WitchTransformDemon.dds	9125687	2877
+g:Art/2DArt/SkillIcons/WitchUnearth.dds	9128564	2775
+g:Art/2DArt/SkillIcons/WitchWarriorSkeleton.dds	9131339	2167
+g:Art/2DArt/SkillIcons/WitchWitheringPresence.dds	9133506	2548
+g:Art/2DArt/SkillIcons/WitchunterSpellAegis.dds	9136054	2680
+g:Art/2DArt/SkillIcons/Wither.dds	9138734	1934
+g:Art/2DArt/SkillIcons/WitheringStep.dds	9140668	3026
+g:Art/2DArt/SkillIcons/WrathAuraWeaponSkill.dds	9143694	2619
+g:Art/2DArt/SkillIcons/arcticbreath.dds	9146313	2433
+g:Art/2DArt/SkillIcons/auraarmour.dds	9148746	2863
+g:Art/2DArt/SkillIcons/auracold.dds	9151609	2995
+g:Art/2DArt/SkillIcons/auracrit.dds	9154604	3194
+g:Art/2DArt/SkillIcons/auradamage.dds	9157798	2918
+g:Art/2DArt/SkillIcons/auraevasion.dds	9160716	2856
+g:Art/2DArt/SkillIcons/aurafire.dds	9163572	2772
+g:Art/2DArt/SkillIcons/auralightning.dds	9166344	2426
+g:Art/2DArt/SkillIcons/auramana.dds	9168770	3164
+g:Art/2DArt/SkillIcons/auraregen.dds	9171934	2555
+g:Art/2DArt/SkillIcons/auraresist.dds	9174489	2802
+g:Art/2DArt/SkillIcons/auraspeed.dds	9177291	3069
+g:Art/2DArt/SkillIcons/backstab.dds	9180360	2713
+g:Art/2DArt/SkillIcons/barrage.dds	9183073	2764
+g:Art/2DArt/SkillIcons/bloodrage.dds	9185837	2065
+g:Art/2DArt/SkillIcons/burntground.dds	9187902	3111
+g:Art/2DArt/SkillIcons/clusterburst.dds	9191013	2559
+g:Art/2DArt/SkillIcons/conversionstrike.dds	9193572	2362
+g:Art/2DArt/SkillIcons/cyclone.dds	9195934	2516
+g:Art/2DArt/SkillIcons/elementalweakness.dds	9198450	2785
+g:Art/2DArt/SkillIcons/enfeeble.dds	9201235	2498
+g:Art/2DArt/SkillIcons/firearrow.dds	9203733	2595
+g:Art/2DArt/SkillIcons/flamewhip.dds	9206328	2142
+g:Art/2DArt/SkillIcons/fusearrow.dds	9208470	2259
+g:Art/2DArt/SkillIcons/ghostlythrow.dds	9210729	2147
+g:Art/2DArt/SkillIcons/groundfire.dds	9212876	2976
+g:Art/2DArt/SkillIcons/icehammer.dds	9215852	2118
+g:Art/2DArt/SkillIcons/iceshot.dds	9217970	2368
+g:Art/2DArt/SkillIcons/iconarc.dds	9220338	2330
+g:Art/2DArt/SkillIcons/iconbasicattack.dds	9222668	2017
+g:Art/2DArt/SkillIcons/iconbladeflurry.dds	9224685	2636
+g:Art/2DArt/SkillIcons/iconcoldsnap.dds	9227321	2593
+g:Art/2DArt/SkillIcons/iconcorpseexplosion.dds	9229914	2643
+g:Art/2DArt/SkillIcons/icondoubleswing.dds	9232557	2036
+g:Art/2DArt/SkillIcons/icondualswing.dds	9234593	2138
+g:Art/2DArt/SkillIcons/iconfireball.dds	9236731	2631
+g:Art/2DArt/SkillIcons/iconfrenzy.dds	9239362	2247
+g:Art/2DArt/SkillIcons/icongroundslam.dds	9241609	2773
+g:Art/2DArt/SkillIcons/iconinnerfire.dds	9244382	2735
+g:Art/2DArt/SkillIcons/iconleapslam.dds	9247117	3056
+g:Art/2DArt/SkillIcons/icononfire.dds	9250173	2476
+g:Art/2DArt/SkillIcons/iconraiseskeleton.dds	9252649	2727
+g:Art/2DArt/SkillIcons/iconshieldcharge.dds	9255376	2789
+g:Art/2DArt/SkillIcons/iconsplitarrow.dds	9258165	2600
+g:Art/2DArt/SkillIcons/lightningarrow.dds	9260765	2222
+g:Art/2DArt/SkillIcons/lightningshield.dds	9262987	2611
+g:Art/2DArt/SkillIcons/lightningslash.dds	9265598	2453
+g:Art/2DArt/SkillIcons/moltenshield.dds	9268051	2712
+g:Art/2DArt/SkillIcons/passives/DruidOracleRipFromTimeSkill.dds	9270763	2815
+g:Art/2DArt/SkillIcons/poisonarrow.dds	9273578	2254
+g:Art/2DArt/SkillIcons/projectileweakness.dds	9275832	2451
+g:Art/2DArt/SkillIcons/puncture.dds	9278283	2546
+g:Art/2DArt/SkillIcons/punishment.dds	9280829	2910
+g:Art/2DArt/SkillIcons/rainofarrows.dds	9283739	2490
+g:Art/2DArt/SkillIcons/righteousfire.dds	9286229	3024
+g:Art/2DArt/SkillIcons/shadowprojectiles.dds	9289253	2511
+g:Art/2DArt/SkillIcons/spark.dds	9291764	2051
+g:Art/2DArt/SkillIcons/stormcall.dds	9293815	2567
+g:Art/2DArt/SkillIcons/temporalchains.dds	9296382	2350
+g:Art/2DArt/SkillIcons/vulnerability.dds	9298732	2446
+g:Art/2DItems/Gems/New/NewSupport/DangerousResolveSupportGem.dds	7125528	2210
+g:Art/2DItems/Gems/New/NewSupport/DeadlyCurrentSupportGem.dds	7127738	2260
+g:Art/2DItems/Gems/New/NewSupport/EmpoweredSparksSupportGem.dds	7129998	2227
+u:Ab Aeterno	4839098	4654
+u:Abyssus	5619782	9202
+u:Adonia's Ego	7074084	4056
+u:Aegis Aurora	6491083	7569
+u:Against the Darkness	5983967	3139
+u:Agnar	6950981	4750
+u:Ako's Answer	6187804	6056
+u:Alkem Eira	6498652	8194
+u:Alpha's Howl	5628984	5911
+u:Amor Mandragora	7026913	6344
+u:Ancestral Arbalest	5167699	8459
+u:Andvarius	6322614	2961
+u:Apep's Supremacy	5289028	6533
+u:Apron of Emiran	4083451	10101
+u:Arakaali's Gift	5134414	2724
+u:Arvil's Wheel	6506846	10544
+u:Ashcaller	7078140	4583
+u:Ashrend	4093552	10371
+u:Asphyxia's Wrath	6222356	13525
+u:Assailum	5634895	7137
+u:Astramentis	3900064	2584
+u:Atsak's Sight	5642032	5312
+u:Atziri's Acuity	5336270	8480
+u:Atziri's Contempt	6843870	4819
+u:Atziri's Disdain	5647344	8805
+u:Atziri's Rule	6893122	4320
+u:Atziri's Splendour	4103923	9448
+u:Atziri's Step	4843752	6002
+u:Aurseize	5344750	7362
+u:Beacon of Azis	3902648	2357
+u:Beetlebite	4849754	6910
+u:Beira's Anguish	5137138	2585
+u:Belly of the Beast	4113371	9290
+u:Belmund's Bandolier	3983550	3841
+u:Belmund's Bane	5241135	2955
+u:Benevolence	6955731	7239
+u:Berek's Grip	6325575	2900
+u:Berek's Pass	6328475	2922
+u:Berek's Respite	6331397	2851
+u:Beyond Reach	6235881	10289
+u:Bijouborne	3987391	4514
+u:Birth of Fury	4856664	8206
+u:Birthright Buckle	3991905	3999
+u:Bitterbloom	4122661	8935
+u:Black Sun Crest	5656149	7167
+u:Blackbraid	4131596	10366
+u:Blackflame	6334248	2086
+u:Blackgleam	6246170	8683
+u:Blackheart	6336334	2805
+u:Blessed Bonds	5352112	8935
+u:Blistering Bond	6339139	2750
+u:Blood Price	5663316	7595
+u:Blood of the Warrior	5256907	4200
+u:Bloodbarrier	6517390	7824
+u:Blueflame Bracers	5361047	8660
+u:Bluetongue	6962970	5303
+u:Bonemeld	3905005	2261
+u:Bones of Ullr	4864870	6703
+u:Brain Rattler	6022114	5693
+u:Bramblejack	4141962	9475
+u:Breath of the Mountains	5139723	3171
+u:Briarpatch	4871573	7016
+u:Briskwrap	4151437	10174
+u:Bristleboar	4161611	9613
+u:Bronzebeard	5670911	6981
+u:Brutus' Lead Sprinkler	6027807	4213
+u:Brynhand's Mark	6032020	7006
+u:Bursting Decay	6341889	2336
+u:Bushwhack	4878589	7443
+u:Byrnabas	3995904	3762
+u:Cadiro's Gambit	6254853	9461
+u:Caged Mammoth	2158220	8734
+u:Calgyra's Arc	6525214	8735
+u:Call of the Brotherhood	6344225	2394
+u:Candlemaker	5369707	6139
+u:Carnage Heart	3907266	2165
+u:Carrion Call	5295561	5518
+u:Cat O' Nine Tails	3999666	3387
+u:Chainsting	6848689	5557
+u:Chernobog's Pillar	6533949	15569
+u:Chober Chaber	6039026	7468
+u:Choir of the Storm	3909431	3227
+u:Cloak of Defiance	4171224	7727
+u:Cloak of Flame	4178951	10908
+u:Coat of Red	4189859	10519
+u:Collapsing Horizon	6193860	3044
+u:Constricting Command	5677892	6857
+u:Controlled Metamorphosis	5987106	3068
+u:Cornathaum	5684749	5169
+u:Corona of the Red Sun	5689918	7291
+u:Corpsewade	4886032	5856
+u:Cospri's Will	4200378	9586
+u:Couture of Crimson	4209964	10374
+u:Coward's Legacy	4003053	5131
+u:Cracklecreep	6346619	2660
+u:Cradle of Blood	5261107	4442
+u:Crest of Ardura	6549518	12195
+u:Crown of Eyes	5697209	7970
+u:Crown of Thorns	5705179	6324
+u:Crown of the Pale King	5711503	6863
+u:Crown of the Victor	5718366	6638
+u:Cursecarver	7082723	4376
+u:Daevata's Wind	6854246	3559
+u:Daresso's Defiance	4220338	9386
+u:Darkness Enthroned	4008184	3379
+u:Darkray Vectors	4891888	5603
+u:Death Articulated	5375846	6957
+u:Death Rush	6349279	2693
+u:Death's Hand	6425192	4890
+u:Death's Harp	5034259	7380
+u:Deathblow	5382803	7170
+u:Deathrattle	5301079	5280
+u:Decree of Acuity	5725004	5587
+u:Decree of Flight	4897491	6511
+u:Decree of Loyalty	4229724	6988
+u:Defiance of Destiny	3912658	2635
+u:Deidbell	5730591	5771
+u:Demon Stitcher	5389973	7402
+u:Dionadair	6561713	13844
+u:Doedre's Damning	6351972	2784
+u:Doedre's Tenure	5397375	6359
+u:Doomfletch	5041639	6618
+u:Doomgate	6575557	8999
+u:Doryani's Prototype	4236712	11238
+u:Double Vision	5176158	12884
+u:Dreadfist	5403734	8256
+u:Dreadroar	3915293	2593
+u:Dream Fragments	6354756	2648
+u:Dreamer's Benediction	5411990	7324
+u:Drillneck	6264314	8231
+u:Duality	6196904	3401
+u:Dunkelhalt	6584556	8219
+u:Dusk Vigil	6897442	3636
+u:Duskblight	4904002	6598
+u:Dustbloom	4247950	10068
+u:Earthbound	6901078	4967
+u:Echo of Kalandra	6968273	7826
+u:Edge of Confluence	6976099	4729
+u:Edyrn's Tusks	4258018	10352
+u:Effigy of Cruelty	5306359	5589
+u:Elevore	5736362	6065
+u:Elysium	6980828	6354
+u:Empire's Grasp	5419314	7507
+u:Enezun's Charge	7087099	5336
+u:Enfolding Dawn	4268370	11397
+u:Erian's Cobble	5742427	5738
+u:Ervig's Cane	6906045	5030
+u:Eshtera's Path	6357404	3038
+u:Essentia Sanguis	5426821	5815
+u:Eventide Petals	3917886	2659
+u:Evergrasping Ring	6360442	2726
+u:Eye of Chayula	3920545	2324
+u:Eyes of the Runefather	6592775	11886
+u:Ezomyte Peak	5748165	6273
+u:Facebreaker	5432636	7320
+u:Fairgraves' Curse	5048257	7945
+u:Feathered Fortress	6604661	14670
+u:Fellflight	3922869	2869
+u:Fidelio	5754438	5010
+u:Fireflower	3925738	2887
+u:Fixation of Yix	3928625	2362
+u:Flesh Crucible	5990174	2889
+u:Font of Power	6430082	5547
+u:For Utopia	5142894	3026
+u:Forbidden Gaze	5759448	5945
+u:Forgotten Warden	4279767	6919
+u:Forsaken Bangle	5145920	2678
+u:Foxshade	4286686	11491
+u:From Nothing	5993063	2662
+u:Frostbreath	6046494	6613
+u:Fury of the King	7033257	6503
+u:Gamblesprint	4910600	5550
+u:Gatecrasher	5189042	8161
+u:Geofri's Sanctuary	4298177	9820
+u:Ghostmarch	4916150	7409
+u:Ghostwrithe	4307997	8379
+u:Gifts from Above	6363168	2822
+u:Glimpse of Chaos	5765393	8260
+u:Gloamgown	4316376	8461
+u:Gloomform	4324837	7457
+u:Glowswarm	6365990	2909
+u:Goldrim	5773653	6410
+u:Goregirdle	4011563	3978
+u:Grand Spectrum	5995725	2667
+u:Grasp of Undeath	7092435	4453
+u:Gravebind	5439956	7142
+u:Graveturn Bell	7096888	4387
+u:Greed's Embrace	4332294	10593
+u:Greentusk	6987182	6712
+u:Greymake	5780063	6217
+u:Grip of Kulemak	6368899	1936
+u:Grip of Winter	5447098	8708
+u:Guiding Palm	6435629	6078
+u:Guiding Palm of the Eye	6441707	6289
+u:Guiding Palm of the Heart	6435629	6078
+u:Guiding Palm of the Mind	6447996	6356
+u:Hand of Weeping Black	6454352	5891
+u:Hand of Wisdom and Action	5455806	6739
+u:Hateforge	5462545	7191
+u:Headhunter	4015541	4772
+u:Heart of the Well	5998392	2236
+u:Heartbound Loop	6370835	2801
+u:Heatshiver	5786280	6539
+u:Heroic Tragedy	6000628	2890
+u:Hiltless	6993894	4322
+u:Hinekora's Sight	3930987	2260
+u:Hinekora's Will	3933247	2671
+u:Hoghunt	6053107	8138
+u:Horns of Brynden	5792819	5256
+u:Horror's Flight	5469736	6654
+u:Hrimnor's Hymn	6061245	6305
+u:Hyrri's Ire	4342887	12966
+u:Hysseg's Claw	7039760	6656
+u:Icefang Orbit	6373636	3177
+u:Icetomb	4355853	12228
+u:Idle Hands	5476390	8196
+u:Idol of Uldurn	3935918	2053
+u:Igniferis	3937971	2412
+u:Immaculate Adherence	3940383	2276
+u:Indigon	5798075	6864
+u:Ingenuity	4020313	4031
+u:Innsmouth	5804939	4693
+u:Ironbound	5056202	6257
+u:Irongrasp	4368081	11911
+u:Ironride	5809632	6335
+u:Jarngreipr	5484586	6743
+u:Kalandra's Touch	3047560	1818
+u:Kaltenhalt	6619331	8454
+u:Kaom's Heart	4379992	13306
+u:Kaom's Roots	4923559	8297
+u:Keelhaul	4024344	3056
+u:Keeper of the Arc	5815967	7525
+u:Killjoy	5491329	7776
+u:Kitoko's Current	5499105	7418
+u:Lavianga's Spirits	5265549	5215
+u:Leer Cast	5823492	6238
+u:Legionstride	4931856	5185
+u:Leopold's Applause	5506523	5995
+u:Levinstone	6376813	2574
+u:Lifesprig	7101275	4386
+u:Lightning Coil	4393298	8932
+u:Ligurium Talisman	3942659	2488
+u:Liminal Coil	7105661	4085
+u:Lioneye's Glare	5062459	6581
+u:Lochtonial Caress	5512518	7887
+u:Loreweave	924352	11765
+u:Luminous Pace	4937041	6415
+u:Lycosidae	6627785	11473
+u:Mageblood	4027400	3909
+u:Mahuxotl's Machination	6639258	9856
+u:Makoto	6998216	6564
+u:Maligaro's Virtuosity	5520405	6756
+u:Marohi Erqi	6067550	7886
+u:Mask of the Sanguimancer	5829730	6681
+u:Mask of the Stitched Demon	5836411	5333
+u:Matsya	6200305	3881
+u:Megalomaniac	6003518	2799
+u:Meginord's Girdle	4031309	4600
+u:Melting Maelstrom	5270764	4074
+u:Merit of Service	6649114	12552
+u:Midnight Braid	4035909	3737
+u:Mind of the Council	5841744	8587
+u:Ming's Heart	6379387	2726
+u:Mist Whisper	5197203	8240
+u:Mjölner	6075436	9541
+u:Molten Tenet	4039646	4365
+u:Morior Invictus	4402230	10917
+u:Murkshaft	6272545	12110
+u:Myris Uxor	5850331	5740
+u:Nascent Hope	5148598	3040
+u:Nazir's Judgement	6204186	5096
+u:Nebuloch	6084977	6945
+u:Necromantle	4413147	10026
+u:Ngamahu's Chosen	5151638	2634
+u:Nightfall	6661666	8553
+u:Nighthowl	3945147	2622
+u:Nightscale	5527161	7836
+u:Nightwalker	4943456	4367
+u:Nocturne	6670219	9281
+u:Northpaw	5534997	6266
+u:Oaksworn	6679500	10064
+u:Obern's Bastion	4947823	6137
+u:Olroth's Resolve	5274838	3476
+u:Olrovasara	6091922	6052
+u:Opportunity	5278314	5394
+u:Original Sin	6382113	2754
+u:Oro's Sacrifice	7004780	5020
+u:Painter's Servant	5541263	5908
+u:Pale Sovereign's Demand	6006317	3000
+u:Palm of the Dreamer	6460243	5727
+u:Pariah's Embrace	4423173	6630
+u:Penance	5205443	6500
+u:Perandus Seal	6384867	2761
+u:Perfidy	4429803	10200
+u:Periphery	5069040	11487
+u:Pillar of the Caged God	6209282	4042
+u:Plaguefinger	5547171	7847
+u:Pledge of Absolution	5555018	7190
+u:Polcirkeln	6387628	2555
+u:Powertread	4953960	6744
+u:Pragmatism	4440003	8592
+u:Prayers for Rain	4448595	9601
+u:Prism Guardian	6689564	9132
+u:Prism of Belief	6009317	2519
+u:Prized Pain	6390183	2248
+u:Quatl's Molt	4458196	8484
+u:Quecholli	6097974	8887
+u:Queen of the Forest	4466680	8809
+u:Quill Rain	5080527	6679
+u:Radiant Grief	5856071	4695
+u:Rampart Raptor	5211943	8931
+u:Rathpith Globe	5311948	6431
+u:Rearguard	6284655	9217
+u:Redbeak	7009800	5417
+u:Redblade Banner	6698696	15049
+u:Redemption	5220874	9777
+u:Redflare Conduit	4475489	10369
+u:Reins of the Lord	3947769	2697
+u:Requiem	6980828	6354
+u:Revered Resin	3950466	2555
+u:Reverie	4485858	8844
+u:Riptide	6857805	5067
+u:Rise of the Phoenix	6713745	10232
+u:Rite of Passage	5154272	2949
+u:Rondel de Ezo	6723977	9963
+u:Rondel of Fragility	3953021	2265
+u:Runeseeker's Call	7109746	4283
+u:Ryslatha's Coil	4044011	4828
+u:Sable Edge	7015217	6531
+u:Sacred Flame	6465970	7453
+u:Sacrosanctum	4494702	12983
+u:Sadist's Mercy	6106861	5705
+u:Saffell's Frame	6733940	6826
+u:Safrin's Resolve	6392431	2642
+u:Saitha's Spear	6862872	4277
+u:Sands of Silk	4507685	9916
+u:Sandstorm Visage	5860766	6444
+u:Sanguine Diviner	7114029	3234
+u:Sanguis Heroum	5157221	2650
+u:Scold's Bridle	5867210	5278
+u:Screamcatcher	6911075	3839
+u:Sculpted Suffering	6112566	6397
+u:Seed of Cataclysm	6395073	2836
+u:Seeing Stars	6118963	6013
+u:Serle's Grit	6124976	8350
+u:Serpent's Egg	3955286	1989
+u:Serpent's Lesson	5318379	4950
+u:Seske's Spoon	5244090	3745
+u:Seven-League Step	4960704	5674
+u:Shackles of the Wretched	5562208	6205
+u:Shankgonne	4966378	6822
+u:Shattered Moon	7117263	4485
+u:Shavronne's Satchel	4048839	4269
+u:Shiversting	7021748	5165
+u:Shyaba	6133326	7771
+u:Siegebreaker	4053108	4746
+u:Sierran Inheritance	4517601	12193
+u:Silks of Veneration	4529794	11968
+u:Silverthorne	6740766	8114
+u:Sine Aequo	5568413	5308
+u:Sire of Shards	6914914	4324
+u:Skin of the Loyal	4541762	7971
+u:Skysliver	6867149	4176
+u:Slivertongue	5087206	9200
+u:Snakebite	5573721	7455
+u:Snakepit	6397909	3076
+u:Solerai's Radiance	4057854	5211
+u:Solus Ipse	5872488	4882
+u:Sorrowshroud	4549733	5915
+u:Soul Mantle	4555648	9588
+u:Soul Tether	4063065	3301
+u:Spinehail	6293872	8987
+u:Spire of Ire	6871325	3972
+u:Spiteful Floret	7046416	7455
+u:Splinter of Lorrata	6875297	4849
+u:Splinterheart	5096406	7898
+u:Split Personality	6011836	2531
+u:Stalwart Ode	6748880	9310
+u:Starkonja's Head	5877370	4688
+u:Stone of Lazhwar	3957275	2478
+u:Strugglescream	3959753	2714
+u:Sunsplinter	6758190	6476
+u:Surefooted Sigil	3962467	3142
+u:Surge of the Tide	7053871	8256
+u:Svalinn	6764666	15503
+u:Sylvan's Effigy	6473423	7155
+u:Tabula Rasa	4565236	9942
+u:Tangletongue	6880146	3675
+u:Taryn's Shiver	6919238	4721
+u:Temporalis	4575178	10500
+u:Tetzlapokal's Desire	4585678	10549
+u:The Adorned	6014367	2652
+u:The Anvil	3965609	1926
+u:The Auspex	4596227	6954
+u:The Barrow Dweller	4603181	8988
+u:The Biting Gale	4612169	11883
+u:The Black Cat	5159871	2386
+u:The Black Doubt	4624052	7536
+u:The Black Insignia	5882058	5618
+u:The Blood Thorn	6213324	5813
+u:The Brass Dome	4631588	9170
+u:The Bringer of Rain	5887676	6649
+u:The Burden of Shadows	6923959	4532
+u:The Burrower	6400985	2708
+u:The Celestial Brace	5581176	7880
+u:The Coming Calamity	4640758	11254
+u:The Covenant	4652012	9540
+u:The Dark Defiler	6480578	4489
+u:The Deepest Tower	5894325	6055
+u:The Devouring Diadem	5900380	5623
+u:The Empty Roar	6141097	6579
+u:The Eternal Spark	5323329	7055
+u:The Everlasting Gaze	3967535	2424
+u:The Fall of the Axe	5162257	2782
+u:The Fallen Formation	4661552	11736
+u:The Flame of Hope	5104304	8625
+u:The Flesh Poppet	7062127	5353
+u:The Gnashing Sash	4066366	4846
+u:The Hallowed Monarch	5906003	6021
+u:The Hammer of Faith	6147676	7568
+u:The Hollow Mask	5912024	7706
+u:The Honoured Dead	5919730	6652
+u:The Infinite Pursuit	4973200	7504
+u:The Knight-errant	4980704	4456
+u:The Last Lament	5230651	10484
+u:The Lethal Draw	6302859	10120
+u:The Leviathan	4673288	11267
+u:The Mutable Star	4684555	13222
+u:The Ordained	6883821	3843
+u:The Pandemonius	3969959	2853
+u:The Prisoner's Manacles	5589056	8108
+u:The Rat Cage	4697777	11551
+u:The Raven's Flock	6928491	5047
+u:The Road Warrior	4709328	7646
+u:The Sands of Time	6485067	6016
+u:The Searing Touch	6933538	4032
+u:The Sentry	6219137	3219
+u:The Smiling Knight	5926382	4362
+u:The Sunken Vessel	4716974	9923
+u:The Surrender	6780169	14382
+u:The Taming	6403693	2845
+u:The Thaumic Draw	6312979	9635
+u:The Three Dragons	5930744	8044
+u:The Unborn Lich	6937570	4401
+u:The Unleashed	4726897	9243
+u:The Vertex	5938788	9171
+u:The Vile Knight	5947959	5820
+u:The Wailing Wall	6794551	17790
+u:The Wanderer	4736140	8853
+u:The Watcher in the Dark	6941971	3737
+u:The Whispering Ice	6945708	5273
+u:The Wicked Quill	7121748	3780
+u:Thief's Torment	6406538	2602
+u:Threaded Light	5330384	5886
+u:Thrillsteel	5953779	7063
+u:Thunderfist	5597164	8304
+u:Thunderstep	4985160	7421
+u:Tidebreaker	6155244	7620
+u:Titanrot Cataphract	4744993	9425
+u:Torchoak Step	4992581	6208
+u:Trampletoe	4998789	7509
+u:Treefingers	5605468	6717
+u:Trenchtimbre	6162864	6343
+u:Trephina	6169207	6116
+u:Twisted Empyrean	6175323	7339
+u:Tyranny's Grip	6887664	5458
+u:Uhtred's Chalice	5283708	5320
+u:Umbilicus Immortalis	4071212	3809
+u:Undying Hate	6017019	2676
+u:Ungil's Harmony	3972812	3087
+u:Valako's Roar	5165039	2660
+u:Valako's Vice	5612185	7597
+u:Veil of the Night	5960842	5655
+u:Veilpiercer	6409140	2289
+u:Venopuncture	6411429	2918
+u:Ventor's Gamble	6414347	2761
+u:Vestige of Darkness	5966497	8091
+u:Vigilant View	6417108	3050
+u:Vile Communion	3975899	2233
+u:Viper's Pledge	5247835	4819
+u:Vis Mortis	4754418	8549
+u:Visage of Ayah	5974588	5109
+u:Voices	6019695	2419
+u:Voll's Protector	4762967	11161
+u:Voltaxic Rift	5112929	7421
+u:Vow of Naoma	4774128	11115
+u:Waistgate	4075021	3978
+u:Wake of Destruction	5006298	6355
+u:Wandering Reliquary	4785243	10443
+u:Wanderlust	5012653	7084
+u:Waveshaper	4795686	13005
+u:Whisper of the Brotherhood	6420158	2488
+u:Widow's Reign	4808691	11491
+u:Widowhail	5120350	7546
+u:Window to Paradise	6812341	16103
+u:Windripper	5127896	6518
+u:Windscream	5019737	7569
+u:Wings of Caelyn	5979697	4270
+u:Winter's Bite	5252654	4253
+u:Wondertrap	5027306	6953
+u:Wulfsbane	6828444	15426
+u:Wylund's Stake	6182662	5142
+u:Xoph's Blood	3978132	2901
+u:Yoke of Suffering	3981033	2517
+u:Yriel's Fostering	4820182	9764
+u:Zaida's Longevity	6422646	2546
+u:Zalatl's Ire	7067480	6604
+u:Zerphi's Genesis	4078999	4452
+u:Zerphi's Serape	4829946	9152
