@@ -132,7 +132,15 @@ namespace OverlayPoE2
             var pie = Ui.Pila(true).M(2, 9, 0, 0); if (f["hasCur"].B) { var pen = Ui.B("Penalización de campaña: " + Ui.F(f["penalty"].N, 0, "%") + (f["penaltyFixed"].B ? "" : e.Config.Origen == "cuenta" && !e.Ejemplo ? " (estimada, revísala)" : ""), () => Ir("Ajustes")); pen.Background = Brushes.Transparent; pen.Foreground = Ui.Suave; pen.FontSize = 13.5; pen.FontWeight = FontWeights.Normal; pen.Padding = new Thickness(0, 2, 0, 2); pen.ToolTip = "Cambiarla en Ajustes"; pie.Children.Add(pen.M(-2, 0, 22, 0)); }
             if (f["notes"].L.Count > 0) { var av = Ui.B(f["notes"].L.Count == 1 ? "1 aviso de lectura" : f["notes"].L.Count + " avisos de lectura", () => Ir("Equipo")); av.Background = Brushes.Transparent; av.Foreground = Ui.Malo; av.FontSize = 13.5; av.Padding = new Thickness(0, 2, 0, 2); pie.Children.Add(av.M(0, 0, 22, 0)); }
             pie.Children.Add(Ui.T(string.Join(".  ", f["warnings"].L.Select(x => x.S).ToArray()), 14, Ui.Malo, null, true));
-            numeros.Child = Ui.Pila(false, res, clave.M(2, 14, 0, 0), pie);
+            var gm = Ui.B("Guardar personaje como meta", GuardarMeta); gm.FontSize = 13.5; gm.Padding = new Thickness(11, 5, 11, 5); gm.VerticalAlignment = VerticalAlignment.Bottom; gm.ToolTip = "Tu personaje de hoy pasa a ser la build a seguir"; gm.IsEnabled = !e.Ejemplo;
+            numeros.Child = Ui.Pila(false, res, clave.M(2, 14, 0, 0), Ui.Cols(-1, 0).Mas(pie, f["hasCur"].B ? gm.M(12, 5, 0, 0).En(1) : null));
+        }
+
+        async void GuardarMeta()
+        {
+            if (e.Ocupado) return; bool prueba = e.ArbolEstado != null && !e.ArbolEstado["cur"]["trial"].Nulo;
+            string t = (e.Foto["hasGoal"].B ? "Tu personaje de hoy va a reemplazar a la meta actual (" + Quien(e.Foto["goal"]) + "). La meta actual queda guardada y puedes volver a ella en Cargar." : "Tu personaje de hoy va a ser la build a seguir.") + (prueba ? "\n\nIncluye las pasivas que estás probando en el árbol." : "");
+            if (MessageBox.Show(this, t + "\n\n¿Guardar?", "Guardar como meta", MessageBoxButton.YesNo) == MessageBoxResult.Yes) await e.GuardarComoMeta();
         }
 
         void Pestanas_()
@@ -151,6 +159,8 @@ namespace OverlayPoE2
 
         void Contenido()
         {
+            turnoDetalle++;
+            numeros.Visibility = Arbol != null && Arbol.Grande && Actual == "Pasivas" ? Visibility.Collapsed : Visibility.Visible;
             if (Actual == "Cargar") { contenido.Child = Ui.Rodar(Cargar()); return; }
             if (Actual == "Ajustes") { contenido.Child = Ui.Rodar(Ajustes()); return; }
             if (e.Foto == null) { contenido.Child = Ui.T(e.Ocupado ? "Abriendo el motor de cálculo. Tarda unos segundos…" : e.Aviso, 18, Ui.Suave, Ui.Titulo).M(4); return; }
@@ -158,47 +168,86 @@ namespace OverlayPoE2
         }
 
         // ---------------------------------------------------------------- estadísticas
+        int turnoDetalle; bool detalleMeta;
         UIElement Estadisticas()
         {
-            var f = e.Foto; var det = new Border { Background = Ui.Panel, CornerRadius = new CornerRadius(4), Padding = new Thickness(16, 14, 8, 14) };
-            var izq = new StackPanel(); var der = new StackPanel(); string[] orden = { "Daño", "Resistencias", "Aguante", "Vida y recursos", "Mitigación", "Recuperación", "Atributos", "Costos", "Movimiento" }; if (Ui.Dano(f)["cat"].S == "Esbirros") orden = new[] { "Esbirros" }.Concat(orden).ToArray(); else orden = orden.Concat(new[] { "Esbirros" }).ToArray();
-            var grupos = f["stats"].L.GroupBy(x => x["cat"].S).OrderBy(g => Array.IndexOf(orden, g.Key)).ToList(); int a = 0, b = 0; var botones = new List<Button>();
+            var f = e.Foto; var det = new Border { Background = Ui.Panel, BorderBrush = Ui.Pista, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(5), Padding = new Thickness(14, 12, 6, 12) };
+            string[] orden = { "Daño", "Resistencias", "Aguante", "Vida y recursos", "Mitigación", "Recuperación", "Atributos", "Costos", "Movimiento" }; if (Ui.Dano(f)["cat"].S == "Esbirros") orden = new[] { "Esbirros" }.Concat(orden).ToArray(); else orden = orden.Concat(new[] { "Esbirros" }).ToArray();
+            var grupos = f["stats"].L.GroupBy(x => x["cat"].S).OrderBy(g => Array.IndexOf(orden, g.Key)).ToList(); var botones = new List<Button>(); var tarjetas = new List<Border>(); var altos = new List<int>();
             foreach (var g in grupos)
             {
-                var s = new StackPanel(); s.Children.Add(Fila(g.Key, "Ahora", "Meta", "Diferencia", "", Ui.Suave, true));
+                var s = new StackPanel(); string cat = g.Key; int cuantas = g.Count();
                 foreach (var x in g)
                 {
                     J fila = x; bool dos = f["hasCur"].B && f["hasGoal"].B; double d = x["cur"].D - x["goal"].D; int dec = x["dec"].I; string suf = x["suffix"].S;
                     double? pc = !dos || suf.StartsWith("%") || x["goal"].D <= 1e-9 ? (double?)null : d / Math.Abs(x["goal"].D) * 100; bool infinito = Math.Abs(x["cur"].D) >= 1e14 || Math.Abs(x["goal"].D) >= 1e14;
-                    var bt = new Button { Content = Fila(x["label"].S, f["hasCur"].B ? Ui.F(x["cur"].N, dec, suf) : "–", f["hasGoal"].B ? Ui.F(x["goal"].N, dec, suf) : "–", dos && !infinito ? Ui.F(d, dec, suf, true) : "", pc == null || infinito || Math.Abs(pc.Value) < .5 ? "" : Ui.F(pc, 0, "%", true), dos ? Ui.ColorDif(d, x["lower"].B) : Ui.Suave, false), HorizontalContentAlignment = HorizontalAlignment.Stretch, Padding = new Thickness(7, 2, 7, 2), FontWeight = FontWeights.Normal, Tag = x["stat"].S, ToolTip = x["label"].S };
+                    var bt = new Button { Content = Fila(x["label"].S, f["hasCur"].B ? Ui.F(x["cur"].N, dec, suf) : "–", f["hasGoal"].B ? Ui.F(x["goal"].N, dec, suf) : "–", dos && !infinito ? Ui.F(d, dec, suf, true) : "", pc == null || infinito || Math.Abs(pc.Value) < .5 ? "" : Ui.F(pc, 0, "%", true), dos ? Ui.ColorDif(d, x["lower"].B) : Ui.Suave, false), HorizontalContentAlignment = HorizontalAlignment.Stretch, Padding = new Thickness(9, 3, 7, 3), FontWeight = FontWeights.Normal, Tag = x["stat"].S, ToolTip = x["label"].S };
                     bt.Background = x["stat"].S == Detalle ? Ui.Boton : Brushes.Transparent;
                     bt.Click += (o, q) => { foreach (var k in botones) k.Background = k == bt ? Ui.Boton : Brushes.Transparent; Detalle = fila["stat"].S; VerDetalle(det, fila["id"].S); }; botones.Add(bt); s.Children.Add(bt);
                 }
-                if (a <= b) { izq.Children.Add(s.M(0, 0, 0, 14)); a += g.Count() + 2; } else { der.Children.Add(s.M(0, 0, 0, 14)); b += g.Count() + 2; }
+                tarjetas.Add(Ui.Seccion(e.Config, cat, ab => ab ? Fila(cat, "Ahora", "Meta", "Diferencia", "", Ui.Suave, true) : Fila(cat, "", "", "", cuantas.ToString(), Ui.Suave, true), s).M(0, 0, 0, 12)); altos.Add(cuantas + 2);
             }
+            // Una columna si no entran dos con los números completos
+            var izq = new StackPanel(); var der = new StackPanel(); var lista = new Grid(); lista.ColumnDefinitions.Add(new ColumnDefinition()); lista.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0) }); lista.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0) }); lista.Mas(izq, der.En(2)); int columnas = 0;
+            Action<double> acomodar = ancho => { int n = ancho >= 960 ? 2 : 1; if (n == columnas) return; columnas = n; izq.Children.Clear(); der.Children.Clear(); int a = 0, b = 0; for (int i = 0; i < tarjetas.Count; i++) if (n == 1 || a <= b) { izq.Children.Add(tarjetas[i]); a += altos[i]; } else { der.Children.Add(tarjetas[i]); b += altos[i]; } lista.ColumnDefinitions[1].Width = new GridLength(n == 2 ? 12 : 0); lista.ColumnDefinitions[2].Width = n == 2 ? new GridLength(1, GridUnitType.Star) : new GridLength(0); };
+            acomodar(Math.Max(0, ActualWidth - 460)); var rueda = Ui.Rodar(lista.M(0, 0, 8)); rueda.SizeChanged += (o, a) => acomodar(a.NewSize.Width - 20);
             var sel = f["stats"].L.FirstOrDefault(x => x["stat"].S == Detalle); if (sel == null) sel = f["stats"].L.FirstOrDefault(); if (sel != null) VerDetalle(det, sel["id"].S);
-            return Ui.Cols(-1, 304).Mas(Ui.Rodar(Ui.Cols(-1, 12, -1).Mas(izq, der.En(2)).M(0, 0, 8)), det.M(8).En(1));
+            return Ui.Cols(-1, 392).Mas(rueda, det.M(8).En(1));
         }
         static Grid Fila(string n, string a, string m, string d, string p, Brush c, bool titulo)
         {
-            double t = titulo ? 12.5 : 14.5; var fn = titulo ? Ui.Cuerpo : Ui.Num; var g = Ui.Cols(-1, 66, 66, 70, 44);
-            g.Mas(Ui.T(n, titulo ? 16 : 14, titulo ? Ui.Texto : Ui.Suave, titulo ? Ui.Titulo : null, titulo), Ui.T(a, t, titulo ? Ui.Suave : Ui.Texto, fn, !titulo).Derecha().En(1), Ui.T(m, t, titulo ? Ui.Suave : Ui.Meta, fn).Derecha().En(2), Ui.T(d, t, c, fn).Derecha().En(3), Ui.T(p, 13, c, fn).Derecha().En(4));
-            if (titulo) g.Margin = new Thickness(9, 0, 9, 4); return g;
+            double t = titulo ? 12.5 : 14.5; var fn = titulo ? Ui.Cuerpo : Ui.Num; var g = Ui.Cols(-1, 84, 84, 90, 50);
+            return g.Mas(Ui.T(n, titulo ? 16.5 : 14, titulo ? Ui.Texto : Ui.Suave, titulo ? Ui.Titulo : null, titulo), Ui.T(a, t, titulo ? Ui.Suave : Ui.Texto, fn, !titulo).Derecha().En(1), Ui.T(m, t, titulo ? Ui.Suave : Ui.Meta, fn).Derecha().En(2), Ui.T(d, t, c, fn).Derecha().En(3), Ui.T(p, 13, c, fn).Derecha().En(4));
         }
+        /// <summary>Todo lo que influye en un número. Primero la lista, y enseguida cuánto aporta cada cosa, medido quitándola.</summary>
+        public bool Midiendo; internal void Elegir(string stat) { Detalle = stat; Contenido(); }
         async void VerDetalle(Border det, string id)
         {
-            J d; try { d = await e.Motor.Pedir("detail", id); } catch (Exception x) { Registro.Error(x); det.Child = Ui.Parrafo("PoB no pudo explicar este número", 14); return; }
-            var s = new StackPanel(); s.Children.Add(Ui.Parrafo(d["label"].S, 19, Ui.Texto)); ((TextBlock)s.Children[0]).FontFamily = Ui.Titulo;
-            var tipos = new Dictionary<string, string> { { "Item", "Ítem" }, { "Tree", "Árbol" }, { "Skill", "Habilidad" }, { "Strength", "Fuerza" }, { "Dexterity", "Destreza" }, { "Intelligence", "Inteligencia" }, { "Config", "Config." } };
-            foreach (bool actual in new[] { true, false })
+            int t = ++turnoDetalle; Midiendo = true; bool hc = e.Foto["hasCur"].B, hg = e.Foto["hasGoal"].B, meta = hg && (detalleMeta || !hc); string lado = meta ? "goal" : "cur", pide = "{\"id\":\"" + id + "\",\"side\":\"" + lado + "\"}";
+            try
             {
-                if (!e.Foto[actual ? "hasCur" : "hasGoal"].B) continue; var l = d[actual ? "cur" : "goal"];
-                s.Children.Add(Ui.T(actual ? "Tu personaje" : "Meta", 14, actual ? Ui.Texto : Ui.Meta, null, true).M(0, 12, 0, 3));
-                foreach (var x in l["lines"].L.Take(24)) s.Children.Add(Ui.Parrafo(x.S.Replace("Total:", "Total:"), 13.5, Ui.Suave).M(0, 1));
-                foreach (var x in l["mods"].L.Take(40)) { string k; if (!tipos.TryGetValue(x["kind"].S, out k)) k = x["kind"].S; var t = Ui.Parrafo(x["source"].S == "" ? k : x["source"].S, 13, Ui.Suave); s.Children.Add(Ui.Cols(96, -1).Mas(Ui.T(x["value"].S, 13.5, Ui.Texto, Ui.Num), t.En(1)).M(0, 2)); }
-                if (l["lines"].L.Count + l["mods"].L.Count == 0) s.Children.Add(Ui.Parrafo("PoB no da un desglose para este número", 13));
+                J d = await e.Motor.Pedir("detail", id); if (t != turnoDetalle) return; J fa = await e.Motor.Pedir("factors", pide); if (t != turnoDetalle) return;
+                var marcha = Ui.T("", 13, Ui.Suave); PintarDetalle(det, id, d, fa, meta, marcha); if (fa["total"].I == 0 || fa["done"].I >= fa["total"].I) return;
+                while (true)
+                {
+                    var m = await e.Motor.Pedir("measure", "{\"side\":\"" + lado + "\",\"ms\":220}"); if (t != turnoDetalle) return;
+                    if (m["total"].I == 0) { marcha.Text = "PoB no pudo medir cada aporte"; return; } if (m["done"].I >= m["total"].I) break; marcha.Text = "Midiendo cuánto aporta cada cosa: " + m["done"].S + " de " + m["total"].S;
+                }
+                fa = await e.Motor.Pedir("factors", pide); if (t == turnoDetalle) PintarDetalle(det, id, d, fa, meta, Ui.T("", 13));
             }
-            s.M(0, 0, 8); det.Child = Ui.Rodar(s);
+            catch (Exception x) { Registro.Error(x); if (t == turnoDetalle) det.Child = Ui.Parrafo("PoB no pudo explicar este número", 14); }
+            finally { if (t == turnoDetalle) Midiendo = false; }
+        }
+        void PintarDetalle(Border det, string id, J d, J fa, bool meta, TextBlock marcha)
+        {
+            var viejo = det.Child as ScrollViewer; double alto = viejo != null && (string)viejo.Tag == id + meta ? viejo.VerticalOffset : 0;
+            var s = new StackPanel(); var titulo = Ui.Parrafo(d["label"].S, 19, Ui.Texto); titulo.FontFamily = Ui.Titulo; s.Children.Add(titulo); int dec = fa["dec"].I; string suf = fa["suffix"].S; bool medido = fa["total"].I > 0 && fa["done"].I >= fa["total"].I;
+            if (e.Foto["hasCur"].B && e.Foto["hasGoal"].B) { var p = Ui.Pila(true); foreach (bool q in new[] { false, true }) { bool k = q; var b = Ui.B(k ? "Meta" : "Tu personaje", () => { detalleMeta = k; VerDetalle(det, id); }, k == meta); b.FontSize = 13.5; b.Padding = new Thickness(11, 5, 11, 5); p.Children.Add(b.M(0, 0, 6)); } s.Children.Add(p.M(0, 9, 0, 0)); }
+            else s.Children.Add(Ui.T(meta ? "Meta" : "Tu personaje", 14, meta ? Ui.Meta : Ui.Texto, null, true).M(0, 6, 0, 0));
+            s.Children.Add(Ui.Parrafo(medido ? "Al lado de cada cosa, cuánto suma tenerla. Los aportes se potencian entre sí, por eso no suman el total." : "Todo lo que influye en este número:", 12.5).M(0, 8, 0, 6)); if (!medido) { if (marcha.Text == "") marcha.Text = "Midiendo cuánto aporta cada cosa…"; s.Children.Add(marcha.M(0, 0, 0, 6)); }
+            var filas = fa["rows"].L; Func<J, bool> nada = x => medido && !x["impact"].Nulo && x["impact"].D == 0;
+            foreach (string g in new[] { "Árbol", "Equipo", "Joyas", "Gemas", "Otros", "Enemigo" }) Factores(s, g == "Joyas" ? "Joyas del árbol" : g == "Enemigo" ? "Del enemigo" : g, filas.Where(x => x["group"].S == g && !nada(x)).ToList(), dec, suf, fa["lower"].B, meta);
+            Factores(s, "Hoy no cambian este número", filas.Where(nada).ToList(), dec, suf, false, meta);
+            if (filas.Count == 0) s.Children.Add(Ui.Parrafo(medido ? "Nada de lo que tienes puesto cambia este número" : "PoB no lista modificadores para este número. Mido cada pasiva, ítem y gema para encontrarlos.", 13).M(0, 4, 0, 8));
+            var l = d[meta ? "goal" : "cur"]["lines"].L; if (l.Count > 0) { var c = new StackPanel(); foreach (var x in l.Take(40)) c.Children.Add(Ui.Parrafo(Ui.Cuenta(x.S), 13.5, Ui.Suave).M(9, 1, 6)); s.Children.Add(Ui.Seccion(e.Config, "Cuenta de PoB", ab => Ui.T("La cuenta de PoB", 14, Ui.Texto, null, true), c).M(0, 0, 0, 8)); }
+            s.M(0, 0, 8); var r = Ui.Rodar(s); r.Tag = id + meta; det.Child = r; if (alto > 0) r.ScrollToVerticalOffset(alto);
+        }
+        static TextBlock Nombre(J x) { var t = Ui.Parrafo(x["name"].S, 14, x["rarity"].Nulo ? Ui.Texto : Ui.Rareza(x["rarity"].S)); t.FontWeight = FontWeights.SemiBold; return t; }
+        void ArbolListo() { if (Arbol == null) Arbol = new Arbol(e, () => numeros.Visibility = Arbol.Grande && Actual == "Pasivas" ? Visibility.Collapsed : Visibility.Visible); }
+        void Factores(StackPanel s, string nombre, List<J> filas, int dec, string suf, bool menos, bool meta)
+        {
+            if (filas.Count == 0) return; var c = new StackPanel();
+            foreach (var x in filas)
+            {
+                var v = new StackPanel(); double im = x["impact"].D; string im2 = x["impact"].Nulo || im == 0 ? "" : Ui.F(im, dec == 0 && Math.Abs(im) < 1 ? 2 : dec, suf, true) + (suf.StartsWith("%") || x["pct"].Nulo || Math.Abs(x["pct"].D) < .05 ? "" : "  (" + Ui.F(x["pct"].D, Math.Abs(x["pct"].D) < 10 ? 1 : 0, "%", true) + ")");
+                v.Children.Add(Ui.Cols(-1, 0).Mas(Nombre(x), Ui.T(im2, 14, Ui.ColorDif(im, menos), Ui.Num, true).M(8).En(1)));
+                string sub = x["sub"].S + (x["only"].B ? (x["sub"].S == "" ? "" : ", ") + (meta ? "te falta" : "no está en la meta") : ""); if (sub != "") v.Children.Add(Ui.T(sub, 12.5, x["only"].B ? meta ? Ui.Meta : Ui.Malo : Ui.Suave));
+                foreach (var y in x["lines"].L) v.Children.Add(Ui.Parrafo(y.S, 13, Ui.Suave));
+                if (x["whole"].B) v.Children.Add(Ui.Parrafo("Influye de forma indirecta, por otro atributo o una joya", 12.5));
+                if (x["node"].Nulo) { c.Children.Add(v.M(9, 4, 8, 4)); continue; }
+                int nodo = x["node"].I; var b = new Button { Content = v, HorizontalContentAlignment = HorizontalAlignment.Stretch, Background = Brushes.Transparent, Padding = new Thickness(7, 2, 6, 2), FontWeight = FontWeights.Normal, ToolTip = "Ver en el árbol" }; b.Click += (o, a) => { vistaPasivas = 0; ArbolListo(); Arbol.IrA = nodo; Ir("Pasivas"); }; c.Children.Add(b);
+            }
+            int n = filas.Count; s.Children.Add(Ui.Seccion(e.Config, "Factores: " + nombre, ab => Ui.Cols(-1, 0).Mas(Ui.T(nombre, 14, Ui.Texto, null, true), Ui.T(n.ToString(), 13, Ui.Suave).En(1)), c).M(0, 0, 0, 8));
         }
 
         // ---------------------------------------------------------------- mejoras
@@ -249,8 +298,13 @@ namespace OverlayPoE2
                 foreach (var g in menores.GroupBy(x => x["name"].S + ": " + string.Join(", ", x["stats"].L.Select(y => y.S).ToArray())).OrderByDescending(g => g.Count())) s.Children.Add(Ui.Parrafo((g.Count() > 1 ? g.Count() + " × " : "") + g.Key, 13.5).M(2, 2)); return s;
             };
             FrameworkElement cab = Ui.T("Tienes " + t["cur"].S + " pasivas y la meta " + t["goal"].S + ". Coinciden " + t["common"].S + ".", 15, Ui.Suave).M(0, 0, 0, 12);
-            var vs = Ui.Pila(true); foreach (bool q in new[] { false, true }) { bool k = q; var bt = Ui.B(k ? "Comparar una por una" : "Estadísticas sumadas", () => { compararPasivas = k; Contenido(); }); if (k == compararPasivas) { bt.Background = Ui.Meta; bt.Foreground = Ui.Oscuro; } vs.Children.Add(bt.M(0, 0, 8)); } cab = Ui.Pila(false, vs.M(0, 0, 0, 12), cab);
-            if (!compararPasivas) return Ui.Rodar(Ui.Pila(false, cab, SumaPasivas()).M(0, 0, 10));
+            var vs = Ui.Pila(true); for (int q = 0; q < 3; q++) { int k = q; var bt = Ui.B(new[] { "Árbol", "Estadísticas sumadas", "Lista de diferencias" }[k], () => { vistaPasivas = k; Contenido(); }); if (k == vistaPasivas) { bt.Background = Ui.Meta; bt.Foreground = Ui.Oscuro; } vs.Children.Add(bt.M(0, 0, 8)); } 
+            if (vistaPasivas == 0)
+            {
+                ArbolListo(); var pa = Arbol.Parent as Panel; if (pa != null) pa.Children.Remove(Arbol); Arbol.Refrescar();
+                cab.VerticalAlignment = VerticalAlignment.Center; cab.Margin = new Thickness(14, 0, 0, 0); var g = new Grid(); g.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto }); g.RowDefinitions.Add(new RowDefinition()); return g.Mas(Ui.Pila(true, vs, cab).M(0, 0, 0, 9), Arbol.En(0, 1));
+            }
+            cab = Ui.Pila(false, vs.M(0, 0, 0, 12), cab); if (vistaPasivas == 1) return Ui.Rodar(Ui.Pila(false, cab, SumaPasivas()).M(0, 0, 10));
             return Ui.Rodar(Ui.Pila(false, cab, Ui.Cols(-1, 20, -1).Mas(col("Te faltan", Ui.Malo, t["missing"]), col("No están en la meta", Ui.Suave, t["extra"]).En(2))).M(0, 0, 10));
         }
         UIElement Gemas()
@@ -271,14 +325,22 @@ namespace OverlayPoE2
             }
             if (e.Foto["gems"].L.Count == 0) s.Children.Add(Ui.T("No hay gemas cargadas", 16, Ui.Suave)); return Ui.Rodar(s.M(0, 0, 10));
         }
+        // Un arma puede servir para varias habilidades: se muestra el daño de cada una en ese set
+        static UIElement DanoConArma(J r)
+        {
+            if (r["skill"].Nulo) return null; var s = new StackPanel(); if (r["unused"].B) s.Children.Add(Ui.Parrafo("Hoy ninguna de tus habilidades usa este set. Así quedarían si lo usaran.", 13.5).M(0, 0, 0, 6)); else if (r["other"].B) s.Children.Add(Ui.Parrafo("La habilidad elegida arriba no usa este set. Los números son de " + r["skill"].S + ".", 13.5).M(0, 0, 0, 6));
+            var l = r["skills"].L; if (l.Count == 0) return s.Children.Count > 0 ? s : null; s.Children.Add(Ui.Cols(-1, 75.6, 75.6, 75.6).Mas(Ui.T("DPS por habilidad", 14, Ui.Texto, null, true), Ui.T("Ahora", 13, Ui.Suave).Derecha().En(1), Ui.T("Con este", 13, Ui.Suave).Derecha().En(2), Ui.T("Cambio", 13, Ui.Suave).Derecha().En(3)));
+            foreach (var x in l) { double a = x["cur"]["dps"].D, b = x["goal"]["dps"].D; if (a == 0 && b == 0) { a = x["cur"]["hit"].D; b = x["goal"]["hit"].D; } s.Children.Add(Ui.Cols(-1, 75.6, 75.6, 75.6).Mas(Ui.T(x["name"].S, 14, Ui.Suave), Ui.T(Ui.F(a, a < 100 ? 1 : 0), 14.5, Ui.Suave, Ui.Num).Derecha().En(1), Ui.T(Ui.F(b, b < 100 ? 1 : 0), 14.5, Ui.Texto, Ui.Num, true).Derecha().En(2), Ui.T(a > 0 ? Ui.F((b / a - 1) * 100, 0, "%", true) : "", 14.5, Ui.ColorDif(b - a, false), Ui.Num, true).Derecha().En(3)).M(0, 3)); }
+            return s.M(0, 0, 0, 12);
+        }
         UIElement ItemCopiado()
         {
             var b = Ui.B("Probar el ítem copiado", () => { var _ = e.Evaluar(Portapapeles()); }, true); var s = Ui.Pila(false, Ui.Pila(true, b, Ui.T("En el juego: cursor sobre el ítem, Ctrl+C, y después " + e.Config.TeclaItem + ". El juego tiene que estar en inglés.", 14, Ui.Suave).M(16)));
             if (e.ErrorItem != "") s.Children.Add(Ui.Parrafo(e.ErrorItem, 16, Ui.Malo).M(0, 16));
             if (e.Item != null)
             {
-                var filas = new StackPanel(); foreach (var r in e.Item["slots"].L.OrderByDescending(x => x["effect"]["dps"].D + x["effect"]["ehp"].D))
-                    filas.Children.Add(Ui.Caja(Ui.Pila(false, Ui.T("En " + r["label"].S.ToLower() + (r["cur"].Nulo ? " (vacío)" : ", en lugar de " + r["cur"]["name"].S), 16, Ui.Texto, Ui.Titulo, true), Ui.T("Daño " + Ui.F(r["effect"]["dps"].N, 1, "%", true) + "    Aguante " + Ui.F(r["effect"]["ehp"].N, 1, "%", true) + "    Resistencia útil " + Ui.F(r["effect"]["res"].N, 0, "", true), 15, Ui.Meta, Ui.Num).M(0, 5, 0, 7), Ui.Cambios(r, 40, 14))).M(0, 0, 0, 8));
+                var filas = new StackPanel(); if (e.Item["unusable"].B) filas.Children.Add(Ui.Parrafo("El juego dice que tu personaje no puede usar este ítem en este momento. Aquí ves cómo quedarías si pudieras.", 14, Ui.Malo).M(0, 0, 0, 10)); foreach (var r in e.Item["slots"].L.OrderByDescending(x => x["effect"]["dps"].D + x["effect"]["ehp"].D))
+                    filas.Children.Add(Ui.Caja(Ui.Pila(false, Ui.T("En " + r["label"].S.ToLower() + (r["cur"].Nulo ? " (vacío)" : ", en lugar de " + r["cur"]["name"].S), 16, Ui.Texto, Ui.Titulo, true), Ui.T("Daño " + Ui.F(r["effect"]["dps"].N, 1, "%", true) + "    Aguante " + Ui.F(r["effect"]["ehp"].N, 1, "%", true) + "    Resistencia útil " + Ui.F(r["effect"]["res"].N, 0, "", true), 15, Ui.Meta, Ui.Num).M(0, 5, 0, 7), DanoConArma(r), Ui.Cambios(r, 40, 14))).M(0, 0, 0, 8));
                 var it = Ui.Caja(Pieza(e.Item["item"])); it.VerticalAlignment = VerticalAlignment.Top; s.Children.Add(Ui.Cols(320, 16, -1).Mas(it, filas.En(2)).M(0, 14));
             }
             return Ui.Rodar(s.M(0, 0, 10));
@@ -350,7 +412,7 @@ namespace OverlayPoE2
 
         // Las pasivas iguales vienen sumadas: el # marca dónde va el número
         static string TextoPasiva(string t, bool valor, double suma, double veces) { return valor ? t.Replace("+#", (suma >= 0 ? "+" : "") + Ui.F(suma, suma == Math.Floor(suma) ? 0 : 1)).Replace("#", Ui.F(suma, suma == Math.Floor(suma) ? 0 : 1)) : t + (veces > 1 ? " (" + veces + " veces)" : ""); }
-        bool compararPasivas;
+        int vistaPasivas; public Arbol Arbol;
         UIElement SumaPasivas()
         {
             var s = new StackPanel { Width = 900, HorizontalAlignment = HorizontalAlignment.Left }; int set = -1; bool dos = e.Foto["hasCur"].B && e.Foto["hasGoal"].B; Func<J, bool, string, string> val = (v, num, suf) => v.Nulo ? "–" : num ? Ui.F(v.N, v.D == Math.Floor(v.D) ? 0 : 1, suf) : v.D > 1 ? v.S + " veces" : "Sí";
@@ -403,6 +465,7 @@ namespace OverlayPoE2
             var t = new TextBox { Height = 110, TextWrapping = TextWrapping.Wrap, AcceptsReturn = true, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, FontSize = 13, Text = metaTexto }; System.Windows.Automation.AutomationProperties.SetName(t, "Código o enlace de la build"); t.TextChanged += (s, x) => metaTexto = t.Text; m.Children.Add(t);
             Func<string, Task> cargar = async x => { await e.CargarMeta(x); if (!e.AvisoMalo) { metaTexto = ""; Ir(e.Foto["hasCur"].B ? "Estadísticas" : "Cargar"); } };
             m.Children.Add(Ui.Pila(true, Ui.B("Cargar build", async () => await cargar(metaTexto), true), Ui.B("Elegir archivo", async () => { string f = Archivo("Build a seguir", "Builds de PoB 2 (*.xml)|*.xml", Builds.CarpetaPob); if (f != null) await cargar(File.ReadAllText(f)); }).M(10)).M(0, 10));
+            var mb = Ui.Pila(true); if (e.Foto != null && e.Foto["hasCur"].B && !e.Ejemplo) mb.Children.Add(Ui.B("Usar mi personaje de hoy", GuardarMeta).M(0, 0, 10)); if (e.HayMetaAnterior && !e.Ejemplo) mb.Children.Add(Ui.B("Volver a la meta anterior", async () => { await e.VolverMetaAnterior(); Contenido(); })); if (mb.Children.Count > 0) m.Children.Add(mb.M(0, 2, 0, 0));
             if (e.AvisoMalo && !e.Ocupado) m.Children.Add(Ui.Parrafo(e.Aviso, 14.5, Ui.Malo).M(0, 8));
             m.Children.Add(Ui.T("¿Todavía no tienes nada para cargar?", 14, Ui.Suave).M(0, 26, 0, 8)); var ej = Ui.B("Ver un ejemplo", async () => { await e.VerEjemplo(); if (!e.AvisoMalo) Ir("Estadísticas"); }); ej.HorizontalAlignment = HorizontalAlignment.Left; ej.IsEnabled = e.Listo && !e.Ocupado; m.Children.Add(ej);
             return Ui.Cols(-1, 16, -1).Mas(Ui.Caja(a, null, 22), Ui.Caja(m, null, 22).En(2)).M(0, 0, 10);

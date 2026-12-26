@@ -21,6 +21,7 @@ namespace OverlayPoE2
         public bool AceptoRiesgo = false;
         public string TeclaVentana = "Ctrl+F6", TeclaActualizar = "Ctrl+F7", TeclaItem = "Ctrl+F8", TeclaMini = "Ctrl+F9";
         public string Penalizacion = "";
+        public List<string> Cerradas = new List<string>();
         public double MiniX = 24, MiniY = 80, Opacidad = 0.94;
         public string UltimaActualizacion = "", VersionSaltada = ""; public bool BuscarVersiones = true;
 

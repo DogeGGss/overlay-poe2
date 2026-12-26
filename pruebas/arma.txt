@@ -1,0 +1,11 @@
+Item Class: Quarterstaves
+Rarity: Rare
+You cannot use this item. Its stats will be ignored
+--------
+Soul Spiker
+Gothic Quarterstaff
+--------
+Item Level: 70
+--------
+Adds 27 to 52 Physical Damage
+151% increased Physical Damage

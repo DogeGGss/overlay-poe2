@@ -1,4 +1,5 @@
 using System;
+using System.Text.RegularExpressions;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -42,7 +43,26 @@ namespace OverlayPoE2
         {
             if (v == null) return "–";
             if (Math.Abs(v.Value) >= 1e14) return "∞";
+            double x = Math.Abs(v.Value); if (x >= 1e8) return (signo && v > 0 ? "+" : "") + (v.Value / 1e6).ToString("N1", Es) + " M" + (suf ?? ""); if (x >= 1000) dec = 0; // en números grandes los decimales solo estorban
             return (signo && v > 0 ? "+" : "") + v.Value.ToString("N" + dec, Es) + (suf ?? "");
+        }
+        static readonly Regex numero = new Regex(@"(?<![\w.])\d+(\.\d+)?(?![\w]*[\w.]\d)"); static readonly string[] frases = { "average damage", "daño promedio", "number of hits", "cantidad de golpes", "total burst damage", "daño total de la ráfaga", "chance to hit", "prob. de acertar", "attack rate", "ataques por segundo", "cast rate", "lanzamientos por segundo", "hit rate", "golpes por segundo", "attacks per second", "ataques por segundo", "casts per second", "lanzamientos por segundo", "average hit", "golpe promedio", "average non-crit hit", "golpe promedio sin crítico", "average crit hit", "golpe crítico promedio", "crit chance", "prob. de crítico", "crit multi", "multiplicador de crítico", "more/less", "más/menos", "increased/reduced", "aumentado/reducido", "base from weapon", "base del arma", "enemy resistance", "resistencia del enemigo", "damage taken", "daño recibido", "total damage", "daño total", "duration", "duración", "ignite", "ignición" };
+        /// <summary>Pasa las cuentas de PoB a números con puntos de miles y coma decimal.</summary>
+        public static string Cuenta(string s)
+        {
+            for (int i = 0; i < frases.Length; i += 2) s = Regex.Replace(s, @"\b" + Regex.Escape(frases[i]) + @"\b", frases[i + 1], RegexOptions.IgnoreCase);
+            return Numeros(s);
+        }
+        public static string Numeros(string s) { return numero.Replace(s, m => { double v; if (!double.TryParse(m.Value, NumberStyles.Float, CultureInfo.InvariantCulture, out v)) return m.Value; return v.ToString(v >= 1000 ? "#,0" : "#,0.###", Es); }); }
+
+        /// <summary>Marco con título que se abre y se cierra. Recuerda cómo lo dejaste.</summary>
+        public static Border Seccion(Config c, string clave, Func<bool, UIElement> titulo, UIElement cuerpo, Action alCambiar = null)
+        {
+            var flecha = new System.Windows.Shapes.Path { Data = Geometry.Parse("M0,0 L5,5 L10,0"), Stroke = Suave, StrokeThickness = 2, Width = 10, Height = 6, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left, RenderTransformOrigin = new Point(.5, .5) };
+            var cab = new Button { HorizontalContentAlignment = HorizontalAlignment.Stretch, Padding = new Thickness(9, 5, 7, 5), Background = Boton, FontWeight = FontWeights.Normal }; var pie = new Border { Child = cuerpo, Padding = new Thickness(0, 4, 0, 5) };
+            Action pintar = () => { bool abierta = !c.Cerradas.Contains(clave); flecha.RenderTransform = new RotateTransform(abierta ? 0 : -90); var g = Cols(19, -1); var viejo = flecha.Parent as Panel; if (viejo != null) viejo.Children.Remove(flecha); cab.Content = g.Mas(flecha, titulo(abierta).En(1)); pie.Visibility = abierta ? Visibility.Visible : Visibility.Collapsed; System.Windows.Automation.AutomationProperties.SetHelpText(cab, abierta ? "Abierta" : "Cerrada"); };
+            cab.Click += (o, a) => { if (!c.Cerradas.Remove(clave)) c.Cerradas.Add(clave); c.Guardar(); pintar(); if (alCambiar != null) alCambiar(); }; System.Windows.Automation.AutomationProperties.SetName(cab, clave); pintar();
+            return new Border { BorderBrush = Pista, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(5), Background = Panel, Child = Pila(false, cab, pie) };
         }
         /// <summary>El signo dice si tu personaje está por encima o por debajo de la meta.</summary>
         public static Brush ColorDif(double d, bool menosEsMejor) { return Math.Abs(d) < 1e-9 ? Suave : (d > 0) != menosEsMejor ? Bien : Malo; }

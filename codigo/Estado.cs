@@ -15,7 +15,7 @@ namespace OverlayPoE2
         public readonly CuentaGGG Cuenta;
         public readonly Actualizador Act = new Actualizador(Base);
         public Motor Motor; public LogJuego Log;
-        public J Foto, Mejoras, Item; public string Aviso = "", ErrorItem = "";
+        public J Foto, Mejoras, Item, ArbolEstado; public string Aviso = "", ErrorItem = "";
         public bool AvisoMalo, Ocupado, Listo, Ejemplo;
         public int Version;
         public readonly Dictionary<string, J> Extras = new Dictionary<string, J>();
@@ -52,7 +52,7 @@ namespace OverlayPoE2
             catch (Exception e) { AvisoMalo = true; Aviso = e is AvisoException || e is MotorError ? e.Message : "Algo falló: " + e.Message; if (!(e is AvisoException)) Registro.Error(e); }
             Ocupado = false; Avisar();
         }
-        void Nueva(J foto) { Foto = foto; Mejoras = null; Extras.Clear(); Item = null; ErrorItem = ""; Version++; }
+        void Nueva(J foto) { Foto = foto; Mejoras = null; Extras.Clear(); ArbolEstado = null; Item = null; ErrorItem = ""; Version++; }
 
         public Task Iniciar(bool ejemplo)
         {
@@ -131,6 +131,31 @@ namespace OverlayPoE2
         }
 
         public Task Elegir(string accion, string valor) { return Hacer("Calculando…", async () => { Nueva(await Motor.Pedir(accion, valor)); return Ejemplo ? "Estás viendo un ejemplo" : Config.UltimaActualizacion; }); }
+        /// <summary>Prueba pasivas sobre el árbol cargado. No cambia nada en el juego ni en lo guardado.</summary>
+        public Task ProbarArbol(string accion, string dato) { return Hacer("Calculando…", async () => { var r = await Motor.Pedir(accion, dato); Nueva(r["photo"]); ArbolEstado = r["state"]; if (!ArbolEstado["cur"]["trial"].Nulo || !ArbolEstado["goal"]["trial"].Nulo) return "Estás probando cambios en el árbol"; return Ejemplo ? "Estás viendo un ejemplo" : Config.UltimaActualizacion; }); }
+        /// <summary>El personaje de hoy pasa a ser la meta. La anterior queda guardada para poder volver.</summary>
+        public bool HayMetaAnterior { get { return File.Exists(Config.En("meta-anterior.xml")); } }
+        public Task GuardarComoMeta()
+        {
+            return Hacer("Guardando tu personaje como meta…", async () =>
+            {
+                if (Foto == null || !Foto["hasCur"].B) throw new AvisoException("Primero carga tu personaje");
+                if (Ejemplo) throw new AvisoException("Estás viendo el ejemplo. Carga tu personaje para guardarlo como meta");
+                string xml = (await Motor.Pedir("saveAsGoal"))["xml"].S; await Motor.Pedir("goal", xml);
+                if (File.Exists(Config.En("meta.xml"))) File.Copy(Config.En("meta.xml"), Config.En("meta-anterior.xml"), true);
+                File.WriteAllText(Config.En("meta.xml"), xml); Nueva(await Motor.Pedir("snapshot")); return "Tu personaje de hoy es ahora la meta";
+            });
+        }
+        public Task VolverMetaAnterior()
+        {
+            return Hacer("Volviendo a la meta anterior…", async () =>
+            {
+                string xml = File.ReadAllText(Config.En("meta-anterior.xml")); await Motor.Pedir("goal", xml);
+                string ahora = File.Exists(Config.En("meta.xml")) ? File.ReadAllText(Config.En("meta.xml")) : null; File.WriteAllText(Config.En("meta.xml"), xml);
+                if (ahora != null) File.WriteAllText(Config.En("meta-anterior.xml"), ahora); else File.Delete(Config.En("meta-anterior.xml"));
+                Nueva(await Motor.Pedir("snapshot")); return "Volviste a la meta anterior";
+            });
+        }
         public Task Penalizar(string v) { Config.Penalizacion = v; Config.Guardar(); return Elegir("penalty", v); }
         public Task CalcularMejoras() { return Hacer("Probando cada cambio en tu personaje…", async () => { Mejoras = await Motor.Pedir("upgrades"); return Ejemplo ? "Estás viendo un ejemplo" : Config.UltimaActualizacion; }); }
         public Task CalcularExtra(string accion, string mientras) { return Hacer(mientras, async () => { Extras[accion] = await Motor.Pedir(accion); return Ejemplo ? "Estás viendo un ejemplo" : Config.UltimaActualizacion; }); }

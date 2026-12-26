@@ -26,7 +26,13 @@ QUÉ PROBAR, EN ORDEN
 5. Con el juego abierto: Ctrl+F9, y mover el mini overlay arrastrándolo.
 6. Copiar un ítem con Ctrl+C y presionar Ctrl+F8.
 7. Subir de nivel o cambiar una pasiva y ver si aparece "Conviene actualizar".
-8. Opcional: conectar la cuenta. Usa el permiso de Path of Building, que GGG no aprobó
+8. En Pasivas, mover el árbol arrastrando, acercar con la rueda y hacer clic en una pasiva para probarla.
+   Los cambios son de prueba: "Volver al árbol real" los deshace. Nada cambia en el juego.
+9. "Guardar personaje como meta": tu personaje de hoy pasa a ser la build a seguir. La meta anterior
+   queda guardada y se recupera en Cargar.
+10. En Estadísticas, tocar un número: a la derecha aparece todo lo que influye (pasivas, equipo, joyas y gemas)
+   y cuánto suma cada cosa. Tocar una pasiva la muestra en el árbol. Las categorías se abren y cierran.
+11. Opcional: conectar la cuenta. Usa el permiso de Path of Building, que GGG no aprobó
    para esta app. Hay un riesgo pequeño para la cuenta y la decisión es tuya.
 
 VERSIONES NUEVAS
@@ -45,3 +51,4 @@ DÓNDE GUARDA TUS DATOS
 
 Hecho sin fines de lucro. No está afiliado a Grinding Gear Games ni avalado por esa empresa.
 Los cálculos son de Path of Building Community para PoE 2, versión 0.28 más el cálculo del Squire, que PoB todavía tiene en revisión (licencia MIT, en motor\LICENSE.md).
+Los íconos del árbol de pasivas son arte de Path of Exile 2, propiedad de Grinding Gear Games, tomados de los datos de Path of Building Community.
