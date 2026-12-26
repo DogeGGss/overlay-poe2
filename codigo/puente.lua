@@ -22,6 +22,10 @@ function loadfile(name)
 	return f, err
 end
 
+-- PoB deja acumular hasta cuatro veces su memoria antes de limpiar. Aquí se comparte la PC con el juego: se limpia antes
+local gc = collectgarbage
+function collectgarbage(what, v) return gc(what, what == "setpause" and 130 or v) end
+
 local realPrintf
 dofile("HeadlessWrapper.lua")
 Inflate = OV_Inflate or Inflate
@@ -434,7 +438,9 @@ local function warnings(b)
 	return list
 end
 local function findSquireAny() return (currentLoaded and findSquire(build) or goal and findSquire(goal)) and true or false end
+local muted = false
 local function snapshot()
+	if muted then return nil end
 	local a, b = currentLoaded and build.calcsTab.mainOutput or nil, goal and goal.calcsTab.mainOutput or nil
 	local pa, pb = currentLoaded and build.calcsTab.mainEnv.player or nil, goal and goal.calcsTab.mainEnv.player or nil
 	local names, seen = {}, {}
@@ -1488,7 +1494,7 @@ function A.treeEffect(json)
 	local flags = flagsOf(b.calcsTab.mainEnv.player)
 	return { rows = statRows(base, flags, out, flags, true) }
 end
-local function treeAnswer() return { photo = snapshot(), state = A.treeState() } end
+local function treeAnswer() if muted then return end return { photo = snapshot(), state = A.treeState() } end
 local function keepTrial(side, b)
 	if not (trial[side] and trial[side].spec == b.spec) then trial[side] = { spec = b.spec, state = b.spec:CreateUndoState() } end
 end
@@ -1539,6 +1545,16 @@ function A.saveAsGoal()
 	local xml = build:SaveDB("Meta")
 	if not xml then error("PoB no pudo guardar el personaje") end
 	return { xml = xml }
+end
+
+-- Repite una orden al reabrir el motor, sin armar la respuesta
+function A.silent(s)
+	local action, param = s:match("^(%w+)\n(.*)$")
+	muted = true
+	local ok, err = pcall(A[action], param)
+	muted = false
+	if not ok then error(err, 0) end
+	return true
 end
 
 function OV_call(action, param)

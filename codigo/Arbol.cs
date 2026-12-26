@@ -24,6 +24,7 @@ namespace OverlayPoE2
             var b = new BitmapImage(); b.BeginInit(); b.CacheOption = BitmapCacheOption.OnLoad; b.CreateOptions = BitmapCreateOptions.IgnoreColorProfile; b.UriSource = new Uri(f); b.EndInit(); b.Freeze();
             var c = new FormatConvertedBitmap(b, PixelFormats.Pbgra32, null, 0); c.Freeze(); var d = new CachedBitmap(c, BitmapCreateOptions.None, BitmapCacheOption.OnLoad); d.Freeze(); return d;
         }
+        public static void Soltar() { listas.Clear(); indice = null; iconos = marcos = null; }
         /// <summary>Se puede llamar desde otro hilo. Si faltan las imágenes, el árbol se dibuja con círculos.</summary>
         public static void Cargar()
         {
@@ -253,8 +254,8 @@ namespace OverlayPoE2
             try
             {
                 if (e.Foto == null || !e.Listo) return; int v = e.Version;
-                if (e.ArbolEstado == null) { var s = await e.Motor.Pedir("treeState"); if (v != e.Version) return; e.ArbolEstado = s; }
-                if (mostrado == e.ArbolEstado) { Barra(); Buscada(); return; }
+                if (e.ArbolEstado == null) { if (e.Motor.Dormido) cargando.Visibility = Visibility.Visible; var s = await e.Motor.Pedir("treeState"); if (v != e.Version) return; e.ArbolEstado = s; }
+                if (mostrado == e.ArbolEstado) { cargando.Visibility = Visibility.Collapsed; Barra(); Buscada(); return; }
                 string ver = e.ArbolEstado[e.ArbolEstado["cur"].Nulo ? "goal" : "cur"]["version"].S;
                 if (ver != version) { cargando.Visibility = Visibility.Visible; var d = await e.Motor.Pedir("treeData"); await Task.Run(() => Hojas.Cargar()); if (v != e.Version || e.ArbolEstado == null) return; L.Datos(d); version = ver; }
                 bool primera = mostrado == null; mostrado = e.ArbolEstado; L.Mio = Lado.De(mostrado["cur"]); L.Meta = Lado.De(mostrado["goal"]);

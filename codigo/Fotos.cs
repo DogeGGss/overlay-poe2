@@ -21,6 +21,7 @@ namespace OverlayPoE2
             try { foreach (string l in File.ReadAllLines(P.Combine(Estado.Base, "arte", "fotos", "indice.txt"))) { var c = l.Split('\t'); if (c.Length == 3) r[c[0]] = new[] { long.Parse(c[1]), long.Parse(c[2]) }; } } catch (Exception e) { Registro.Error(e); }
             indice = r;
         }
+        public static void Soltar() { listas.Clear(); indice = null; }
         public static ImageSource Dar(string clave)
         {
             if (string.IsNullOrEmpty(clave)) return null; if (indice == null) Abrir(); ImageSource i; if (listas.TryGetValue(clave, out i)) return i; long[] p; if (!indice.TryGetValue(clave, out p)) return listas[clave] = null;
@@ -29,7 +30,7 @@ namespace OverlayPoE2
                 var b = new byte[p[1]]; using (var f = File.OpenRead(archivo)) { f.Position = p[0]; int n = 0, k; while (n < b.Length && (k = f.Read(b, n, b.Length - n)) > 0) n += k; }
                 var m = new BitmapImage(); m.BeginInit(); m.CacheOption = BitmapCacheOption.OnLoad; m.StreamSource = new MemoryStream(b); m.EndInit(); m.Freeze(); i = m;
             }
-            catch (Exception e) { Registro.Error(e); }
+            catch (Exception e) { Registro.Error(e); return null; } // puede ser pasajero: se vuelve a intentar
             return listas[clave] = i;
         }
         public static ImageSource DeItem(J i) { return (i["u"].Nulo ? null : Dar("u:" + i["u"].S)) ?? Dar("b:" + i["b"].S); }
@@ -72,7 +73,7 @@ namespace OverlayPoE2
         {
             var p = pedidos.Where(y => y != null).ToArray(); if (p.Length == 0) return x;
             var t = new ToolTip { Padding = new Thickness(0), Background = Brushes.Transparent, BorderThickness = new Thickness(0) }; int turno = 0;
-            t.Opened += async (o, a) => { int k = ++turno; t.Content = Ui.Caja(Ui.T("Buscando…", 14, Ui.Suave), Fondo, 12); try { var c = Ui.Pila(true); foreach (var y in p) { var d = await Traer(y.Dato); if (k != turno) return; c.Children.Add(Tarjeta(d["lines"].L, y).M(c.Children.Count == 0 ? 0 : 8)); } c.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity)); double tope = SystemParameters.WorkArea.Height - 16; if (c.DesiredSize.Height > tope) c.LayoutTransform = new ScaleTransform(tope / c.DesiredSize.Height, tope / c.DesiredSize.Height); t.Content = c; } catch (Exception m) { Registro.Error(m); if (k == turno) t.Content = Ui.Caja(Ui.T("PoB no tiene la ficha de esto", 14, Ui.Suave), Fondo, 12); } };
+            t.Opened += async (o, a) => { int k = ++turno; t.Content = Ui.Caja(Ui.T(e.Motor.Dormido ? "Abriendo el motor de cálculo, tarda unos segundos…" : "Buscando…", 14, Ui.Suave), Fondo, 12); try { var c = Ui.Pila(true); foreach (var y in p) { var d = await Traer(y.Dato); if (k != turno) return; c.Children.Add(Tarjeta(d["lines"].L, y).M(c.Children.Count == 0 ? 0 : 8)); } c.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity)); double tope = SystemParameters.WorkArea.Height - 16; if (c.DesiredSize.Height > tope) c.LayoutTransform = new ScaleTransform(tope / c.DesiredSize.Height, tope / c.DesiredSize.Height); t.Content = c; } catch (Exception m) { Registro.Error(m); if (k == turno) t.Content = Ui.Caja(Ui.T("PoB no tiene la ficha de esto", 14, Ui.Suave), Fondo, 12); } };
             t.Closed += (o, a) => turno++; x.ToolTip = t; ToolTipService.SetInitialShowDelay(x, 180); ToolTipService.SetShowDuration(x, 120000); ToolTipService.SetBetweenShowDelay(x, 60); ToolTipService.SetPlacement(x, System.Windows.Controls.Primitives.PlacementMode.Right); return x;
         }
         static readonly Brush Fondo = Ui.C("#170E11");

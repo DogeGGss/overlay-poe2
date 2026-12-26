@@ -50,10 +50,42 @@ static class Pruebas
         ThreadPool.QueueUserWorkItem(_ => { using (var w = new WebClient()) { try { w.DownloadString(q["redirect_uri"] + "/favicon.ico"); } catch { } if (ataque) try { w.DownloadString(v + "code=MALO&state=otro"); } catch { } try { w.DownloadString(v + (acepta ? "code=COD" : "error=access_denied") + "&state=" + q["state"]); } catch { } } });
     }
 
+    // Texto con las claves ordenadas, para comparar respuestas
+    static string Plano(J j) { var v = typeof(J).GetField("v", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(j); return Plano(v); }
+    static bool sinOrden; static string Plano(object v) { var d = v as Dictionary<string, object>; if (d != null) return "{" + string.Join(",", d.OrderBy(x => x.Key, StringComparer.Ordinal).Select(x => x.Key + ":" + Plano(x.Value)).ToArray()) + "}"; var l = v as object[]; if (l != null) return "[" + string.Join(",", (sinOrden ? l.Select(Plano).OrderBy(x => x, StringComparer.Ordinal) : l.Select(Plano)).ToArray()) + "]"; return Convert.ToString(v, System.Globalization.CultureInfo.InvariantCulture); }
+    static string Difiere(string a, string b) { int i = 0; while (i < a.Length && i < b.Length && a[i] == b[i]) i++; return " en " + i + ": " + a.Substring(Math.Max(0, i - 80), Math.Min(160, a.Length - Math.Max(0, i - 80))) + " ||| " + b.Substring(Math.Max(0, i - 20), Math.Min(100, b.Length - Math.Max(0, i - 20))); }
+
+    /// <summary>El motor en su proceso: se cierra, vuelve y queda igual. Va aparte para correr en paralelo con el resto.</summary>
+    static int ProbarMotor(bool deCuenta, string datos, string bas, string xmlA, string xmlB)
+    {
+        Func<Estado> nuevo = () => new Estado(new CuentaGGG("http://localhost:1", "http://localhost:1", Path.Combine(datos, "acceso.bin"))); string pob = Path.Combine(datos, "mio.xml"); File.WriteAllText(pob, xmlA); File.WriteAllText(Path.Combine(datos, "meta.xml"), xmlB); File.WriteAllText(Path.Combine(datos, deCuenta ? "actual.json" : "actual.xml"), deCuenta ? Personaje : xmlA); new Config { ArchivoPob = pob }.Guardar();
+        var e = nuevo(); e.Iniciar(false).Wait(); V("inicio con datos guardados", e.Listo && !e.AvisoMalo && e.Motor.Aperturas == 1, e.Aviso);
+        // --- motor aparte: se cierra, vuelve y queda igual
+        Func<J, string> txt = j => Plano(j); Func<string> arbol = () => { sinOrden = true; try { return Plano(e.Motor.Pedir("treeState").Result); } finally { sinOrden = false; } }; // PoB no lista las pasivas siempre en el mismo orden
+        Func<string, string, J> pide = (ac, da) => e.Motor.Pedir(ac, da).Result; Func<bool> espera = () => { for (int i = 0; i < 100 && !e.Motor.Dormido; i++) Thread.Sleep(50); return e.Motor.Dormido; };
+        foreach (var caso in new[] { "como quedó", "con otra habilidad", "con pasivas probadas", "sin la configuración de la meta" })
+        {
+            if (caso == "con otra habilidad") e.Elegir("skill", "Ice Strike").Wait(); if (caso == "sin la configuración de la meta") e.Elegir("config", "0").Wait();
+            if (caso == "con pasivas probadas") { int quitar = pide("treeState", "")["cur"]["alloc"].L.Select(x => x.L[0].I).Where(x => x > 0).DefaultIfEmpty(0).Last(); e.ProbarArbol("treeClick", "{\"side\":\"cur\",\"id\":" + quitar + "}").Wait(); V("se probó una pasiva", quitar > 0 && !e.AvisoMalo, e.Aviso + " " + quitar); }
+            string f1 = txt(pide("snapshot", "")), a1 = arbol(), i1 = txt(pide("item", File.ReadAllText(Path.Combine(bas, "ejemplos", "item.txt")))), d1 = txt(pide("detail", "FireResist")); int viejo = e.Motor.Proceso; e.Motor.Dormir(); bool se = espera(); bool muerto = false; try { using (var p = System.Diagnostics.Process.GetProcessById(viejo)) muerto = p.WaitForExit(3000); } catch (ArgumentException) { muerto = true; }
+            var reloj = System.Diagnostics.Stopwatch.StartNew(); string f2 = txt(pide("snapshot", "")); long ms = reloj.ElapsedMilliseconds; string a2 = arbol(), i2 = txt(pide("item", File.ReadAllText(Path.Combine(bas, "ejemplos", "item.txt")))), d2 = txt(pide("detail", "FireResist"));
+            V("motor cerrado y reabierto, " + caso + ": igual", se && muerto && f1 == f2 && a1 == a2 && i1 == i2 && d1 == d2, ms + " ms" + (f1 == f2 ? "" : " foto" + Difiere(f1, f2)) + (a1 == a2 ? "" : " árbol" + Difiere(a1, a2)) + (i1 == i2 ? "" : " ítem" + Difiere(i1, i2)) + (d1 == d2 ? "" : " detalle" + Difiere(d1, d2)));
+        }
+        e.ProbarArbol("treeReset", "").Wait(); e.Elegir("config", "1").Wait(); using (var p = System.Diagnostics.Process.GetProcessById(e.Motor.Proceso)) { p.Kill(); p.WaitForExit(); } e.Elegir("skill", "").Wait(); V("si el motor se corta, se recupera solo", !e.AvisoMalo && e.Foto["hasCur"].B && e.Foto["hasGoal"].B, e.Aviso);
+        e.Motor.Dormir(); espera(); e.Actualizar().Wait(); V("actualizar con el motor cerrado", !e.AvisoMalo && e.Foto["cur"]["level"].I == 62, e.Aviso); e.Motor.Dormir(); espera(); string mal2 = Error(() => e.Motor.Pedir("currentChar", "{}")); V("un personaje roto con el motor cerrado no pierde el que estaba", mal2.StartsWith("GGG no devolvió") && pide("snapshot", "")["cur"]["level"].I == 62, mal2);
+        Motor.Reposo = 1; pide("snapshot", ""); V("se cierra solo sin uso", espera()); Motor.Reposo = 120;
+        // --- abrir con la última foto, sin motor
+        e.Penalizar("-50").Wait(); string ff = txt(e.Foto); var e3 = nuevo(); e3.Iniciar(false).Wait(); V("al abrir muestra los últimos números sin abrir el motor", e3.Listo && !e3.AvisoMalo && e3.Motor.Aperturas == 0 && txt(e3.Foto) == ff, e3.Aviso + " " + e3.Motor.Aperturas); V("y al pedir algo, el motor carga lo mismo", txt(e3.Motor.Pedir("snapshot").Result) == ff && e3.Motor.Aperturas == 1); e3.Motor.Cerrar();
+        var cf = Config.Leer(); cf.Penalizacion = "-30"; cf.Guardar(); var e4 = nuevo(); e4.Iniciar(false).Wait(); V("si algo cambió, vuelve a calcular", e4.Motor.Aperturas == 1 && e4.Foto["penalty"].D == -30, e4.Aviso); int ultimo = e4.Motor.Proceso; e4.Motor.Cerrar(); Thread.Sleep(500); bool queda = true; try { using (var p = System.Diagnostics.Process.GetProcessById(ultimo)) queda = !p.HasExited; } catch (ArgumentException) { queda = false; } V("al salir no queda el motor abierto", !queda);
+        e.Motor.Cerrar(); foreach (var x in new[] { e3, e4 }) if (x.Log != null) x.Log.Parar();
+        Console.WriteLine("TOTAL motor " + (deCuenta ? "(cuenta) " : "") +  + bien + " bien, " + mal + " mal"); return mal;
+    }
+
     static int Main(string[] a)
     {
         Environment.SetEnvironmentVariable("OVERLAY_DATOS", a[0]); string datos = a[0]; if (Directory.Exists(datos)) foreach (var f in Directory.GetFiles(datos)) File.Delete(f);
         string bas = AppDomain.CurrentDomain.BaseDirectory; Personaje = File.ReadAllText(Path.Combine(bas, "pruebas", "personaje.json")); string xmlA = File.ReadAllText(Path.Combine(bas, "ejemplos", "actual.xml")), xmlB = File.ReadAllText(Path.Combine(bas, "ejemplos", "meta.xml"));
+        if (a.Length > 1 && a[1].StartsWith("motor")) return ProbarMotor(a[1] == "motor-cuenta", datos, bas, xmlA, xmlB);
         Servidor(); const string web = "http://localhost:49555"; Func<CuentaGGG> cuenta = () => new CuentaGGG(web, web, Path.Combine(datos, "acceso.bin"));
 
         // --- cuenta
@@ -105,6 +137,8 @@ static class Pruebas
         string an = Estado.Anonimo("{\"id\":\"abc123\",\"name\":\"\\u00d1and\u00fa\",\"league\":\"Liga de Pepe\",\"equipment\":[{\"id\":\"zz9\",\"name\":\"Mist Coat\",\"explicitMods\":[\"+31% to Cold Resistance\"]}]}", "Ñandú"); V("diagnóstico anónimo", !an.Contains("abc123") && !an.Contains("zz9") && !an.Contains("Pepe") && !an.Contains("and\\u") && !an.Contains("and\u00fa") && an.Contains("PERSONAJE") && an.Contains("Mist Coat") && an.Contains("+31%"), an);
         string d = e.Diagnostico(); V("diagnóstico sin datos privados", !d.Contains("Prueba") && !d.Contains(ultimoAcceso + "\"") && !d.Contains("R1") && !d.Contains(Environment.UserName), "");
         var e2 = new Estado(cuenta()); V("ajustes guardados", e2.Config.Personaje == "Prueba" && e2.Config.Penalizacion == "-60");
+
+        e.Motor.Cerrar();
         if (e.Log != null) e.Log.Parar(); Console.WriteLine("TOTAL " + bien + " bien, " + mal + " mal"); return mal;
     }
 }

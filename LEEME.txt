@@ -17,6 +17,11 @@ TECLAS (se cambian en Ajustes)
 - Ctrl+F8  probar el ítem copiado (antes, Ctrl+C sobre el ítem)
 - Ctrl+F9  mostrar u ocultar el mini overlay
 
+Para que gaste lo mínimo mientras juegas, toca "Modo juego": queda solo el mini overlay y se cierra todo lo demás.
+Vuelve a la ventana con el botón Abrir del mini, con Ctrl+F6 o abriendo la app otra vez.
+El motor de cálculo se cierra solo a los 2 minutos de dejar la app a un lado. Cuando hace falta se abre de nuevo y tarda unos segundos.
+Si miras los procesos de Windows, el segundo OverlayPoE2.exe es ese motor.
+
 QUÉ PROBAR, EN ORDEN
 1. Ver un ejemplo.
 2. Cargar tu build a seguir con un código o un enlace. Si trae varias etapas, eliges cuál seguir.

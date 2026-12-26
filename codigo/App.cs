@@ -10,7 +10,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
 [assembly: System.Reflection.AssemblyTitle("Overlay PoE 2")]
-[assembly: System.Reflection.AssemblyVersion("0.6.0.0")]
+[assembly: System.Reflection.AssemblyVersion("0.7.0.0")]
 
 namespace OverlayPoE2
 {
@@ -19,9 +19,15 @@ namespace OverlayPoE2
         [STAThread]
         public static void Main(string[] args)
         {
+            if (args.Length == 4 && args[0] == "--motor") { Environment.ExitCode = Motor.Atender(args[1], args[2], args[3]); return; }
+            Abrir(args);
+        }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)] // el proceso del motor no carga nada de la interfaz
+        static void Abrir(string[] args)
+        {
             if (args.Length == 3 && (args[0] == "--instalar" || args[0] == "--volver")) { int pid; Environment.ExitCode = int.TryParse(args[1], out pid) ? Actualizador.Ayudante(args[0], pid, args[2]) : 1; return; }
             int c = Array.IndexOf(args, "--captura"); bool primera; var unica = new Mutex(true, "OverlayPoE2-unica", out primera);
-            if (!primera && c < 0) { MessageBox.Show("La app ya está abierta. Búscala en la barra de tareas.", "Overlay PoE 2"); return; }
+            var llamar = new EventWaitHandle(false, EventResetMode.AutoReset, "OverlayPoE2-mostrar"); if (!primera && c < 0) { llamar.Set(); return; } // ya está abierta: que se muestre
             try
             {
                 var app = new Application { ShutdownMode = ShutdownMode.OnMainWindowClose };
@@ -29,6 +35,7 @@ namespace OverlayPoE2
                 app.DispatcherUnhandledException += (o, x) => { Registro.Error(x.Exception); x.Handled = true; if (c >= 0) { Console.Error.WriteLine(x.Exception); app.Shutdown(1); } else MessageBox.Show("Algo falló: " + x.Exception.Message + "\n\nEn Ajustes puedes guardar un diagnóstico.", "Overlay PoE 2"); };
                 var corte = new Actualizador(Estado.Base); if (corte.Cortada && c < 0) { corte.Lanzar("--volver"); return; } // se apagó la PC a mitad de una actualización
                 var e = new Estado(); var v = new Ventana(e); app.MainWindow = v;
+                if (c < 0) ThreadPool.RegisterWaitForSingleObject(llamar, (o, t) => app.Dispatcher.BeginInvoke(new Action(v.Mostrar)), null, -1, false);
                 if (c >= 0) { v.ShowActivated = false; v.WindowStartupLocation = WindowStartupLocation.Manual; v.Left = -5000; v.Top = 0; }
                 v.Loaded += async (o, a) => { await e.Iniciar(c >= 0 && Array.IndexOf(args, "--datos") < 0); if (c < 0) await Novedades(e, args); if (c >= 0) { try { await Capturar(e, v, args[c + 1]); } catch (Exception x) { File.WriteAllText(Path.Combine(args[c + 1], "error.txt"), x.ToString()); } app.Shutdown(); } };
                 app.Run(v);
@@ -61,6 +68,12 @@ namespace OverlayPoE2
             string arma = Path.Combine(Estado.Base, "pruebas", "arma.txt"); if (File.Exists(arma)) { v.Ir("Ítem copiado"); await e.Evaluar(File.ReadAllText(arma)); await Task.Delay(200); Foto(v, Path.Combine(carpeta, "item-arma.png")); }
             await FotosNuevas(e, v, carpeta);
             v.VerMini(true); v.Mini.Left = -5000; await Task.Delay(300); Foto(v.Mini, Path.Combine(carpeta, "mini.png")); v.Mini.VerItem = true; await e.Evaluar(File.ReadAllText(Path.Combine(Estado.Base, "ejemplos", "item.txt"))); await Task.Delay(300); Foto(v.Mini, Path.Combine(carpeta, "mini-item.png"));
+            // Modo juego: queda solo el mini, y al volver está todo como antes
+            var l = new System.Collections.Generic.List<string>(); Action<string, bool> ver = (t, b) => l.Add((b ? "ok " : "FALLA ") + t); Func<Task> cerrado = async () => { for (int i = 0; i < 100 && !e.Motor.Dormido; i++) await Task.Delay(50); };
+            v.Mini.VerItem = false; v.Ir("Equipo"); v.ModoJuego(); await cerrado(); await Task.Delay(300); ver("modo juego deja solo el mini", !v.IsVisible && v.Mini.IsVisible && v.EnJuego && v.Arbol == null && e.Motor.Dormido);
+            int va = e.Version; await e.Evaluar(File.ReadAllText(Path.Combine(Estado.Base, "ejemplos", "item.txt"))); ver("en modo juego se prueba un ítem", e.Item != null && !e.AvisoMalo && !v.IsVisible); await e.Elegir("skill", "Ice Strike"); ver("en modo juego se calcula sin mostrar la ventana", e.Version > va && !v.IsVisible); Foto(v.Mini, Path.Combine(carpeta, "mini-juego.png"));
+            v.Mostrar(); await Task.Delay(300); ver("volver del modo juego", v.IsVisible && !v.EnJuego && v.Actual == "Equipo"); Foto(v, Path.Combine(carpeta, "vuelta.png")); e.Motor.Dormir(); await cerrado(); v.Ir("Estadísticas"); await Task.Delay(300); ver("mirar los números no abre el motor", e.Motor.Dormido); Foto(v, Path.Combine(carpeta, "motor-cerrado.png"));
+            v.Elegir("Life"); var fin = DateTime.Now.AddSeconds(20); while (v.Midiendo && DateTime.Now < fin) await Task.Delay(50); ver("elegir un número lo abre", !e.Motor.Dormido); v.Ir("Pasivas"); await v.Arbol.Carga; ver("el árbol vuelve a cargar", v.Arbol.L.Nodos.Count > 1000); v.Ir("Ajustes"); await Task.Delay(200); Foto(v, Path.Combine(carpeta, "ajustes.png")); File.AppendAllText(Path.Combine(carpeta, "tiempos.txt"), "\n" + string.Join("\n", l.ToArray()) + "\n");
         }
         static System.Collections.Generic.IEnumerable<FrameworkElement> Todos(DependencyObject d) { for (int i = 0; i < VisualTreeHelper.GetChildrenCount(d); i++) { var h = VisualTreeHelper.GetChild(d, i); var f = h as FrameworkElement; if (f != null) yield return f; foreach (var x in Todos(h)) yield return x; } }
         /// <summary>Fichas al pasar el mouse, etapas de la build y metas guardadas.</summary>

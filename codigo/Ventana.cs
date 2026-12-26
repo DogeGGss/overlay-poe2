@@ -35,7 +35,8 @@ namespace OverlayPoE2
             e.Cambio += Pintar; SizeChanged += (s, a) => { if (a.WidthChanged && e.Config.Metas.Count > 1 && cabeceraChica != ActualWidth < 1270) Cabecera(); };
             var reloj = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) }; reloj.Tick += (s, a) => Boton(); reloj.Start();
             SourceInitialized += (s, a) => { HwndSource.FromHwnd(new WindowInteropHelper(this).Handle).AddHook(Mensaje); Teclas(); };
-            Closed += (s, a) => { reloj.Stop(); for (int i = 1; i < 5; i++) UnregisterHotKey(new WindowInteropHelper(this).Handle, i); if (permiso != null) permiso.Cancel(); if (e.Log != null) e.Log.Parar(); if (Mini != null) Mini.Close(); };
+            Closed += (s, a) => { reloj.Stop(); for (int i = 1; i < 5; i++) UnregisterHotKey(new WindowInteropHelper(this).Handle, i); if (permiso != null) permiso.Cancel(); if (e.Log != null) e.Log.Parar(); if (Mini != null) Mini.Close(); if (e.Motor != null) e.Motor.Cerrar(); };
+            Activated += (s, a) => { if (e.Motor != null) e.Motor.AlFrente = true; }; Deactivated += (s, a) => { if (e.Motor != null) e.Motor.AlFrente = false; };
             Pintar();
         }
 
@@ -60,7 +61,26 @@ namespace OverlayPoE2
             else if (id == 3) { VerMini(true); Mini.VerItem = true; await e.Evaluar(Portapapeles()); }
             else if (id == 4) VerMini(Mini == null || !Mini.IsVisible);
         }
-        void Mostrar() { Show(); if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal; Activate(); }
+
+        // ---------------------------------------------------------------- modo juego
+        [DllImport("kernel32")] static extern IntPtr GetCurrentProcess();
+        [DllImport("kernel32")] static extern bool SetProcessWorkingSetSize(IntPtr p, IntPtr min, IntPtr max);
+        public bool EnJuego;
+        /// <summary>Deja solo el mini overlay: esconde la ventana, suelta todo lo que dibuja y cierra el motor. Las teclas siguen andando.</summary>
+        public void ModoJuego()
+        {
+            if (EnJuego) return; EnJuego = true; turnoDetalle++; VerMini(true); Hide();
+            contenido.Child = numeros.Child = cabecera.Child = pestanas.Child = novedad.Child = null; actualizar = null; aviso = avisoVersion = null; Arbol = null; e.ArbolEstado = null; pintada = -1; fichas = null;
+            Fotos.Soltar(); Hojas.Soltar(); RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly; // el mini casi no cambia: no hace falta ocupar la placa de video
+            if (e.Motor != null) { e.Motor.Juego = true; e.Motor.Dormir(); }
+            Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(Limpiar));
+        }
+        static void Limpiar()
+        {
+            System.Runtime.GCSettings.LargeObjectHeapCompactionMode = System.Runtime.GCLargeObjectHeapCompactionMode.CompactOnce;
+            GC.Collect(); GC.WaitForPendingFinalizers(); GC.Collect(); SetProcessWorkingSetSize(GetCurrentProcess(), (IntPtr)(-1), (IntPtr)(-1));
+        }
+        public void Mostrar() { if (EnJuego) { EnJuego = false; RenderOptions.ProcessRenderMode = RenderMode.Default; if (e.Motor != null) e.Motor.Juego = false; Pintar(); } Show(); if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal; Activate(); }
         public void VerMini(bool ver) { if (Mini == null) { if (!ver) return; Mini = new Mini(e, Mostrar); } if (ver) { Mini.Topmost = false; Mini.Topmost = true; Mini.Show(); } else Mini.Hide(); }
         static string Portapapeles() { for (int i = 0; i < 5; i++) try { return Clipboard.ContainsText() ? Clipboard.GetText() : ""; } catch (COMException) { Thread.Sleep(40); } return ""; }
 
@@ -68,6 +88,7 @@ namespace OverlayPoE2
         public void Ir(string p) { Actual = p; Pintar(); }
         void Pintar()
         {
+            if (EnJuego) return;
             if (e.Foto == null && e.Listo && !e.Ocupado && Actual != "Ajustes") Actual = "Cargar";
             Novedad(); Cabecera(); Pestanas_(); if (Actual == "Ajustes" && avisoVersion != null) avisoVersion.Text = e.AvisoVersion;
             bool foto = pintada != e.Version; if (foto) Numeros();
@@ -96,7 +117,7 @@ namespace OverlayPoE2
             if (f["loadouts"].L.Count > 1) der.Children.Add(Lista("Etapa de la meta", f["loadouts"].L.Select(x => x.S).ToList(), f["loadout"].I - 1, i => { var _ = e.ElegirEtapa("loadout", (i + 1).ToString()); }, chica ? 98 : 170));
             if (e.Config.Metas.Count > 1 && !e.Ejemplo) { var ms = e.Config.Metas.Select(x => x.Nombre).ToList(); der.Children.Insert(0, Lista("Meta guardada", ms, ms.IndexOf(e.Config.MetaEnUso), i => { var _ = e.UsarMeta(ms[i]); }, chica ? 98 : 160)); }
             if (f["skills"].L.Count > 0) { var h = f["skills"].L.Select(x => x.S).ToList(); der.Children.Add(Lista("Habilidad", h, h.IndexOf(f["skill"].S), i => { var _ = e.Elegir("skill", h[i]); }, chica ? 132 : 190)); }
-            var mini = Ui.B("Mini overlay", () => VerMini(Mini == null || !Mini.IsVisible)); mini.VerticalAlignment = VerticalAlignment.Bottom; der.Children.Add(mini.M(10));
+            var mini = Ui.B("Modo juego", ModoJuego); mini.ToolTip = "Deja solo el mini overlay sobre el juego y libera la memoria. Vuelve con doble clic en el mini o con " + e.Config.TeclaVentana; mini.VerticalAlignment = VerticalAlignment.Bottom; der.Children.Add(mini.M(10));
             actualizar = Ui.B("Actualizar", () => { var _ = e.Actualizar(); }, true); actualizar.MinWidth = 124; actualizar.VerticalAlignment = VerticalAlignment.Bottom; der.Children.Add(actualizar.M(10)); Boton();
             var dib = Ui.Arte("cabecera"); var cen = dib == null ? null : new Border { Margin = new Thickness(20, -13, 16, -13), ClipToBounds = true, Child = new Image { Source = dib, Stretch = Stretch.UniformToFill, MaxWidth = 472, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center } };
             if (chica) { Func<string, J, Brush, UIElement> quien = (r, b, c) => Ui.Pila(false, Ui.T(r, 12, Ui.Suave), Ui.T(Quien(b), 17, c, Ui.Titulo, true)).M(0, 0, 10); cabecera.Child = Ui.Cols(50, -1, -1, 0).Mas(Ui.Icono("logo", 40, Ui.Meta), quien("Tu personaje", f["cur"], Ui.Texto).En(1), quien("Meta", f["goal"], Ui.Meta).En(2), der.En(3)); ((FrameworkElement)cabecera.Child).ToolTip = Quien(f["cur"]) + "  /  " + Quien(f["goal"]); return; }
@@ -122,7 +143,7 @@ namespace OverlayPoE2
                 double sobra = v["over"].D;
                 var abajo = Ui.Cols(-1, 0).Mas(Ui.T(m.Nulo || a.Nulo ? "" : "Meta " + Ui.TextoRes(m) + (m["over"].D > 0 ? " (+" + Ui.F(m["over"].D) + " de sobra)" : ""), 13, Ui.Meta), Ui.T(sobra > 0 ? "Sobran " + Ui.F(sobra) : "", 13, Ui.Suave).En(1));
                 var b = new Button { Content = Ui.Pila(false, arriba, grande.M(0, 1, 0, 5), inm ? null : Ui.Barra(v["val"].D, v["max"].D, a.Nulo || m.Nulo ? (double?)null : m["val"].D, c), abajo.M(0, 8, 0, 0)), Background = Ui.Panel, HorizontalContentAlignment = HorizontalAlignment.Stretch, Padding = new Thickness(15, 11, 15, 11), FontWeight = FontWeights.Normal, ToolTip = "Ver de dónde sale" };
-                b.Click += (s, x) => { Detalle = id; pintadaPestana = ""; Ir("Estadísticas"); }; res.Children.Add(b.M(n == 0 ? 0 : 6, 0, n == 3 ? 0 : 6, 0).En(n++));
+                b.Click += (s, x) => { Detalle = id; abrirDetalle = true; pintadaPestana = ""; Ir("Estadísticas"); }; res.Children.Add(b.M(n == 0 ? 0 : 6, 0, n == 3 ? 0 : 6, 0).En(n++));
             }
             var lista = new List<J> { Ui.Dano(f) }; foreach (string s in new[] { "TotalEHP", "Life", "EnergyShield", "Mana", "Spirit" }) lista.Add(Ui.Stat(f, s)); lista = lista.Where(x => !x.Nulo).ToList();
             var ico = new Dictionary<string, string> { { "TotalEHP", "stat_aguante" }, { "Life", "stat_vida" }, { "EnergyShield", "stat_escudo" }, { "Mana", "stat_mana" }, { "Spirit", "stat_espiritu" } };
@@ -194,7 +215,8 @@ namespace OverlayPoE2
             var izq = new StackPanel(); var der = new StackPanel(); var lista = new Grid(); lista.ColumnDefinitions.Add(new ColumnDefinition()); lista.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0) }); lista.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0) }); lista.Mas(izq, der.En(2)); int columnas = 0;
             Action<double> acomodar = ancho => { int n = ancho >= 960 ? 2 : 1; if (n == columnas) return; columnas = n; izq.Children.Clear(); der.Children.Clear(); int a = 0, b = 0; for (int i = 0; i < tarjetas.Count; i++) if (n == 1 || a <= b) { izq.Children.Add(tarjetas[i]); a += altos[i]; } else { der.Children.Add(tarjetas[i]); b += altos[i]; } lista.ColumnDefinitions[1].Width = new GridLength(n == 2 ? 12 : 0); lista.ColumnDefinitions[2].Width = n == 2 ? new GridLength(1, GridUnitType.Star) : new GridLength(0); };
             acomodar(Math.Max(0, ActualWidth - 460)); var rueda = Ui.Rodar(lista.M(0, 0, 8)); rueda.SizeChanged += (o, a) => acomodar(a.NewSize.Width - 20);
-            var sel = f["stats"].L.FirstOrDefault(x => x["stat"].S == Detalle); if (sel == null) sel = f["stats"].L.FirstOrDefault(); if (sel != null) VerDetalle(det, sel["id"].S);
+            var sel = f["stats"].L.FirstOrDefault(x => x["stat"].S == Detalle); if (sel == null) sel = f["stats"].L.FirstOrDefault(); if (sel != null && e.Motor.Dormido && !abrirDetalle) { var ver = Ui.B("Ver de dónde sale", () => VerDetalle(det, sel["id"].S)); ver.HorizontalAlignment = HorizontalAlignment.Left; det.Child = Ui.Pila(false, Ui.T(sel["label"].S, 18, Ui.Texto, Ui.Titulo, true), Ui.Parrafo("Elige un número para ver de dónde sale. El motor de cálculo está cerrado para ahorrar memoria: la primera vez tarda unos segundos.", 14).M(0, 6, 8, 12), ver); }
+            else if (sel != null) VerDetalle(det, sel["id"].S); abrirDetalle = false;
             return Ui.Cols(-1, 392).Mas(rueda, det.M(8).En(1));
         }
         static Grid Fila(string n, string a, string m, string d, string p, Brush c, bool titulo)
@@ -203,10 +225,11 @@ namespace OverlayPoE2
             return g.Mas(Ui.T(n, titulo ? 16.5 : 14, titulo ? Ui.Texto : Ui.Suave, titulo ? Ui.Titulo : null, titulo), Ui.T(a, t, titulo ? Ui.Suave : Ui.Texto, fn, !titulo).Derecha().En(1), Ui.T(m, t, titulo ? Ui.Suave : Ui.Meta, fn).Derecha().En(2), Ui.T(d, t, c, fn).Derecha().En(3), Ui.T(p, 13, c, fn).Derecha().En(4));
         }
         /// <summary>Todo lo que influye en un número. Primero la lista, y enseguida cuánto aporta cada cosa, medido quitándola.</summary>
-        public bool Midiendo; internal void Elegir(string stat) { Detalle = stat; Contenido(); }
+        public bool Midiendo; bool abrirDetalle; internal void Elegir(string stat) { Detalle = stat; abrirDetalle = true; Contenido(); }
         async void VerDetalle(Border det, string id)
         {
             int t = ++turnoDetalle; Midiendo = true; bool hc = e.Foto["hasCur"].B, hg = e.Foto["hasGoal"].B, meta = hg && (detalleMeta || !hc); string lado = meta ? "goal" : "cur", pide = "{\"id\":\"" + id + "\",\"side\":\"" + lado + "\"}";
+            if (e.Motor.Dormido) det.Child = Ui.Parrafo("Abriendo el motor de cálculo, tarda unos segundos…", 14);
             try
             {
                 J d = await e.Motor.Pedir("detail", id); if (t != turnoDetalle) return; J fa = await e.Motor.Pedir("factors", pide); if (t != turnoDetalle) return;
@@ -596,7 +619,9 @@ namespace OverlayPoE2
                 s.Children.Add(Ui.Cols(300, 170).Mas(Ui.T(n, 14), t.En(1)).M(0, 4));
             };
             tecla("Mostrar u ocultar la ventana", c.TeclaVentana, x => c.TeclaVentana = x); tecla("Actualizar", c.TeclaActualizar, x => c.TeclaActualizar = x); tecla("Probar el ítem copiado", c.TeclaItem, x => c.TeclaItem = x); tecla("Mostrar u ocultar el mini overlay", c.TeclaMini, x => c.TeclaMini = x);
+            var mo = Ui.B("Mostrar u ocultar el mini overlay", () => VerMini(Mini == null || !Mini.IsVisible)); mo.HorizontalAlignment = HorizontalAlignment.Left; s.Children.Add(mo.M(0, 6, 0, 0));
             if (fallaTeclas != "") s.Children.Add(Ui.Parrafo(fallaTeclas, 14, Ui.Malo).M(0, 6));
+            tit("Memoria"); s.Children.Add(Ui.Parrafo("El motor de cálculo se cierra solo a los 2 minutos de dejar la app a un lado y se abre cuando hace falta. El modo juego lo cierra enseguida y deja solo el mini overlay.", 13.5));
             tit("Registro del juego"); s.Children.Add(Ui.Parrafo(c.Log == "" ? "No encontré Client.txt. Está en la carpeta logs del juego. Sin él, solo se pierden los avisos de cuándo conviene actualizar." : c.Log, 14).M(0, 0, 0, 8));
             var lb = Ui.B("Elegir Client.txt", () => { string f = Archivo("Client.txt de PoE 2", "Client.txt|Client.txt|Texto (*.txt)|*.txt", ""); if (f == null) return; c.Log = f; c.Guardar(); e.AbrirLog(); Contenido(); }); lb.HorizontalAlignment = HorizontalAlignment.Left; s.Children.Add(lb);
             s.Children.Add(Ui.Parrafo("La app lee de ese archivo la zona, el nivel y las pasivas. Ignora el chat y no envía nada.", 13.5).M(0, 8));

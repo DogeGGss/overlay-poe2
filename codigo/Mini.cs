@@ -14,11 +14,11 @@ namespace OverlayPoE2
     {
         [DllImport("user32")] static extern int GetWindowLong(IntPtr h, int i);
         [DllImport("user32")] static extern int SetWindowLong(IntPtr h, int i, int v);
-        readonly Estado e; readonly StackPanel cuerpo = new StackPanel(); public bool VerItem;
+        readonly Estado e; readonly Action abrir; readonly StackPanel cuerpo = new StackPanel(); public bool VerItem;
 
-        public Mini(Estado estado, Action abrir)
+        public Mini(Estado estado, Action alAbrir)
         {
-            e = estado;
+            e = estado; abrir = alAbrir;
             WindowStyle = WindowStyle.None; AllowsTransparency = true; Background = Brushes.Transparent; Topmost = true; ShowInTaskbar = false; ShowActivated = false; ResizeMode = ResizeMode.NoResize;
             Title = "Mini overlay PoE 2"; Width = 372; SizeToContent = SizeToContent.Height; FontFamily = Ui.Cuerpo; Opacity = e.Config.Opacidad;
             Left = e.Config.MiniX; Top = e.Config.MiniY;
@@ -34,7 +34,7 @@ namespace OverlayPoE2
         {
             cuerpo.Children.Clear();
             var f = e.Foto; string aviso = e.Ocupado || e.AvisoMalo ? e.Aviso : e.Conviene != "" ? e.Conviene : e.Aviso;
-            cuerpo.Children.Add(Ui.Cols(-1, 0).Mas(Tira(aviso), Equis()));
+            cuerpo.Children.Add(Ui.Cols(-1, 0, 0, 0).Mas(Tira(aviso), Chico("Actualizar", "Traer tu personaje de hoy", () => { var _ = e.Actualizar(); }, e.Listo && !e.Ocupado).En(1), Chico("Abrir", "Volver a la ventana completa", abrir, true).En(2), Equis().En(3)));
             if (VerItem && (e.Item != null || e.ErrorItem != "")) { PintarItem(); return; }
             if (f == null) return;
             var res = Ui.Cols(-1, -1, -1, -1); int i = 0;
@@ -51,9 +51,10 @@ namespace OverlayPoE2
             if (golpe != null) Fila(golpe["label"].S, golpe, f);
         }
         TextBlock Tira(string s) { var t = Ui.T(s == "" ? "Overlay PoE 2" : s, 13, e.AvisoMalo && !e.Ocupado ? Ui.Malo : e.Conviene != "" ? Ui.Meta : Ui.Suave); t.TextWrapping = TextWrapping.Wrap; return t; }
+        UIElement Chico(string t, string ayuda, Action al, bool puede) { var b = Ui.B(t, al); b.FontSize = 12.5; b.Padding = new Thickness(8, 3, 8, 3); b.ToolTip = ayuda; b.IsEnabled = puede; return b.M(6); }
         UIElement Equis()
         {
-            var b = Ui.B("×", () => { if (VerItem) { VerItem = false; Pintar(); } else Hide(); }); b.Padding = new Thickness(8, 0, 8, 2); b.FontSize = 17; b.ToolTip = VerItem ? "Volver a los números" : "Ocultar"; return b.M(8).En(1);
+            var b = Ui.B("×", () => { if (VerItem) { VerItem = false; Pintar(); } else Hide(); }); b.Padding = new Thickness(8, 0, 8, 2); b.FontSize = 17; b.ToolTip = VerItem ? "Volver a los números" : "Ocultar. Vuelve con " + e.Config.TeclaMini; return b.M(6);
         }
         void Fila(string n, J x, J f)
         {

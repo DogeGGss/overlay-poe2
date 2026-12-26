@@ -51,7 +51,7 @@ namespace OverlayPoE2
             Ocupado = true; Aviso = mientras; AvisoMalo = false; Avisar();
             try { Aviso = await accion() ?? ""; }
             catch (Exception e) { AvisoMalo = true; Aviso = e is AvisoException || e is MotorError ? e.Message : "Algo falló: " + e.Message; if (!(e is AvisoException)) Registro.Error(e); }
-            Ocupado = false; Avisar();
+            GuardarFoto(); Ocupado = false; Avisar();
         }
         void Nueva(J foto) { Foto = foto; Mejoras = null; Extras.Clear(); ArbolEstado = null; Item = null; ErrorItem = ""; Version++; }
 
@@ -59,8 +59,10 @@ namespace OverlayPoE2
         {
             return Hacer("Iniciando el motor de Path of Building…", async () =>
             {
-                Motor = new Motor(Path.Combine(Base, "motor"));
-                await Motor.Iniciar(Path.Combine(Base, "motor", "puente.lua"));
+                Motor = new Motor(Path.Combine(Base, "motor")); var sc = SynchronizationContext.Current;
+                if (sc != null) Motor.Abriendo = () => { if (Listo) sc.Post(_ => { if (Ocupado) { Aviso = "Abriendo el motor de cálculo, tarda unos segundos…"; Avisar(); } }, null); };
+                if (!ejemplo) { var guardada = FotoGuardada(); if (guardada != null) { Nueva(guardada); Listo = true; AbrirLog(); return Config.UltimaActualizacion; } }
+                await Motor.Iniciar();
                 Listo = true;
                 if (ejemplo) return await CargarEjemplo();
                 AbrirLog();
@@ -72,6 +74,36 @@ namespace OverlayPoE2
                 if (fallo != null) throw new AvisoException(fallo + ". Cárgala otra vez");
                 return Foto == null ? "Carga tu personaje y la build a seguir" : Config.UltimaActualizacion;
             });
+        }
+
+        // ---- la última foto, para abrir sin encender el motor
+        /// <summary>Identifica de qué sale la foto: versión de la app, del puente, y todo lo cargado. Si algo cambia, se vuelve a calcular.</summary>
+        string Sello(string meta, string actual)
+        {
+            string puente = Path.Combine(Base, "motor", "puente.lua"); var t = string.Join("\n\n", new[] { Act.Actual, typeof(Estado).Assembly.GetName().Version.ToString(), File.ReadAllText(puente), Config.Penalizacion, Config.Etapa, meta ?? "-", actual ?? "-" });
+            using (var h = System.Security.Cryptography.SHA256.Create()) return Convert.ToBase64String(h.ComputeHash(System.Text.Encoding.UTF8.GetBytes(t)));
+        }
+        static string Texto(string archivo) { string f = Config.En(archivo); return File.Exists(f) ? File.ReadAllText(f) : null; }
+        J FotoGuardada()
+        {
+            try
+            {
+                string f = Config.En("ultima-foto.json"), meta = Texto("meta.xml"), xml = Texto("actual.xml"), json = Texto("actual.json"); if (!File.Exists(f) || meta == null && xml == null && json == null || xml != null && json != null) return null;
+                string s = File.ReadAllText(f); int i = s.IndexOf('\n'); if (i < 0 || s.Substring(0, i) != Sello(meta, xml ?? json)) return null; var foto = J.Parse(s.Substring(i + 1))["data"]; if (foto["hasCur"].B != (meta == null || xml != null || json != null) || foto["hasGoal"].B != (meta != null)) return null;
+                var o = new List<string[]>(); if (Config.Penalizacion != "") o.Add(new[] { "penalty", Config.Penalizacion }); if (meta != null) o.Add(new[] { "goal", meta }); if (xml != null) o.Add(new[] { "currentXml", xml }); if (json != null) o.Add(new[] { "currentChar", json });
+                if (meta != null && Config.Etapa != "") o.Add(new[] { "stage", Config.Etapa }); Motor.Recordar(o); return foto;
+            }
+            catch (Exception e) { Registro.Error(e); return null; }
+        }
+        void GuardarFoto()
+        {
+            string c = Motor == null ? "" : Motor.Cruda; if (c == "" || Foto == null) return; Motor.Cruda = "";
+            try
+            {
+                string meta = Texto("meta.xml"), actual = Texto("actual.json") ?? Texto("actual.xml");
+                if (!Ejemplo && Motor.Tiene(meta, actual)) File.WriteAllText(Config.En("ultima-foto.json"), Sello(meta, actual) + "\n" + c);
+            }
+            catch (Exception e) { Registro.Error(e); }
         }
         async Task<string> CargarEjemplo()
         {
