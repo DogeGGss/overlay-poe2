@@ -115,18 +115,32 @@ namespace OverlayPoE2
                     ultima = DateTime.UtcNow;
                     dato = await Cuenta.Personaje(Config.Personaje); accion = "currentChar"; guardado = "actual.json"; otro = "actual.xml";
                 }
+                else if (Config.Origen == "codigo") throw new AvisoException("Este personaje vino de un código. Para actualizarlo, pega uno nuevo en Cargar");
                 else
                 {
                     if (Config.ArchivoPob == "") throw new AvisoException("Elige en Cargar el archivo de tu personaje");
                     if (!File.Exists(Config.ArchivoPob)) throw new AvisoException("Ya no existe el archivo " + Path.GetFileName(Config.ArchivoPob));
                     dato = File.ReadAllText(Config.ArchivoPob); accion = "currentXml"; guardado = "actual.xml"; otro = "actual.json";
                 }
-                await Motor.Pedir(accion, dato);
-                File.WriteAllText(Config.En(guardado), dato); File.Delete(Config.En(otro));
-                await SalirDelEjemplo("cur"); Nueva(await Motor.Pedir("snapshot"));
-                if (Log != null) Log.Pasivas = 0;
-                Config.UltimaActualizacion = "Actualizado el " + DateTime.Now.ToString("d/M 'a las' HH:mm"); Config.Guardar();
-                return Config.UltimaActualizacion;
+                return await PonerPersonaje(accion, dato, guardado, otro);
+            });
+        }
+        async Task<string> PonerPersonaje(string accion, string dato, string guardado, string otro)
+        {
+            await Motor.Pedir(accion, dato);
+            File.WriteAllText(Config.En(guardado), dato); File.Delete(Config.En(otro));
+            await SalirDelEjemplo("cur"); Nueva(await Motor.Pedir("snapshot"));
+            if (Log != null) Log.Pasivas = 0;
+            Config.UltimaActualizacion = "Actualizado el " + DateTime.Now.ToString("d/M 'a las' HH:mm"); Config.Guardar();
+            return Config.UltimaActualizacion;
+        }
+        /// <summary>El personaje sale de un código o enlace pegado, por ejemplo el que da poe.ninja. Si falla, queda el que estaba.</summary>
+        public Task CargarPersonaje(string texto)
+        {
+            return Hacer("Leyendo el personaje…", async () =>
+            {
+                string xml = await Builds.Leer(texto), antes = Config.Origen; Config.Origen = "codigo";
+                try { return await PonerPersonaje("currentXml", xml, "actual.xml", "actual.json"); } catch { Config.Origen = antes; throw; }
             });
         }
 

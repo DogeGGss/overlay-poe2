@@ -20,7 +20,8 @@ TECLAS (se cambian en Ajustes)
 QUÉ PROBAR, EN ORDEN
 1. Ver un ejemplo.
 2. Cargar tu build a seguir con un código o un enlace.
-3. Cargar tu personaje desde un archivo guardado en Path of Building 2.
+3. Cargar tu personaje desde un archivo guardado en Path of Building 2, o pegando su código
+   (por ejemplo, el de su página en poe.ninja).
 4. Comparar vida, resistencias y DPS con lo que muestra PoB 2.
    Para que coincidan: misma habilidad, y en Ajustes apaga "Usar en los dos la configuración de la meta".
 5. Con el juego abierto: Ctrl+F9, y mover el mini overlay arrastrándolo.

@@ -23,7 +23,7 @@ namespace OverlayPoE2
         public static readonly string[] Pestanas = { "Estadísticas", "Mejoras", "Equipo", "Pasivas", "Gemas", "Sets de armas", "Squire", "Ítem copiado", "Todos los valores", "Cargar", "Ajustes" };
         readonly Estado e; readonly Border cabecera = new Border(), numeros = new Border(), pestanas = new Border(), contenido = new Border(), novedad = new Border();
         public string Actual = "Estadísticas", Detalle = "FireResist"; public Mini Mini; TextBlock aviso; Button actualizar;
-        int pintada = -1, pintadaExtras; string pintadaPestana = ""; bool pintadaOcupado; J pintadaMejoras, pintadaItem; string pintadaError = "", fallaTeclas = ""; List<J> personajes; string metaTexto = ""; CancellationTokenSource permiso;
+        int pintada = -1, pintadaExtras; string pintadaPestana = ""; bool pintadaOcupado; J pintadaMejoras, pintadaItem; string pintadaError = "", fallaTeclas = ""; List<J> personajes; string actualTexto = "", metaTexto = ""; CancellationTokenSource permiso;
 
         public Ventana(Estado estado)
         {
@@ -440,12 +440,18 @@ namespace OverlayPoE2
 
         // ---------------------------------------------------------------- cargar
         static string Archivo(string titulo, string filtro, string carpeta) { var d = new Microsoft.Win32.OpenFileDialog { Title = titulo, Filter = filtro }; if (Directory.Exists(carpeta)) d.InitialDirectory = carpeta; return d.ShowDialog() == true ? d.FileName : null; }
+        bool cargaActual; // de qué lado de la pantalla va el aviso de error
         UIElement Cargar()
         {
             var a = Ui.Pila(false, Ui.T("Tu personaje", 21, Ui.Texto, Ui.Titulo, true)); var c = e.Config; bool ar = c.Origen == "archivo";
             a.Children.Add(Ui.T("Desde Path of Building 2", 16, Ui.Texto, null, true).M(0, 14, 0, 4));
             a.Children.Add(Ui.Parrafo("Importa el personaje en PoB 2, guárdalo y elige ese archivo una sola vez. Después, Actualizar lo vuelve a leer.", 14));
             a.Children.Add(Ui.Pila(true, Ui.B("Elegir archivo", async () => { string f = Archivo("Archivo de tu personaje", "Builds de PoB 2 (*.xml)|*.xml", Builds.CarpetaPob); if (f == null) return; c.ArchivoPob = f; c.Origen = "archivo"; c.Guardar(); await e.Actualizar(); Ir(e.AvisoMalo ? "Cargar" : "Estadísticas"); }), Ui.T(c.ArchivoPob == "" ? "" : Path.GetFileName(c.ArchivoPob) + (ar ? " (en uso)" : ""), 14, Ui.Meta).M(12)).M(0, 9, 0, 0));
+            a.Children.Add(Ui.T("Con un código de PoB 2", 16, Ui.Texto, null, true).M(0, 24, 0, 4));
+            a.Children.Add(Ui.Parrafo("Sirve el código que se copia en la página de un personaje en poe.ninja, o un enlace de los mismos sitios que la build a seguir. Para actualizarlo, pega uno nuevo.", 14));
+            var ta = new TextBox { Height = 62, TextWrapping = TextWrapping.Wrap, AcceptsReturn = true, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, FontSize = 13, Text = actualTexto }; System.Windows.Automation.AutomationProperties.SetName(ta, "Código o enlace de tu personaje"); ta.TextChanged += (s, x) => actualTexto = ta.Text; a.Children.Add(ta.M(0, 8, 0, 0));
+            a.Children.Add(Ui.Pila(true, Ui.B("Cargar personaje", async () => { cargaActual = true; await e.CargarPersonaje(actualTexto); if (!e.AvisoMalo) actualTexto = ""; Ir(e.AvisoMalo ? "Cargar" : "Estadísticas"); }), Ui.T(c.Origen == "codigo" ? "Código (en uso)" : "", 14, Ui.Meta).M(12)).M(0, 9, 0, 0));
+            if (e.AvisoMalo && !e.Ocupado && cargaActual) a.Children.Add(Ui.Parrafo(e.Aviso, 14.5, Ui.Malo).M(0, 8));
             a.Children.Add(Ui.T("Desde tu cuenta de PoE 2", 16, Ui.Texto, null, true).M(0, 24, 0, 4));
             a.Children.Add(Ui.Parrafo("Actualizar trae el personaje directo de GGG, sin abrir PoB. Usa el permiso de Path of Building, que GGG no aprobó para esta app: hay un riesgo pequeño para la cuenta.", 14));
             if (!e.Cuenta.Conectada)
@@ -457,16 +463,16 @@ namespace OverlayPoE2
             else
             {
                 var fila = Ui.Pila(true).M(0, 9);
-                if (personajes != null) { var l = personajes.Select(x => x["name"].S + " (" + x["class"].S + " " + x["level"].S + ")").ToList(); if (l.Count == 0) fila.Children.Add(Ui.T("La cuenta no tiene personajes de PoE 2", 14, Ui.Malo).M(0, 0, 10)); else fila.Children.Add(((FrameworkElement)Lista("Personaje", l, ar ? -1 : personajes.FindIndex(x => x["name"].S == c.Personaje), async i => { c.Personaje = personajes[i]["name"].S; c.Origen = "cuenta"; c.Guardar(); if (e.Log != null) { e.Log.Seguir = c.Personaje; e.Log.Nivel = 0; } await e.Actualizar(); if (!e.AvisoMalo) Ir("Estadísticas"); }, 280)).M(0, 0, 10)); }
-                else { if (c.Personaje != "") fila.Children.Add(Ui.T(c.Personaje + (ar ? "" : " (en uso)"), 14, Ui.Meta).M(0, 0, 12)); fila.Children.Add(Ui.B("Elegir personaje", Personajes)); }
-                var des = Ui.B("Desconectar", () => { e.Cuenta.Olvidar(); personajes = null; c.Personaje = ""; c.Origen = "archivo"; c.Guardar(); Contenido(); }); des.VerticalAlignment = VerticalAlignment.Bottom; fila.Children.Add(des.M(10)); a.Children.Add(fila);
+                if (personajes != null) { var l = personajes.Select(x => x["name"].S + " (" + x["class"].S + " " + x["level"].S + ")").ToList(); if (l.Count == 0) fila.Children.Add(Ui.T("La cuenta no tiene personajes de PoE 2", 14, Ui.Malo).M(0, 0, 10)); else fila.Children.Add(((FrameworkElement)Lista("Personaje", l, c.Origen != "cuenta" ? -1 : personajes.FindIndex(x => x["name"].S == c.Personaje), async i => { c.Personaje = personajes[i]["name"].S; c.Origen = "cuenta"; c.Guardar(); if (e.Log != null) { e.Log.Seguir = c.Personaje; e.Log.Nivel = 0; } await e.Actualizar(); if (!e.AvisoMalo) Ir("Estadísticas"); }, 280)).M(0, 0, 10)); }
+                else { if (c.Personaje != "") fila.Children.Add(Ui.T(c.Personaje + (c.Origen != "cuenta" ? "" : " (en uso)"), 14, Ui.Meta).M(0, 0, 12)); fila.Children.Add(Ui.B("Elegir personaje", Personajes)); }
+                var des = Ui.B("Desconectar", () => { e.Cuenta.Olvidar(); personajes = null; c.Personaje = ""; if (c.Origen == "cuenta") c.Origen = "archivo"; c.Guardar(); Contenido(); }); des.VerticalAlignment = VerticalAlignment.Bottom; fila.Children.Add(des.M(10)); a.Children.Add(fila);
             }
             var m = Ui.Pila(false, Ui.T("Build a seguir", 21, Ui.Meta, Ui.Titulo, true), Ui.Parrafo("Pega un código de PoB 2 o un enlace de pobb.in, maxroll, poe.ninja, pob.codes, poe2db, pastebin o rentry.", 14).M(0, 14, 0, 8));
             var t = new TextBox { Height = 110, TextWrapping = TextWrapping.Wrap, AcceptsReturn = true, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, FontSize = 13, Text = metaTexto }; System.Windows.Automation.AutomationProperties.SetName(t, "Código o enlace de la build"); t.TextChanged += (s, x) => metaTexto = t.Text; m.Children.Add(t);
-            Func<string, Task> cargar = async x => { await e.CargarMeta(x); if (!e.AvisoMalo) { metaTexto = ""; Ir(e.Foto["hasCur"].B ? "Estadísticas" : "Cargar"); } };
+            Func<string, Task> cargar = async x => { cargaActual = false; await e.CargarMeta(x); if (!e.AvisoMalo) { metaTexto = ""; Ir(e.Foto["hasCur"].B ? "Estadísticas" : "Cargar"); } };
             m.Children.Add(Ui.Pila(true, Ui.B("Cargar build", async () => await cargar(metaTexto), true), Ui.B("Elegir archivo", async () => { string f = Archivo("Build a seguir", "Builds de PoB 2 (*.xml)|*.xml", Builds.CarpetaPob); if (f != null) await cargar(File.ReadAllText(f)); }).M(10)).M(0, 10));
             var mb = Ui.Pila(true); if (e.Foto != null && e.Foto["hasCur"].B && !e.Ejemplo) mb.Children.Add(Ui.B("Usar mi personaje de hoy", GuardarMeta).M(0, 0, 10)); if (e.HayMetaAnterior && !e.Ejemplo) mb.Children.Add(Ui.B("Volver a la meta anterior", async () => { await e.VolverMetaAnterior(); Contenido(); })); if (mb.Children.Count > 0) m.Children.Add(mb.M(0, 2, 0, 0));
-            if (e.AvisoMalo && !e.Ocupado) m.Children.Add(Ui.Parrafo(e.Aviso, 14.5, Ui.Malo).M(0, 8));
+            if (e.AvisoMalo && !e.Ocupado && !cargaActual) m.Children.Add(Ui.Parrafo(e.Aviso, 14.5, Ui.Malo).M(0, 8));
             m.Children.Add(Ui.T("¿Todavía no tienes nada para cargar?", 14, Ui.Suave).M(0, 26, 0, 8)); var ej = Ui.B("Ver un ejemplo", async () => { await e.VerEjemplo(); if (!e.AvisoMalo) Ir("Estadísticas"); }); ej.HorizontalAlignment = HorizontalAlignment.Left; ej.IsEnabled = e.Listo && !e.Ocupado; m.Children.Add(ej);
             return Ui.Cols(-1, 16, -1).Mas(Ui.Caja(a, null, 22), Ui.Caja(m, null, 22).En(2)).M(0, 0, 10);
         }

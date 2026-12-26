@@ -16,7 +16,7 @@ namespace OverlayPoE2
 {
     public class Config
     {
-        public string Origen = "archivo";       // "archivo" (PoB 2) o "cuenta" (GGG)
+        public string Origen = "archivo";       // "archivo" (PoB 2), "codigo" (pegado) o "cuenta" (GGG)
         public string ArchivoPob = "", Personaje = "", Log = "", MetaNombre = "";
         public bool AceptoRiesgo = false;
         public string TeclaVentana = "Ctrl+F6", TeclaActualizar = "Ctrl+F7", TeclaItem = "Ctrl+F8", TeclaMini = "Ctrl+F9";
