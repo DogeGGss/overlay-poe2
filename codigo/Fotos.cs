@@ -34,6 +34,9 @@ namespace OverlayPoE2
         }
         public static ImageSource DeItem(J i) { return (i["u"].Nulo ? null : Dar("u:" + i["u"].S)) ?? Dar("b:" + i["b"].S); }
 
+        /// <summary>El ícono de la habilidad, o la foto de la gema en los soportes.</summary>
+        public static ImageSource DeGema(J g) { return (g["icon"].Nulo ? null : Dar("g:" + g["icon"].S)) ?? Dar("n:" + g["name"].S); }
+
         static readonly Brush fondo = Ui.C("#170E11"); static readonly Brush[] gema = { Ui.C("#B9A89B"), Ui.C("#D9705A"), Ui.C("#7FBF6A"), Ui.C("#6C9FE0") };
         /// <summary>Casilla cuadrada con la foto y el borde de su rareza.</summary>
         public static Border Casilla(ImageSource i, double lado, Brush borde, UIElement siFalta = null)
@@ -41,10 +44,10 @@ namespace OverlayPoE2
             UIElement x = siFalta; if (i != null) { var im = new Image { Source = i, Stretch = Stretch.Uniform }; RenderOptions.SetBitmapScalingMode(im, BitmapScalingMode.HighQuality); x = im; }
             return new Border { Width = lado, Height = lado, Background = fondo, BorderBrush = borde, BorderThickness = new Thickness(1.5), CornerRadius = new CornerRadius(4), Padding = new Thickness(1), Child = x, VerticalAlignment = VerticalAlignment.Top };
         }
-        /// <summary>PoB no trae el ícono de muchos soportes: se dibuja una gema con el color de su atributo.</summary>
+        /// <summary>Si no hay foto, se dibuja una gema con el color de su atributo.</summary>
         public static Border Gema(J g, double lado)
         {
-            int c = g["color"].I; var b = gema[c >= 1 && c <= 3 ? c : 0]; var i = g["icon"].Nulo ? null : Dar("g:" + g["icon"].S);
+            int c = g["color"].I; var b = gema[c >= 1 && c <= 3 ? c : 0]; var i = DeGema(g);
             var dibujo = i != null ? null : new Viewbox { Margin = new Thickness(lado * .14), Child = new Grid { Width = 24, Height = 24 }.Mas(new System.Windows.Shapes.Path { Data = Geometry.Parse("M7,2 L17,2 22,9 12,22 2,9Z"), Fill = b, Opacity = .55 }, new System.Windows.Shapes.Path { Data = Geometry.Parse("M7,2 L17,2 22,9 12,22 2,9Z M2,9 L22,9 M7,2 L9,9 12,22 15,9 17,2"), Stroke = b, StrokeThickness = 1.3, StrokeLineJoin = PenLineJoin.Round }) };
             return Casilla(i, lado, i == null ? Ui.Pista : b, dibujo);
         }

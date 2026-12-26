@@ -367,7 +367,7 @@ namespace OverlayPoE2
         {
             bool hc = e.Foto["hasCur"].B, hg = e.Foto["hasGoal"].B, dos = hc && hg; if (e.Foto["gems"].L.Count == 0) return Ui.T("No hay gemas cargadas", 16, Ui.Suave);
             var ds = Extra("skills", "Calculando el daño de cada habilidad…"); var tarjetas = new List<FrameworkElement>(); var altos = new List<int>();
-            Func<J, Pedido[]> ficha = x => new[] { x["atCur"].Nulo ? null : new Pedido { Dato = Fichas.DeGema("cur", x["atCur"]), Foto = x["icon"].Nulo ? null : Fotos.Dar("g:" + x["icon"].S), Rotulo = dos ? "Tu personaje" : null }, x["atGoal"].Nulo || !x["atCur"].Nulo && x["cur"].D == x["goal"].D && x["curQ"].D == x["goalQ"].D ? null : new Pedido { Dato = Fichas.DeGema("goal", x["atGoal"]), Foto = x["icon"].Nulo ? null : Fotos.Dar("g:" + x["icon"].S), Rotulo = dos ? "Meta" : null, Meta = true } };
+            Func<J, Pedido[]> ficha = x => new[] { x["atCur"].Nulo ? null : new Pedido { Dato = Fichas.DeGema("cur", x["atCur"]), Foto = Fotos.DeGema(x), Rotulo = dos ? "Tu personaje" : null }, x["atGoal"].Nulo || !x["atCur"].Nulo && x["cur"].D == x["goal"].D && x["curQ"].D == x["goalQ"].D ? null : new Pedido { Dato = Fichas.DeGema("goal", x["atGoal"]), Foto = Fotos.DeGema(x), Rotulo = dos ? "Meta" : null, Meta = true } };
             Func<J, string> nivel = x => { Func<string, string> v = q => x[q].Nulo ? null : x[q].S + (x[q + "Q"].D > 0 ? " (" + x[q + "Q"].S + "%)" : ""); string a = v("cur"), b = v("goal"); return a == null ? b : b == null || a == b ? a : a + " → " + b; };
             foreach (var g in e.Foto["gems"].L)
             {

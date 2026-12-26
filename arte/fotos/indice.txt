@@ -2663,6 +2663,663 @@ g:Art/2DArt/SkillIcons/vulnerability.dds	9298732	2446
 g:Art/2DItems/Gems/New/NewSupport/DangerousResolveSupportGem.dds	7125528	2210
 g:Art/2DItems/Gems/New/NewSupport/DeadlyCurrentSupportGem.dds	7127738	2260
 g:Art/2DItems/Gems/New/NewSupport/EmpoweredSparksSupportGem.dds	7129998	2227
+n:Abiding Hex	9817456	2202
+n:Abundant Remnants I	10234243	2181
+n:Abundant Remnants II	10234243	2181
+n:Accelerated Growth	10102543	2202
+n:Acrimony	9828286	2177
+n:Acute Affliction	9608735	2211
+n:Adhesive Grenades I	9778570	2161
+n:Adhesive Grenades II	9778570	2161
+n:Admixture	9970857	2141
+n:Advancing Storm	10113337	2184
+n:Aftershock I	9671555	2110
+n:Aftershock II	9671555	2110
+n:Ahn's Citadel	9488840	2283
+n:Ahuana's Aid	9885480	2118
+n:Ailith's Chimes	9619682	2437
+n:Alignment I	9791528	2157
+n:Alignment II	9791528	2157
+n:Alignment III	9791528	2157
+n:Amanamu's Tithe	10072491	2555
+n:Ambrosia I	9832447	2214
+n:Ambrosia II	9832447	2214
+n:Ammo Conservation I	9686473	2133
+n:Ammo Conservation II	9686473	2133
+n:Amplification	9433366	2163
+n:Ancestral Advantage	10230298	2079
+n:Ancestral Aid	9889716	2101
+n:Ancestral Call I	9885480	2118
+n:Ancestral Call II	9885480	2118
+n:Ancestral Crescendo	9578032	2212
+n:Ancestral Inferno	10268053	2135
+n:Arakaali's Lust	10080142	2447
+n:Arbiter's Ignition	10077625	2517
+n:Arbiter's Reach	10157353	2388
+n:Arcane Surge	9394393	2209
+n:Arjun's Medal	9688606	2417
+n:Armour Break	9641259	2034
+n:Armour Break II	9641259	2034
+n:Armour Break III	9641259	2034
+n:Armour Demolisher I	9565031	2137
+n:Armour Demolisher II	9565031	2137
+n:Armour Explosion	9571736	2139
+n:Armour Implosion	9573875	2164
+n:Arms Length	9896043	2065
+n:Astral Projection	9736384	2224
+n:Atalui's Bloodletting	9424686	2386
+n:Atmospheric Mana	10240677	2036
+n:Atziri's Allure	10053618	2409
+n:Atziri's Communion	10056027	2431
+n:Atziri's Impatience	10058458	2294
+n:Auto Reload	9684425	2048
+n:Avowed Inexorable Critical	9437610	2195
+n:Ballistics	9309467	2109
+n:Barbs I	9893917	2126
+n:Barbs II	9893917	2126
+n:Barbs III	9893917	2126
+n:Battershout	9815369	2087
+n:Beguiling Shades	10293591	2023
+n:Behead I	9427072	2044
+n:Behead II	9427072	2044
+n:Bhatair's Vengeance	9366056	2346
+n:Bidding I	9774143	2210
+n:Bidding II	9774143	2210
+n:Biting Frost I	9504252	2242
+n:Biting Frost II	9504252	2242
+n:Blade Eruption	10225926	2200
+n:Blazing Critical	10132778	2170
+n:Bleed I	9379609	1908
+n:Bleed II	9379609	1908
+n:Bleed III	9379609	1908
+n:Bleed IV	9379609	1908
+n:Blinding Potency	9346162	2133
+n:Blindside	9859968	2085
+n:Blood Reave	10211914	2081
+n:Bloodlust	9344089	2073
+n:Bloodthirst	10251793	1869
+n:Bone Shrapnel	9789183	2345
+n:Boundless Energy I	9763117	2218
+n:Boundless Energy II	9763117	2218
+n:Bounty	9528184	2165
+n:Bounty II	9528184	2165
+n:Brambleslam	9977073	2068
+n:Branching Fissures I	9697432	2071
+n:Branching Fissures II	9697432	2071
+n:Breachlord's Amalgam	10166233	2342
+n:Breachlord's Rift	10164229	2004
+n:Break Posture	9647590	2168
+n:Breaking Pin	10272256	2129
+n:Brink I	9930297	2100
+n:Brink II	9930297	2100
+n:Brittle Armour	10126332	2177
+n:Brutality I	9390149	2081
+n:Brutality II	9390149	2081
+n:Brutus' Brain	9413932	2307
+n:Burgeon I	9800256	2190
+n:Burgeon II	9800256	2190
+n:Burning Inscription	9677894	2256
+n:Burst Nova	9307344	2123
+n:Bursting Plague	9484454	2120
+n:Cadence	9784928	2172
+n:Calculated Traps	10319236	2172
+n:Caltrops	9874992	2130
+n:Cannibalism I	9632797	2052
+n:Cannibalism II	9632797	2052
+n:Catalysing Elements	10139473	2225
+n:Catha's Brilliance	10183018	2257
+n:Chain I	9350503	2159
+n:Chain II	9350503	2159
+n:Chain III	9350503	2159
+n:Chain Reaction	10329679	2114
+n:Chaos Attunement	9333205	2203
+n:Chaos Mastery	9604326	2205
+n:Chaotic Freeze	9615354	2174
+n:Charge Inhibitor	9979141	2118
+n:Charge Profusion I	9558609	2154
+n:Charge Profusion II	9558609	2154
+n:Charged Mark	10141698	2196
+n:Charged Shots I	9795906	2149
+n:Charged Shots II	9795906	2149
+n:Charged Sparks	10119779	2180
+n:Charm Bounty	9898108	2060
+n:Cirel's Cultivation	9919475	2436
+n:Clarity I	9626518	2235
+n:Clarity II	9626518	2235
+n:Clash	9842877	2053
+n:Cleaving Stance	10253662	2039
+n:Close Combat I	9405526	2157
+n:Close Combat II	9405526	2157
+n:Cloud Of Vipers	10331793	2256
+n:Cold Attunement	9311576	2219
+n:Cold Exposure	9584517	2229
+n:Cold Inhibitor	9985181	2007
+n:Cold Mastery	9599837	2238
+n:Combo Finisher I	9617528	2154
+n:Combo Finisher II	9617528	2154
+n:Combustion	9385735	2225
+n:Commandment	9776353	2217
+n:Commiserate	9857810	2158
+n:Compound Fracture	9634849	2035
+n:Compressed Duration I	9441908	2065
+n:Compressed Duration II	9441908	2065
+n:Conceal	10302260	2203
+n:Concentrated Area	9341834	2255
+n:Concoct I	9830463	1984
+n:Concoct II	9830463	1984
+n:Concussive Runes	10187388	2262
+n:Concussive Spells	10134948	2186
+n:Considered Casting	9718470	2265
+n:Controlled Destruction	9372816	2211
+n:Controlled Hazard	10124155	2177
+n:Cool Headed	9910905	2099
+n:Cooldown Recovery I	9665281	2184
+n:Cooldown Recovery II	9665281	2184
+n:Corpse Conservation	9536966	2204
+n:Corrosion	9482330	2124
+n:Corrupting Cry I	9590872	1988
+n:Corrupting Cry II	9590872	1988
+n:Coursing Current	10106817	2202
+n:Crackling Barrier	9864177	2158
+n:Crater	9789183	2345
+n:Crazed Minions	9821731	2199
+n:Creeping Chill	10091759	2166
+n:Crescendo I	9578032	2212
+n:Crescendo II	9578032	2212
+n:Crystalline Shards	10019297	2228
+n:Culling Strike I	9636884	2140
+n:Culling Strike II	9636884	2140
+n:Culmination I	9740804	2194
+n:Culmination II	9740804	2194
+n:Cursed Ground	9649758	2229
+n:Danse Macabre	9758677	2211
+n:Daresso's Passion	10051282	2336
+n:Dark Torture	10327498	2181
+n:Darktongue's Reproach	10306540	2124
+n:Dauntless	9881218	2048
+n:Daze	9645457	2133
+n:Deadly Herald	9513142	2131
+n:Deadly Poison I	9586746	2115
+n:Deadly Poison II	9586746	2115
+n:Deadly Resolve	10111183	2154
+n:Deatheater	10338121	2166
+n:Deathmarch	9826085	2201
+n:Decay	10242713	2199
+n:Decaying Hex	9536966	2204
+n:Deep Cuts I	9588861	2011
+n:Deep Cuts II	9588861	2011
+n:Deep Freeze	9459000	2151
+n:Defensive Stance	10232377	1866
+n:Defy I	9866335	2093
+n:Defy II	9866335	2093
+n:Delayed Gratification	9943026	2182
+n:Delayed Reaction	9951858	2175
+n:Deliberation	9962622	2119
+n:Derange	9793685	2221
+n:Dialla's Desire	10023543	2549
+n:Direstrike I	9904485	2032
+n:Direstrike II	9904485	2032
+n:Dismember I	10259577	1952
+n:Dismember II	10259577	1952
+n:Doedre's Undoing	9651987	2261
+n:Dominus' Grasp	10006340	2445
+n:Double Barrel I	9680150	2017
+n:Double Barrel II	9680150	2017
+n:Double Barrel III	9680150	2017
+n:Drain Ailments	9613196	2158
+n:Durability I	10028481	2141
+n:Durability II	10028481	2141
+n:Echoing Cry	10115521	2118
+n:Efficiency I	9320275	2031
+n:Efficiency II	9320275	2031
+n:Einhar's Beastrite	9429116	2171
+n:Electrocute	9497713	2181
+n:Electromagnetism	10004178	2162
+n:Elemental Armament I	9663178	2103
+n:Elemental Armament II	9663178	2103
+n:Elemental Army	9357052	2298
+n:Elemental Confluence	9663178	2103
+n:Elemental Discharge	9506494	2219
+n:Elemental Focus	9375027	2280
+n:Elemental Penetration	9348295	2208
+n:Embitter	9813156	2213
+n:Encroaching Ground	9997636	2178
+n:Enduring Impact I	10015164	2056
+n:Enduring Impact II	10015164	2056
+n:Energy Capacitor	9760888	2229
+n:Energy Retention	9749735	2181
+n:Enraged Warcry I	9473776	2130
+n:Enraged Warcry II	9473776	2130
+n:Eonyr's Thunder	9499894	2335
+n:Eroding Sands	10217865	1851
+n:Escalating Poison	9556416	2193
+n:Escalating Totems	9707885	1986
+n:Esh's Prowess	10162059	2170
+n:Esh's Radiance	10032833	2338
+n:Essence Harvest	9469574	2215
+n:Eternal Flame I	9465365	2150
+n:Eternal Flame II	9465365	2150
+n:Eternal Mark	10137134	2339
+n:Excise	9745260	2207
+n:Excision	10300027	2233
+n:Execrate	9747467	2268
+n:Execute I	9431287	2079
+n:Execute II	9431287	2079
+n:Execute III	9431287	2079
+n:Expand	9398807	2160
+n:Expanse	9742998	2262
+n:Exploit Weakness	9471789	1987
+n:Explosive Retreat	10308664	2213
+n:Exposing Cry	10098344	2096
+n:Extraction	9734179	2205
+n:Fan The Flames I	10104745	2072
+n:Fan The Flames II	10104745	2072
+n:Feeding Frenzy I	9409669	2208
+n:Feeding Frenzy II	9409669	2208
+n:Ferocity	9751916	2119
+n:Fiery Death	9510939	2203
+n:Find Weakness	9525965	2219
+n:Fire Attunement	9301178	2031
+n:Fire Exposure	9580244	2122
+n:Fire Inhibitor	9983243	1938
+n:Fire Mastery	9597547	2290
+n:Fire Penetration II	9348295	2208
+n:Fist Of Kalguur	10198616	2258
+n:Fist of War I	9443973	2069
+n:Fist of War II	9443973	2069
+n:Fist of War III	9443973	2069
+n:Flame Pillar	10008785	2097
+n:Fluke	9767534	2255
+n:Focused Curse	9539170	2187
+n:Font of Anger	10276582	2035
+n:Font of Blood	9667465	1965
+n:Font of Mana	9669430	2125
+n:Fork	9352662	2145
+n:Fortress I	9486574	2266
+n:Fortress II	9486574	2266
+n:Frantic Rapid Attacks	9303209	2097
+n:Freeze	9368402	2242
+n:Frenzied Riposte	9936634	2138
+n:Frenzied Slicing	10323357	2065
+n:Fresh Clip	9693144	2055
+n:From the Icy Brink	9821731	2199
+n:Frost Nexus	9452399	2174
+n:Frostfire	9491123	2215
+n:Frozen Spite	10002021	2157
+n:Galvanising Blades I	10285102	2227
+n:Galvanising Blades II	10285102	2227
+n:Gambleshot	9954033	2132
+n:Garukhan's Resolve	10065376	2007
+n:Glacier	9727662	2208
+n:Glorious Carnage	10249719	2074
+n:Gorge	10117639	2140
+n:Gouge	10257713	1864
+n:Greatwolf's Bane	10310877	2038
+n:Grounding Rod	9991399	2161
+n:Growing Storm	10261529	2041
+n:Guatelitzi's Ablation	9756268	2409
+n:Haemocrystals	9877122	2029
+n:Hardy Totems I	9993560	2002
+n:Hardy Totems II	9993560	2002
+n:Harmonic Remnants I	9765335	2199
+n:Harmonic Remnants II	9765335	2199
+n:Hayoxi's Fulmination	9654248	2365
+n:Healing Runes	10200874	2250
+n:Heavy Projectiles I	9359350	2146
+n:Heavy Projectiles II	9359350	2146
+n:Heavy Swing	9337531	2063
+n:Heft	9729870	2066
+n:Heightened Accuracy I	9313795	2178
+n:Heightened Accuracy II	9313795	2178
+n:Heightened Charges	9938772	2201
+n:Heightened Curse	9534727	2239
+n:Helbrym's Hide	9660969	2209
+n:Her Declaration	10146015	2046
+n:Herbalism I	9630777	2020
+n:Herbalism II	9630777	2020
+n:Hex Bloom	9450178	2221
+n:Hit and Run	9862053	2124
+n:Holy Descent	9675744	2150
+n:Hourglass	9508713	2226
+n:Hulking Minions	9872837	2155
+n:Hyrri's Draw	10244912	2615
+n:Ice Bite I	9363799	2257
+n:Ice Bite II	9363799	2257
+n:Icicle	9725490	2172
+n:Ignite I	9461151	2130
+n:Ignite II	9461151	2130
+n:Ignite III	9461151	2130
+n:Imminent Doom	10236424	2063
+n:Immolate	9385735	2225
+n:Impact Shockwave	9448098	2080
+n:Impale	9958299	2164
+n:Impaling Blade I	10238487	2190
+n:Impaling Blade II	10238487	2190
+n:Impaling Blade III	10238487	2190
+n:Impending Doom	9420440	2200
+n:Incision	9940973	2053
+n:Inexorable Critical	9437610	2195
+n:Infernal Empowerment	10280934	2101
+n:Infernal Legion I	9416239	2140
+n:Infernal Legion II	9416239	2140
+n:Infernal Legion III	9416239	2140
+n:Inferno	9467515	2059
+n:Infusion Inhibitor	9981259	1984
+n:Inner Rage	10325422	2076
+n:Innervate	9554187	2229
+n:Innocence's Ambition	9804570	2143
+n:Intense Agony	9610946	2250
+n:Ixchel's Torment	9769789	2172
+n:Jagged Ground	9435529	2081
+n:Kalisa's Crescendo	10026092	2389
+n:Kaom's Madness	9701557	2185
+n:Khatal's Rejuvenation	10087243	2405
+n:Knockback	9324529	2054
+n:Kulemak's Dominion	10069867	2624
+n:Kurgal's Leash	10067383	2484
+n:Last Gasp	9545588	2213
+n:Lasting Ground	9703742	2033
+n:Lasting Shock	9387960	2189
+n:Life Bounty	9528184	2165
+n:Life Drain	9549866	2155
+n:Life Leech I	9326583	2006
+n:Life Leech II	9326583	2006
+n:Life Leech III	9326583	2006
+n:Lifetap	9422640	2046
+n:Lightning Attunement	9318232	2043
+n:Lightning Exposure	9582366	2151
+n:Lightning Inhibitor	9987188	1996
+n:Lightning Mastery	9602075	2251
+n:Living Lightning I	9999814	2207
+n:Living Lightning II	9999814	2207
+n:Lockdown	9517545	2079
+n:Long Fuse I	9709871	2057
+n:Long Fuse II	9709871	2057
+n:Longshot I	9643293	2164
+n:Longshot II	9643293	2164
+n:Loyalty	9945208	2207
+n:Lunar Bombardment	10121959	2196
+n:Lundara's Gale	10287329	2052
+n:Magnetic Remnants	9883266	2214
+n:Magnified Area I	9315973	2259
+n:Magnified Area II	9315973	2259
+n:Maim	9383690	2045
+n:Malady	9844930	2148
+n:Malignant Growth	10102543	2202
+n:Mana Bounty	9530349	2166
+n:Mana Burst	9515273	2272
+n:Mana Flare	9515273	2272
+n:Mana Leech	9328589	2249
+n:Mark for Death I	9968781	2076
+n:Mark for Death II	9968781	2076
+n:Mark of Siphoning I	10093925	2213
+n:Mark of Siphoning II	10093925	2213
+n:Master's Will	9774143	2210
+n:Measured Ammo Conservation	9686473	2133
+n:Meat Shield I	9411877	2055
+n:Meat Shield II	9411877	2055
+n:Medved's Felling	10174595	2153
+n:Meginord's Pride	9658959	2010
+n:Minion Instability	9532515	2212
+n:Minion Mastery	9606531	2204
+n:Minion Pact I	9543605	1983
+n:Minion Pact II	9543605	1983
+n:Minion Splash I	10143894	2121
+n:Minion Splash II	10143894	2121
+n:Mobility	9521651	2167
+n:Momentum	9392230	2163
+n:Morgana's Tempest	10089648	2111
+n:Multishot I	9305306	2038
+n:Multishot II	9305306	2038
+n:Multitrap	10317055	2181
+n:Murderous Intent	9560763	2189
+n:Muster	9870635	2202
+n:Mysticism I	9902267	2218
+n:Mysticism II	9902267	2218
+n:Neural Overload	9475906	2102
+n:Ngamahu's Fire	10265687	2366
+n:Nimble Reload	9691023	2121
+n:Nova Projectiles	9307344	2123
+n:Oisin's Oath	9330838	2367
+n:Olroth's Conviction	10203124	2346
+n:Olroth's Hubris	10205470	2368
+n:Open Wound	10216020	1845
+n:Open Wound II	10216020	1845
+n:Opening Move	10100440	2103
+n:Overabundance I	9495541	2172
+n:Overabundance II	9495541	2172
+n:Overamplification	9433366	2163
+n:Overchannel	10228126	2172
+n:Overextend	9849210	2138
+n:Overpowering Fury	10207838	1932
+n:Overreach	9855631	2179
+n:Paquate's Pact	9592860	2573
+n:Payload	9711928	2205
+n:Perfected Endurance	10012985	2179
+n:Perfection	9960463	2159
+n:Perpetual Charge	9480228	2102
+n:Persistent Ground I	9834661	2017
+n:Persistent Ground II	9834661	2017
+n:Persistent Ground III	9834661	2017
+n:Pervasive Profanity	9798055	2201
+n:Phasing	9309467	2109
+n:Physical Mastery	9606531	2204
+n:Pierce I	9335408	2123
+n:Pierce II	9335408	2123
+n:Pierce III	9335408	2123
+n:Pin	9523818	2147
+n:Pin II	9523818	2147
+n:Pin III	9523818	2147
+n:Pinned	10247527	2192
+n:Pinpoint Critical	9478008	2220
+n:Planned Fuse	9709871	2057
+n:Poison I	9381517	2173
+n:Poison II	9381517	2173
+n:Poison III	9381517	2173
+n:Poison Spores	10109019	2164
+n:Polar Sparks	10119779	2180
+n:Potent Exposure	9714133	2240
+n:Practical Magic	10130613	2165
+n:Practical Magic II	10130613	2165
+n:Practiced Combo	9738608	2196
+n:Precision I	9624314	2204
+n:Precision II	9624314	2204
+n:Profanity	9798055	2201
+n:Projectile Acceleration	9309467	2109
+n:Prolonged Duration I	9446042	2056
+n:Prolonged Duration II	9446042	2056
+n:Prolonged Electrocution	10291583	2008
+n:Prototype Seventeen	10148061	2330
+n:Punch Through	9923977	2211
+n:Puppet Master I	9906517	2248
+n:Puppet Master II	9906517	2248
+n:Pure Brutality	9390149	2081
+n:Pursuit I	9853439	2192
+n:Pursuit II	9853439	2192
+n:Pursuit III	9853439	2192
+n:Quench	10283035	2067
+n:Quill Burst	9887598	2118
+n:Rage I	9407683	1986
+n:Rage II	9407683	1986
+n:Rage III	9407683	1986
+n:Rageforged I	9569658	2078
+n:Rageforged II	9569658	2078
+n:Raging Cry	9562952	2079
+n:Rakiata's Flow	10039656	2318
+n:Rapid Attacks I	9303209	2097
+n:Rapid Attacks II	9303209	2097
+n:Rapid Casting I	9339594	2240
+n:Rapid Casting II	9339594	2240
+n:Rapid Clip	9693144	2055
+n:Ratha's Assault	9682167	2258
+n:Rearm I	9949742	2116
+n:Rearm II	9949742	2116
+n:Refraction I	9917410	2065
+n:Refraction II	9917410	2065
+n:Reinforced Totems I	9716373	2097
+n:Reinforced Totems II	9716373	2097
+n:Relentless Rage	9975046	2027
+n:Relentless Stun	9519624	2027
+n:Remnant Potency	9838725	2069
+n:Remnant Potency III	9838725	2069
+n:Remnant Resonance	9838725	2069
+n:Rending Apex	10128509	2104
+n:Reprieve	10255701	2012
+n:Resilient Shades I	10297810	2217
+n:Resilient Shades II	10297810	2217
+n:Retaliate I	9780731	2038
+n:Retaliate II	9780731	2038
+n:Retreat I	9851348	2091
+n:Retreat II	9851348	2091
+n:Retreat III	9851348	2091
+n:Reverberate	9840794	2083
+n:Ricochet I	9705775	2110
+n:Ricochet II	9705775	2110
+n:Rigwald's Ferocity	10041974	1946
+n:Rip	9926188	2095
+n:Rising Tempest	9731936	2243
+n:Ritualistic Curse	9541357	2248
+n:Romira's Requital	9947415	2327
+n:Runeforged Blades	10191908	2228
+n:Runic Extraction	10194136	2256
+n:Runic Infusion	10189650	2258
+n:Rusted Spikes	9819658	2073
+n:Ruthless	9439805	2103
+n:Sacrificial Lamb I	9695199	2233
+n:Sacrificial Lamb II	9695199	2233
+n:Sacrificial Offering	9754035	2233
+n:Salvo	9782769	2159
+n:Sand and Death	10336095	2026
+n:Sandstorm	10221745	2009
+n:Scouring Flame	10196392	2224
+n:Searing Flame I	9463281	2084
+n:Searing Flame II	9463281	2084
+n:Searing Flame III	9463281	2084
+n:Second Wind I	9418379	2061
+n:Second Wind II	9418379	2061
+n:Second Wind III	9418379	2061
+n:Seismic Upheaval	9699503	2054
+n:Selfless Remnants	9836678	2047
+n:Seraph's Heart	10150391	2308
+n:Sevira's Devotion	10270188	2068
+n:Sevira's Malice	10304463	2077
+n:Sharpened Blades	10209770	2144
+n:Shattering Parry	10213995	2025
+n:Shifting Rapid Casting	9339594	2240
+n:Shock	9370644	2172
+n:Shock Conduction I	9456782	2218
+n:Shock Conduction II	9456782	2218
+n:Shock Siphon	9454573	2209
+n:Shocking Leap	9891817	2100
+n:Short Fuse I	9964741	2091
+n:Short Fuse II	9964741	2091
+n:Silas' Hunger	10321408	1949
+n:Sin's Lament	9806713	2106
+n:Sione's Temper	9722946	2544
+n:Sitting Duck	10274385	2197
+n:Skitterbots	10334049	2046
+n:Skittering Stone I	10021525	2018
+n:Skittering Stone II	10021525	2018
+n:Slow Potency	9622119	2195
+n:Solerai's Spite	10312915	2105
+n:Soul Drain	9552021	2166
+n:Spar	9879151	2067
+n:Spectral Staggershot	9823930	2155
+n:Spectral Twinshot	9823930	2155
+n:Spectral Volley	9823930	2155
+n:Spell Cascade	9639024	2235
+n:Spell Echo	9354807	2245
+n:Splinter Totem I	9921911	2066
+n:Splinter Totem II	9921911	2066
+n:Splintering Ice	10289381	2202
+n:Static Shocks	9989184	2215
+n:Steadfast I	9802446	2124
+n:Steadfast II	9802446	2124
+n:Stoicism I	9972998	2048
+n:Stoicism II	9972998	2048
+n:Stomping Ground	9576039	1993
+n:Stormchain	9808819	2157
+n:Stormfire	9493338	2203
+n:Streamlined Rounds	10010882	2103
+n:Strong Hearted	9913004	2220
+n:Stun I	9519624	2027
+n:Stun II	9519624	2027
+n:Stunforged	10315020	2035
+n:Styrn's Ferocity	10180984	2034
+n:Styrn's Mountain	10178928	2056
+n:Subjugation	9917410	2065
+n:Supercritical	9322306	2223
+n:Surprise Attack	9346162	2133
+n:Swift Affliction I	9608735	2211
+n:Swift Affliction II	9608735	2211
+n:Syzygy	9847078	2132
+n:Tacati's Ire	10060752	2336
+n:Tangmazu's Thurible	10159741	2318
+n:Tasalio's Rhythm	10082589	2311
+n:Tawhoa's Tending	9995562	2074
+n:Tear	9928283	2014
+n:Tecrod's Revenge	9547801	2065
+n:Tectonic Ground	9435529	2081
+n:Tectonic Slams	9673665	2079
+n:Thornskin I	9900168	2099
+n:Thornskin II	9900168	2099
+n:Thrill of the Kill I	10096138	2206
+n:Thrill of the Kill II	10096138	2206
+n:Tireless	9932397	2144
+n:Trickster's Shard	10154898	2455
+n:Tul's Avalanche	10185275	2113
+n:Tul's Stillness	10035171	2321
+n:Uhtred's Augury	10048785	2497
+n:Uhtred's Constellation	10172496	2099
+n:Uhtred's Exodus	10043920	2484
+n:Uhtred's Omen	10046404	2381
+n:Uhtred's Rite	10152699	2199
+n:Undermine	9966832	1949
+n:Unerring Power	9956165	2134
+n:Unleash	9400967	2214
+n:Unstable Ground	10263570	2117
+n:Untouchable	9915224	2186
+n:Upheaval	9699503	2054
+n:Upwelling I	9906517	2248
+n:Upwelling II	9906517	2248
+n:Urgent Totems I	9707885	1986
+n:Urgent Totems II	9707885	1986
+n:Urgent Totems III	9707885	1986
+n:Uruk's Smelting	9567168	2490
+n:Uul-Netol's Embrace	10037492	2164
+n:Vampirism	10219716	2029
+n:Vanguard I	10017220	2077
+n:Vanguard II	10017220	2077
+n:Varashta's Blessing	10075046	2579
+n:Verglas	9810976	2180
+n:Vilenta's Propulsion	9361496	2303
+n:Viridi's Lead	10278617	2317
+n:Vitality I	9628753	2024
+n:Vitality II	9628753	2024
+n:Volatile Shades	10295614	2196
+n:Volatility	9868428	2207
+n:Volcanic Eruption	9934541	2093
+n:Volt	9787100	2083
+n:Vorana's Siege	10176748	2180
+n:Vruun's Aftermath	10168575	2008
+n:Vruun's Inevitability	10170583	1913
+n:Warm Blooded	9908765	2140
+n:Wasting Hex	9536966	2204
+n:Wildfire	9377307	2302
+n:Wildshards I	9720735	2211
+n:Wildshards II	9720735	2211
+n:Wind Blades	10223754	2172
+n:Wind Wave	9502229	2023
+n:Window of Opportunity I	9595433	2114
+n:Window of Opportunity II	9595433	2114
+n:Withering Touch	9396602	2205
+n:Xibaqua's Rending	10084900	2343
+n:Xoph's Pyre	10030622	2211
+n:Zarokh's Refrain	10063088	2288
+n:Zarokh's Revolt	9403181	2345
+n:Zenith I	9771961	2182
+n:Zenith II	9771961	2182
+n:Zerphi's Infamy	9656613	2346
 u:Ab Aeterno	4839098	4654
 u:Abyssus	5619782	9202
 u:Adonia's Ego	7074084	4056

@@ -57,8 +57,8 @@ local ok, e = xpcall(function()
 	local fg, fi, tg = {}, {}, 0 for _, g in ipairs(s.gems) do for _, x in ipairs(g.gems) do tg = tg + 1 if x.icon and not claves["g:" .. x.icon] then fg[#fg + 1] = x.icon end end end
 	for name, l in pairs(data.itemBasesByName) do if not claves["b:" .. l[1].name] then fi[#fi + 1] = name end end
 	check("hay foto para cada gema del ejemplo", #fg == 0, table.concat(fg, ", ")) check("hay foto para cada base de ítem", #fi == 0, #fi .. " " .. tostring(fi[1]))
-	local todas, faltan = 0, {} for _, gem in pairs(data.gems) do local ic = gem.grantedEffect and gem.grantedEffect.icon if gem.grantedEffect and not gem.grantedEffect.support then todas = todas + 1 if not ic or not claves["g:" .. ic] then faltan[#faltan + 1] = gem.name end end end
-	check("fotos de todas las habilidades del juego (" .. todas .. ")", #faltan < todas * 0.03, #faltan .. " sin foto: " .. table.concat(faltan, ", ", 1, math.min(12, #faltan)))
+	local todas, faltan = 0, {} for _, gem in pairs(data.gems) do local ic = gem.grantedEffect and gem.grantedEffect.icon if gem.grantedEffect then todas = todas + 1 if not (ic and claves["g:" .. ic]) and not claves["n:" .. gem.name] then faltan[#faltan + 1] = gem.name end end end
+	check("fotos de todas las gemas del juego (" .. todas .. ")", #faltan < todas * 0.03, #faltan .. " sin foto: " .. table.concat(faltan, ", ", 1, math.min(12, #faltan)))
 
 	-- etapas: tres árboles con nombre y sus equipos y gemas
 	check("una build de una sola etapa no ofrece elegir", #s.loadouts == 1 or #s.loadouts == 0, #s.loadouts)
